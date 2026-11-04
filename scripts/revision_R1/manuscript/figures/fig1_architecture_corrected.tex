@@ -1,0 +1,109 @@
+%% ============================================================================
+%% fig1_architecture_corrected.tex -- architecture figure of the revised manuscript
+%% (label fig:architecture, Section 2.3), redrawn 2026-11-03 to FIG2_SPEC.md.
+%% Every element was checked against the v20 code (cells 21, 23, 25 of
+%% CLAM_TR_v20_UNI_Colab.ipynb; summarised in the project code index):
+%%   - feature transform Linear(d_in, 512) -> ReLU -> Dropout BEFORE attention/top-K;
+%%   - gated attention score a_i / tau; softmax over all N; top-K = 128 by raw score;
+%%     branch 1 uses the NON-renormalised softmax weights of the selected patches;
+%%   - module R: identity (DualBranch); 8 spatial heads + W_O (SpatialMult/SpatialAdd);
+%%     8 plain scaled dot-product heads + W_O + enhancement block (RetNet: NO decay,
+%%     NO coordinates); 8 multiplicative spatial heads + W_O + enhancement block
+%%     (SpatialMultRetNet);
+%%   - enhancement block order: Dropout -> GroupNorm(8) -> +residual -> Swish gate ->
+%%     FFN (pre-LayerNorm, 512->2048 GELU ->512, residual);
+%%   - ADDITIVE fusion M_clam + M_ret -> Linear(512, 6).
+%% Natural width ~12 cm = one svjour3 text column, so no down-scaling: footnotesize
+%% text renders at 8 pt and scriptsize at 7 pt.
+%% Superseded drawing: _superseded/fig1_architecture_corrected_2026-06_*.tex
+%% ============================================================================
+\documentclass[border=1pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  >={Stealth[length=1.6mm]},
+  node distance=2.6mm,
+  box/.style={draw, rounded corners=1.5pt, align=flush center, minimum height=5.5mm,
+              fill=blue!4, line width=0.4pt, inner sep=2pt},
+  frozen/.style={box, fill=gray!18},
+  io/.style={box, fill=blue!10},
+  brn/.style={box, fill=teal!9, minimum height=12.5mm, text width=31mm},
+  mod/.style={draw, rounded corners=1.5pt, align=flush left, fill=orange!7, line width=0.4pt,
+              inner sep=2.5pt, font=\sffamily\scriptsize, text width=54mm, anchor=north west},
+  sm/.style={draw, circle, minimum size=5.5mm, inner sep=0pt, fill=orange!22,
+             line width=0.5pt, font=\small},
+  ar/.style={->, line width=0.45pt, draw=gray!55!black},
+  dar/.style={->, line width=0.45pt, draw=gray!55!black, dashed},
+  hd/.style={font=\sffamily\bfseries\footnotesize, anchor=west, inner sep=0pt},
+  lab/.style={font=\sffamily\scriptsize, inner sep=1pt}
+]
+
+% ===================== (a) DUAL-BRANCH CONFIGURATIONS ========================
+\node[hd] (ta) at (0.15,0) {(a) Dual-branch configurations};
+\node[io, text width=66mm] (a1) at (3.55,-0.78)
+  {Whole-slide image $\rightarrow$ $N$ patches\\ ($256{\times}256$ px at $20\times$)};
+\node[frozen, text width=66mm, below=of a1] (a2)
+  {Frozen encoder\\ UNI\,v1 (1024-d) or UNI2-h (1536-d)};
+\node[box, text width=66mm, below=of a2] (a3)
+  {Feature transform $\Rightarrow h_i \in \mathbb{R}^{512}$\\ Linear $d_{\mathrm{in}}\!\rightarrow\!512$, ReLU, Dropout};
+\node[box, text width=66mm, below=of a3] (a4)
+  {Gated attention: score $a_i$ (temperature $\tau$)\\ weights $\alpha=\mathrm{softmax}(a)$ over all $N$ patches};
+\node[box, text width=66mm, below=of a4] (a5)
+  {Top-$K$ selection by score, $K=128$\\ features $H_K$ and coordinates $C_K$};
+
+\node[brn] (b1) at ($(a5.south)+(-1.72,-1.08)$)
+  {\textbf{Branch 1}\\ $M_{\mathrm{clam}}=\sum_{i\in K}\alpha_i h_i$\\ {\scriptsize weights not renormalised}};
+\node[brn] (b2) at ($(a5.south)+(1.72,-1.08)$)
+  {\textbf{Branch 2}\\ module $R$ on $H_K$\\ mean pool $\Rightarrow M_{\mathrm{ret}}$};
+
+\node[sm] (sum) at ($(a5.south)+(0,-2.42)$) {$+$};
+\node[box, text width=38mm, below=of sum] (cls) {Linear $512\!\rightarrow\!6$, softmax};
+\node[io, text width=38mm, below=of cls] (out) {ISUP grade 0--5};
+
+\draw[ar] (a1)--(a2);
+\draw[ar] (a2)--(a3);
+\draw[ar] (a3)--(a4);
+\draw[ar] (a4)--(a5);
+\draw[ar] (a5.south -| b1.north) -- (b1.north);
+\draw[ar] ($(a5.south -| b2.north)+(-0.35,0)$) -- ($(b2.north)+(-0.35,0)$);
+\draw[dar] ($(a5.south -| b2.north)+(0.45,0)$) -- ($(b2.north)+(0.45,0)$)
+  node[lab, midway, right] {$C_K$ (spatial)};
+\draw[ar] (b1.south) -- (sum.north west) node[lab, midway, left] {512};
+\draw[ar] (b2.south) -- (sum.north east) node[lab, midway, right] {512};
+\draw[ar] (sum)--(cls);
+\draw[ar] (cls)--(out);
+
+% ============================ (c) ABMIL BASELINE =============================
+\node[hd] (tc) at (7.95,0) {(c) ABMIL baseline};
+\node[io, text width=35mm] (c1) at (9.83,-0.78) {Whole-slide image\\ $\rightarrow$ $N$ patches};
+\node[frozen, text width=35mm, below=of c1] (c2) {Frozen encoder\\ (as in a)};
+\node[box, text width=35mm, below=of c2] (c3) {Feature transform\\ $\Rightarrow h_i \in \mathbb{R}^{512}$};
+\node[box, text width=35mm, below=of c3] (c4) {Gated attention over all $N$\\ (temperature $\tau$)};
+\node[box, text width=35mm, below=of c4] (c5) {Weighted sum\\ $z=\sum_{i=1}^{N}\alpha_i h_i$};
+\node[box, text width=35mm, below=of c5] (c6) {Linear $512\!\rightarrow\!6$, softmax};
+\node[io, text width=35mm, below=of c6] (c7) {ISUP grade 0--5};
+\foreach \u/\v in {c1/c2, c2/c3, c3/c4, c4/c5, c5/c6, c6/c7} \draw[ar] (\u)--(\v);
+
+% ====================== (b) MODULE R OF EACH CONFIGURATION ===================
+\coordinate (bt) at ($(0.15,0 |- out.south)+(0,-0.55)$);
+\node[hd] at (bt) {(b) Module $R$ in branch 2};
+\node[mod, minimum height=12mm] (m1) at ($(bt)+(0,-0.28)$)
+  {\textbf{DualBranch:} $R$ = identity (no parameters); $M_{\mathrm{ret}}$ is the mean of $H_K$.};
+\node[mod, minimum height=12mm] (m2) at ($(bt)+(5.95,-0.28)$)
+  {\textbf{RetNet:} 8 heads $\mathrm{softmax}(QK^{\top}/\sqrt{64})\,V$ on $H_K$; no decay and no coordinates; $\rightarrow W_O \rightarrow$ enhancement block.};
+\coordinate (row2) at ($(m1.south west |- m2.south)+(0,-0.16)$);
+\node[mod, minimum height=17mm] (m3) at (row2)
+  {\textbf{SpatialMult / SpatialAdd:} 8 spatial heads, one fixed $\gamma_h$ per head ($\gamma$ bank 0.88--0.995); decay $D^{h}_{ij}=\gamma_h^{\,d_{ij}/d_{\max}}$ from $C_K$; scores $\times D$ (Mult) or $+\log D$ (Add); $\rightarrow W_O$; no dropout, normalisation, residual, gate or FFN.};
+\node[mod, minimum height=17mm] (m4) at ($(row2)+(5.95,0)$)
+  {\textbf{SpatialMultRetNet:} 8 multiplicative spatial heads (as SpatialMult, from $C_K$ and the $\gamma$ bank) $\rightarrow W_O \rightarrow$ enhancement block.};
+\coordinate (row3) at ($(m3.south west |- m4.south)+(0,-0.16)$);
+\coordinate (row3b) at ($(m3.south west)+(0,-0.16)$);
+\node[mod, text width=113.5mm, fill=blue!4] (enh) at (row3b)
+  {\textbf{Enhancement block:} Dropout $\rightarrow$ GroupNorm (8 groups) $\rightarrow$ $+$ residual ($H_K$) $\rightarrow$ Swish gate $x\odot\sigma(W_g x+b_g)$ $\rightarrow$ FFN with its own residual (LayerNorm, Linear $512\!\rightarrow\!2048$, GELU, Linear $2048\!\rightarrow\!512$).};
+
+\end{tikzpicture}
+\end{document}

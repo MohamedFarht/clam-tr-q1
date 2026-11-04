@@ -1,0 +1,410 @@
+[
+ {
+  "member": "TCGA-H9-A6BY-01Z-00-DX1.304BEB19-3F0A-4676-B077-A4650F5C84A5.h5",
+  "size_bytes": 1752448,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   277,
+   1536
+  ],
+  "n_patches": 277,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 12288,
+    "max": 111104,
+    "n_unique": 22,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 9216,
+    "max": 24576,
+    "n_unique": 31,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-H9-A6BY-01Z-00-DX1.304BEB19-3F0A-4676-B077-A4650F5C84A5",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-YL-A8HK-01Z-00-DX1.9A095D1F-A8CA-4BE4-9B42-83BC45FE54D7.h5",
+  "size_bytes": 135976368,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   21819,
+   1536
+  ],
+  "n_patches": 21819,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 8192,
+    "max": 118784,
+    "n_unique": 217,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 3584,
+    "max": 78336,
+    "n_unique": 147,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-YL-A8HK-01Z-00-DX1.9A095D1F-A8CA-4BE4-9B42-83BC45FE54D7",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-CH-5767-01Z-00-DX1.5a8d8c09-2837-4981-9c43-defa67d2a3fc.h5",
+  "size_bytes": 11105416,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   1778,
+   1536
+  ],
+  "n_patches": 1778,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 5632,
+    "max": 44544,
+    "n_unique": 58,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 3584,
+    "max": 36352,
+    "n_unique": 65,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-CH-5767-01Z-00-DX1.5a8d8c09-2837-4981-9c43-defa67d2a3fc",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-X4-A8KQ-01Z-00-DX9.2527CB7F-2878-4D99-B81D-4F66B178DFF7.h5",
+  "size_bytes": 148443624,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   23820,
+   1536
+  ],
+  "n_patches": 23820,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 6144,
+    "max": 109568,
+    "n_unique": 203,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 0,
+    "max": 82432,
+    "n_unique": 162,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-X4-A8KQ-01Z-00-DX9.2527CB7F-2878-4D99-B81D-4F66B178DFF7",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-KK-A8IH-01Z-00-DX1.16CFDCF5-205F-4A46-9CBD-C2CE14B1EA61.h5",
+  "size_bytes": 59012440,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   9467,
+   1536
+  ],
+  "n_patches": 9467,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 4096,
+    "max": 123392,
+    "n_unique": 156,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 2048,
+    "max": 70144,
+    "n_unique": 134,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-KK-A8IH-01Z-00-DX1.16CFDCF5-205F-4A46-9CBD-C2CE14B1EA61",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-YL-A8SL-01Z-00-DX4.EBF80535-B360-4F82-BBC2-C9092D1E23FC.h5",
+  "size_bytes": 135570784,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   21754,
+   1536
+  ],
+  "n_patches": 21754,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 2560,
+    "max": 97792,
+    "n_unique": 187,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 512,
+    "max": 79360,
+    "n_unique": 155,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-YL-A8SL-01Z-00-DX4.EBF80535-B360-4F82-BBC2-C9092D1E23FC",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-YL-A8SH-01Z-00-DX1.11EC242B-C4D2-46E3-9E8F-3BA5A508D046.h5",
+  "size_bytes": 107179632,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   17197,
+   1536
+  ],
+  "n_patches": 17197,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 2560,
+    "max": 97792,
+    "n_unique": 187,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 3072,
+    "max": 80384,
+    "n_unique": 152,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-YL-A8SH-01Z-00-DX1.11EC242B-C4D2-46E3-9E8F-3BA5A508D046",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ },
+ {
+  "member": "TCGA-G9-6332-01Z-00-DX1.1f517e93-7c02-473e-bc89-a86ff72c4f77.h5",
+  "size_bytes": 61823328,
+  "h5_keys": [
+   "annots",
+   "coords",
+   "coords_patching",
+   "features"
+  ],
+  "features_shape": [
+   1,
+   9918,
+   1536
+  ],
+  "n_patches": 9918,
+  "coords_dtype": "int64",
+  "provider_coords": {
+   "x": {
+    "min": 3584,
+    "max": 88064,
+    "n_unique": 136,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   },
+   "y": {
+    "min": 4608,
+    "max": 70656,
+    "n_unique": 130,
+    "min_step": 512,
+    "all_multiples_of_min_step": true,
+    "gcd_of_values": 512
+   }
+  },
+  "file_attrs": {},
+  "coords_attrs": {
+   "level0_magnification": 40,
+   "name": "TCGA-G9-6332-01Z-00-DX1.1f517e93-7c02-473e-bc89-a86ff72c4f77",
+   "overlap": 0,
+   "patch_level": 0,
+   "patch_size": 256,
+   "patch_size_level": 512,
+   "patch_size_level0": 512,
+   "savetodir": "../../feature_extraction/TCGA/trident/20x_256px_0px_overlap",
+   "target_magnification": 20
+  },
+  "features_attrs": {},
+  "ours": {
+   "present": false
+  }
+ }
+]

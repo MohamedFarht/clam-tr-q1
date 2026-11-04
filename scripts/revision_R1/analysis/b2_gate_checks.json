@@ -1,0 +1,153 @@
+{
+ "run": "2026-10-30T14:13:00",
+ "fig1": {
+  "digits_in_label_strings": [
+   {
+    "line": 122,
+    "digit": "0",
+    "text": "'%)\\n|label \\u2212 out-of-fold pred.|\\n> threshold by ISUP 0\\u20135\\nR '"
+   },
+   {
+    "line": 122,
+    "digit": "5",
+    "text": "'%)\\n|label \\u2212 out-of-fold pred.|\\n> threshold by ISUP 0\\u20135\\nR '"
+   },
+   {
+    "line": 126,
+    "digit": "0",
+    "text": "'\\nISUP 0\\u20135:\\n'"
+   },
+   {
+    "line": 126,
+    "digit": "5",
+    "text": "'\\nISUP 0\\u20135:\\n'"
+   },
+   {
+    "line": 148,
+    "digit": "2",
+    "text": "'\\nGleason 2+4: '"
+   },
+   {
+    "line": 148,
+    "digit": "4",
+    "text": "'\\nGleason 2+4: '"
+   },
+   {
+    "line": 152,
+    "digit": "8",
+    "text": "' with \\u2265 8 WSIs)\\nISUP 1\\u20135:\\n'"
+   },
+   {
+    "line": 152,
+    "digit": "1",
+    "text": "' with \\u2265 8 WSIs)\\nISUP 1\\u20135:\\n'"
+   },
+   {
+    "line": 152,
+    "digit": "5",
+    "text": "' with \\u2265 8 WSIs)\\nISUP 1\\u20135:\\n'"
+   },
+   {
+    "line": 155,
+    "digit": "0",
+    "text": "' sites; frozen sections\\nlabelled ISUP 0; '"
+   }
+  ],
+  "n_numbers_rendered": 72,
+  "untraceable": [],
+  "explicit": {
+   "fold sizes 1,803 / 1,787 / 1,816 / 1,933 / 1,789": true,
+   "23-type exclusion total (23)": true,
+   "no Gleason pattern (22)": true,
+   "Gleason 2+4 (1)": true,
+   "denoising removed (1,488)": true,
+   "cohort providers (5,121 / 4,007)": true,
+   "DX 426 slides / 380 patients / 27 sites": true,
+   "TS 118 slides / 118 patients": true
+  },
+  "passed": true
+ },
+ "pdfs": [
+  {
+   "file": "fig1_cohort_flow.pdf",
+   "pages": 1,
+   "fonts": [
+    "BMQQDV+DejaVuSans",
+    "EVICAO+DejaVuSans-Bold",
+    "GCWXDV+DejaVuSans-Oblique"
+   ],
+   "min_left_margin_pt": 4.6,
+   "min_right_headroom_pt": 15.8,
+   "passed": true
+  },
+  {
+   "file": "fig8_feature_space_shift.pdf",
+   "pages": 1,
+   "fonts": [
+    "BMQQDV+DejaVuSans"
+   ],
+   "min_left_margin_pt": 1.2,
+   "min_right_headroom_pt": 46.1,
+   "passed": true
+  }
+ ],
+ "reader_selftest": {
+  "n_files": 3,
+  "all_counts_equal": true,
+  "max_abs_mean_diff": 0.0,
+  "all_samples_equal": true
+ },
+ "bag_count_rule": {
+  "panda_uni1_vs_streamed": {
+   "n_checked": 1200,
+   "n_equal": 1200
+  },
+  "tcga_dx_uni1_vs_streamed": {
+   "n_checked": 426,
+   "n_equal": 426
+  },
+  "tcga_ts_uni1_vs_streamed": {
+   "n_checked": 118,
+   "n_equal": 118
+  },
+  "panda_uni1_vs_ia03": {
+   "n_checked": 300,
+   "n_equal": 300
+  },
+  "panda_uni2h_vs_ia03": {
+   "n_checked": 300,
+   "n_equal": 300
+  },
+  "panda_uni2h_pt_vs_h5_random20": {
+   "n_checked": 20,
+   "n_equal": 20
+  }
+ },
+ "flow_reproductions": {
+  "labels_csv_ids": true,
+  "labels_csv_isup": true,
+  "denoise_kept_rows_violating_thresholds": 0,
+  "duplicate_groups_coassigned": "631/631",
+  "trained_fold_sets_equal_csv": {
+   "UNI": true,
+   "UNI2-h": true
+  },
+  "feature_and_prediction_sets_equal_labels": true
+ },
+ "r2_6b_complete": {
+  "n_in_cache": {
+   "A": 600,
+   "B": 600,
+   "C": 426,
+   "D": 118
+  },
+  "n_selected": {
+   "A": 600,
+   "B": 600,
+   "C": 426,
+   "D": 118
+  },
+  "complete": true,
+  "quick": false
+ }
+}

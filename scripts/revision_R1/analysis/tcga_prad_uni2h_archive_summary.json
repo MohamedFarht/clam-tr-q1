@@ -1,0 +1,18 @@
+{
+ "archive": "https://huggingface.co/datasets/MahmoodLab/UNI2-h-features/resolve/main/TCGA/TCGA-PRAD.tar.gz",
+ "content_length": 24572426954,
+ "members": 449,
+ "files": 449,
+ "total_file_bytes": 26888516318,
+ "h5_files": 449,
+ "sample_type_counts": {
+  "01": 449
+ },
+ "dx_in_cohort": 426,
+ "dx_found": 426,
+ "dx_missing": [],
+ "ts_in_cohort": 118,
+ "ts_found": 0,
+ "elapsed_min": 92.88003449440002,
+ "rate_MBps": 4.409348591036813
+}

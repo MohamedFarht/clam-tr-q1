@@ -1,0 +1,37 @@
+pairing,encoder,aggregator,seed,qwk,source
+primary,UNI,ABMIL,42,0.7193063350403938,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI,DualBranch,42,0.5347315890782063,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI,SpatialMult,42,0.5524590024857261,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI,SpatialAdd,42,0.7149429885977197,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI,RetNet,42,0.5172057338986473,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI,SpatialMultRetNet,42,0.5576237079115247,r1_01 rank_comparison_uni.tcga_cancer_R2 (seed-42 v20 checkpoints)
+primary,UNI2-h,ABMIL,42,0.6701933811741586,"nested seed 42 (v20 UNI2-h ABMIL checkpoints partly lost, E15), reproduced pipeline"
+primary,UNI2-h,DualBranch,42,0.6598961970717361,"v20_submitted seed 42, reproduced pipeline"
+primary,UNI2-h,SpatialMult,42,0.6348638426031501,"v20_submitted seed 42, reproduced pipeline"
+primary,UNI2-h,SpatialAdd,42,0.6291693753365493,"v20_submitted seed 42, reproduced pipeline"
+primary,UNI2-h,RetNet,42,0.436769578253992,"v20_submitted seed 42, reproduced pipeline"
+primary,UNI2-h,SpatialMultRetNet,42,0.4990813551848313,"v20_submitted seed 42, reproduced pipeline"
+sensitivity,UNI,ABMIL,42,0.7193063350403938,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI,DualBranch,42,0.5347315890782063,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI,SpatialMult,42,0.5524590024857261,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI,SpatialAdd,42,0.7149429885977197,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI,RetNet,42,0.5172057338986473,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI,SpatialMultRetNet,42,0.5576237079115247,r1_01 (no nested UNI v1 TCGA evaluation yet: R1_08)
+sensitivity,UNI2-h,ABMIL,42,0.6701933811741586,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,DualBranch,42,0.6284554521097858,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMult,42,0.6005789072778893,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,SpatialAdd,42,0.5253221626803068,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,RetNet,42,0.5222089145850746,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMultRetNet,42,0.6081478154138426,"nested seed 42, reproduced pipeline"
+sensitivity,UNI2-h,ABMIL,43,0.6991358259369198,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,DualBranch,43,0.6896727195626164,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMult,43,0.5749854216124941,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,SpatialAdd,43,0.6436897427621147,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,RetNet,43,0.5417717109304094,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMultRetNet,43,0.5749719950788403,"nested seed 43, reproduced pipeline"
+sensitivity,UNI2-h,ABMIL,44,0.691419842861684,"nested seed 44, reproduced pipeline"
+sensitivity,UNI2-h,DualBranch,44,0.6533999941066115,"nested seed 44, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMult,44,0.6410382884271533,"nested seed 44, reproduced pipeline"
+sensitivity,UNI2-h,SpatialAdd,44,0.6853738164213344,"nested seed 44, reproduced pipeline"
+sensitivity,UNI2-h,RetNet,44,0.4478872612687279,"nested seed 44, reproduced pipeline"
+sensitivity,UNI2-h,SpatialMultRetNet,44,0.5505366764607622,"nested seed 44, reproduced pipeline"

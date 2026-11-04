@@ -1,0 +1,29 @@
+{
+ "primary": {
+  "script_line": "H1: raw 0.0125 -> adj 0.0502, H2: raw 0.8823 -> adj 0.8823, H3: raw 0.1421 -> adj 0.2843, H4: raw 0.0210 -> adj 0.0629",
+  "h4_tau": -0.515,
+  "h4_p_two_sided": 0.021,
+  "h1_raw_nb_p_printed": 0.01255,
+  "holm_H1_with_H4_two_sided": 0.0502,
+  "holm_H4_two_sided": 0.0629410548941799,
+  "holm_H1_with_H4_one_sided": 0.0502,
+  "holm_H4_one_sided": 1.0,
+  "h4_p_one_sided_perm": 0.9931100344498277,
+  "h1_holm_below_005": false
+ },
+ "sensitivity": {
+  "script_line": "H1: raw 0.0125 -> adj 0.0502, H2: raw 0.8823 -> adj 0.8823, H3: raw 0.1421 -> adj 0.2843, H4: raw 0.0311 -> adj 0.0932",
+  "h4_tau": -0.485,
+  "h4_p_two_sided": 0.0311,
+  "h1_raw_nb_p_printed": 0.01255,
+  "holm_H1_with_H4_two_sided": 0.0502,
+  "holm_H4_two_sided": 0.09315072851531185,
+  "holm_H1_with_H4_one_sided": 0.0502,
+  "holm_H4_one_sided": 1.0,
+  "h4_p_one_sided_perm": 0.9894050529747351,
+  "h1_holm_below_005": false
+ },
+ "note": "H1 raw NB p = 0.0125453 (multiseed_tables_final_2026-11-02.json pairs['UNI|ABMIL|RetNet'].p_nb). H1 has the smallest p in the family under both pairings and both H4 sidedness choices (H4 two-sided 0.0210 / 0.0311 > 0.01255; one-sided 0.993 / 0.989), so its Holm factor is 4: adj = 0.05018 > 0.05.",
+ "h1_raw_nb_p_full_precision": 0.012545291939793958,
+ "h1_holm_adj_full_precision": 0.05018116775917583
+}

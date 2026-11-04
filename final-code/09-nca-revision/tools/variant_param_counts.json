@@ -1,0 +1,881 @@
+{
+ "generated_by": "tools/test_variant_models.py",
+ "date": "2026-10-30T12:04:54",
+ "torch": "2.11.0+cpu",
+ "python": "3.13.3",
+ "n_patches_synthetic": 300,
+ "v20_notebook": "CLAM-master/final-code/04-final-v20/CLAM_TR_v20_UNI_Colab.ipynb",
+ "published_baselines": {
+  "UNI": {
+   "ABMIL_bestHP": 790791,
+   "DualBranch_bestHP": 790791,
+   "SpatialMult_bestHP": 1839879,
+   "SpatialAdd_bestHP": 1839879,
+   "RetNet_bestHP": 4204295,
+   "SpatialMultRetNet_bestHP": 4204295
+  },
+  "UNI2-h": {
+   "ABMIL_bestHP": 1052935,
+   "DualBranch_bestHP": 1052935,
+   "SpatialMult_bestHP": 2102023,
+   "SpatialAdd_bestHP": 2102023,
+   "RetNet_bestHP": 4466439,
+   "SpatialMultRetNet_bestHP": 4466439
+  }
+ },
+ "variants": {
+  "UNI": {
+   "RetNetOnly": {
+    "total": 4204295,
+    "receives_gradient": 3941382,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "CLAM weighted-pooling branch removed: classifier on the mean-pooled block output only; gated attention only ranks patches for top-K and receives no gradient (stays at its seeded initialisation)"
+   },
+   "RetNet_fusionConcat": {
+    "total": 4207367,
+    "receives_gradient": 4207367,
+    "base": "RetNet",
+    "delta_vs_base": 3072,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "fusion: Linear(2x512 -> 6) on [M_clam; M_ret] instead of Linear(512 -> 6) on M_clam + M_ret"
+   },
+   "RetNet_fusionGated": {
+    "total": 4729095,
+    "receives_gradient": 4729095,
+    "base": "RetNet",
+    "delta_vs_base": 524800,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "fusion: g = sigmoid(W_g [M_clam; M_ret] + b), 512-d element-wise gate; M = g*M_clam + (1-g)*M_ret; same Linear(512 -> 6) head"
+   },
+   "RetNet_noGate": {
+    "total": 3941639,
+    "receives_gradient": 3941639,
+    "base": "RetNet",
+    "delta_vs_base": -262656,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the Swish gate (x * sigmoid(Linear(x)))"
+   },
+   "RetNet_noResidual": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the residual connection around the attention sub-layer (FFN internal residual kept)"
+   },
+   "RetNet_noNorm": {
+    "total": 4203271,
+    "receives_gradient": 4203271,
+    "base": "RetNet",
+    "delta_vs_base": -1024,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without GroupNorm(8, 512) after the attention output projection (FFN pre-LayerNorm kept)"
+   },
+   "RetNet_noFFN": {
+    "total": 2103559,
+    "receives_gradient": 2103559,
+    "base": "RetNet",
+    "delta_vs_base": -2100736,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the FFN sub-layer (LayerNorm + 512 -> 2048 -> 512 GELU MLP + its internal residual)"
+   },
+   "RetNet_K32": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 32,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 32 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K64": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 64,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 64 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K256": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 256,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 256 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K512": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 512,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 512 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "SMRN_gammaA": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "SpatialMultRetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": true,
+    "scheduled": true,
+    "note": "SpatialMultRetNet with the v20 default-HP gamma bank {0.80, ..., 0.99}; all other HPs best-HP"
+   },
+   "SMRN_gammaB": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "SpatialMultRetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": true,
+    "scheduled": true,
+    "note": "SpatialMultRetNet with 8 gammas log-uniform in (1 - gamma) from 0.50 to 0.995; all other HPs best-HP"
+   },
+   "RetNetOnly_attnPool": {
+    "total": 4204295,
+    "receives_gradient": 4204295,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "RetNetOnly with softmax(A_topk)-weighted pooling of the block output, so the gated-attention ranker receives a gradient (trained-ranker counterpart of RetNetOnly)"
+   }
+  },
+  "UNI2-h": {
+   "RetNetOnly": {
+    "total": 4466439,
+    "receives_gradient": 4203526,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "CLAM weighted-pooling branch removed: classifier on the mean-pooled block output only; gated attention only ranks patches for top-K and receives no gradient (stays at its seeded initialisation)"
+   },
+   "RetNet_fusionConcat": {
+    "total": 4469511,
+    "receives_gradient": 4469511,
+    "base": "RetNet",
+    "delta_vs_base": 3072,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "fusion: Linear(2x512 -> 6) on [M_clam; M_ret] instead of Linear(512 -> 6) on M_clam + M_ret"
+   },
+   "RetNet_fusionGated": {
+    "total": 4991239,
+    "receives_gradient": 4991239,
+    "base": "RetNet",
+    "delta_vs_base": 524800,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "fusion: g = sigmoid(W_g [M_clam; M_ret] + b), 512-d element-wise gate; M = g*M_clam + (1-g)*M_ret; same Linear(512 -> 6) head"
+   },
+   "RetNet_noGate": {
+    "total": 4203783,
+    "receives_gradient": 4203783,
+    "base": "RetNet",
+    "delta_vs_base": -262656,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the Swish gate (x * sigmoid(Linear(x)))"
+   },
+   "RetNet_noResidual": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the residual connection around the attention sub-layer (FFN internal residual kept)"
+   },
+   "RetNet_noNorm": {
+    "total": 4465415,
+    "receives_gradient": 4465415,
+    "base": "RetNet",
+    "delta_vs_base": -1024,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without GroupNorm(8, 512) after the attention output projection (FFN pre-LayerNorm kept)"
+   },
+   "RetNet_noFFN": {
+    "total": 2365703,
+    "receives_gradient": 2365703,
+    "base": "RetNet",
+    "delta_vs_base": -2100736,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "block without the FFN sub-layer (LayerNorm + 512 -> 2048 -> 512 GELU MLP + its internal residual)"
+   },
+   "RetNet_K32": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 32,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 32 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K64": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 64,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 64 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K256": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 256,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 256 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "RetNet_K512": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 512,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "top-K = 512 (published 128) for both branches (CLAM weighted sum and block input); K_actual = min(K, N)"
+   },
+   "SMRN_gammaA": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "SpatialMultRetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": true,
+    "scheduled": true,
+    "note": "SpatialMultRetNet with the v20 default-HP gamma bank {0.80, ..., 0.99}; all other HPs best-HP"
+   },
+   "SMRN_gammaB": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "SpatialMultRetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": true,
+    "scheduled": true,
+    "note": "SpatialMultRetNet with 8 gammas log-uniform in (1 - gamma) from 0.50 to 0.995; all other HPs best-HP"
+   },
+   "RetNetOnly_attnPool": {
+    "total": 4466439,
+    "receives_gradient": 4466439,
+    "base": "RetNet",
+    "delta_vs_base": 0,
+    "K_effective": 128,
+    "needs_coords": false,
+    "scheduled": true,
+    "note": "RetNetOnly with softmax(A_topk)-weighted pooling of the block output, so the gated-attention ranker receives a gradient (trained-ranker counterpart of RetNetOnly)"
+   }
+  }
+ },
+ "gamma_banks": {
+  "published": [
+   0.88,
+   0.9,
+   0.92,
+   0.94,
+   0.96,
+   0.98,
+   0.99,
+   0.995
+  ],
+  "A_v20_defaultHP": [
+   0.8,
+   0.85,
+   0.9,
+   0.93,
+   0.95,
+   0.97,
+   0.98,
+   0.99
+  ],
+  "B_loguniform_1mg_0.50_to_0.995": [
+   0.5,
+   0.741,
+   0.8659,
+   0.9305,
+   0.964,
+   0.9814,
+   0.9903,
+   0.995
+  ]
+ },
+ "checkpoint_equivalence": {
+  "RetNet_bestHP": {
+   "checkpoint": "G:/My Drive/CLAM_TR_Results/v20_fullscale/UNI/checkpoints/RetNet_bestHP_fold0_epoch.pt",
+   "strict_load": true,
+   "max_abs_logit_diff_module_v20_path": 0.0,
+   "max_abs_logit_diff_module_builder_path": 0.0,
+   "n_params": 4204295,
+   "logits_reference": [
+    4.497417,
+    3.401788,
+    -11.863731,
+    -10.54634,
+    -21.688749,
+    40.003513
+   ],
+   "RetNet_K32_logit_shift_with_published_weights": 7.769084930419922,
+   "RetNet_noResidual_logit_shift_with_published_weights": 42.420963287353516,
+   "RetNetOnly_logit_shift_with_published_weights": 4.456143379211426,
+   "real_slide_argmax_agreement": "8/8"
+  },
+  "SpatialMultRetNet_bestHP": {
+   "checkpoint": "G:/My Drive/CLAM_TR_Results/v20_fullscale/UNI/checkpoints/SpatialMultRetNet_bestHP_fold0_epoch.pt",
+   "strict_load": true,
+   "max_abs_logit_diff_module_v20_path": 0.0,
+   "max_abs_logit_diff_module_builder_path": 0.0,
+   "n_params": 4204295,
+   "logits_reference": [
+    -1.142064,
+    2.764058,
+    -5.776593,
+    -3.781808,
+    -4.375063,
+    12.377018
+   ],
+   "SMRN_gammaA_logit_shift_with_published_weights": 0.14538002014160156,
+   "SMRN_gammaB_logit_shift_with_published_weights": 0.5605573654174805
+  }
+ },
+ "paired_init": {
+  "UNI": {
+   "paired_init_vs_seeded_baseline": {
+    "RetNetOnly": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNet_fusionConcat": {
+     "identical_init_params": 4201217,
+     "total_params": 4207367,
+     "all_identical": false
+    },
+    "RetNet_fusionGated": {
+     "identical_init_params": 4204295,
+     "total_params": 4729095,
+     "all_identical": false
+    },
+    "RetNet_noGate": {
+     "identical_init_params": 1051136,
+     "total_params": 3941639,
+     "all_identical": false
+    },
+    "RetNet_noResidual": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNet_noNorm": {
+     "identical_init_params": 4203271,
+     "total_params": 4203271,
+     "all_identical": true
+    },
+    "RetNet_noFFN": {
+     "identical_init_params": 1312768,
+     "total_params": 2103559,
+     "all_identical": false
+    },
+    "RetNet_K32": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNet_K64": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNet_K256": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNet_K512": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "SMRN_gammaA": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "SMRN_gammaB": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    },
+    "RetNetOnly_attnPool": {
+     "identical_init_params": 4204295,
+     "total_params": 4204295,
+     "all_identical": true
+    }
+   }
+  },
+  "UNI2-h": {
+   "paired_init_vs_seeded_baseline": {
+    "RetNetOnly": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNet_fusionConcat": {
+     "identical_init_params": 4463361,
+     "total_params": 4469511,
+     "all_identical": false
+    },
+    "RetNet_fusionGated": {
+     "identical_init_params": 4466439,
+     "total_params": 4991239,
+     "all_identical": false
+    },
+    "RetNet_noGate": {
+     "identical_init_params": 1051136,
+     "total_params": 4203783,
+     "all_identical": false
+    },
+    "RetNet_noResidual": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNet_noNorm": {
+     "identical_init_params": 4465415,
+     "total_params": 4465415,
+     "all_identical": true
+    },
+    "RetNet_noFFN": {
+     "identical_init_params": 1312768,
+     "total_params": 2365703,
+     "all_identical": false
+    },
+    "RetNet_K32": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNet_K64": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNet_K256": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNet_K512": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "SMRN_gammaA": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "SMRN_gammaB": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    },
+    "RetNetOnly_attnPool": {
+     "identical_init_params": 4466439,
+     "total_params": 4466439,
+     "all_identical": true
+    }
+   }
+  }
+ },
+ "peak_memory_mb": 406.1,
+ "checks": [
+  {
+   "check": "[1024] six published configurations (both HP sets) reproduce the v20 parameter counts",
+   "passed": true,
+   "detail": "ABMIL 790,791, DualBranch 790,791, SpatialMult 1,839,879, SpatialAdd 1,839,879, RetNet 4,204,295, SpatialMultRetNet 4,204,295"
+  },
+  {
+   "check": "[1024] empty-spec builder == v20 factory for RetNet (state under same seed, logits, hp, classes)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] empty-spec builder == v20 factory for SpatialMultRetNet (state under same seed, logits, hp, classes)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] same seed -> identical initial weights to the baseline for K / gamma / noResidual / noNorm / RetNetOnly runs; fusion runs share all but the new layer",
+   "passed": true,
+   "detail": "RetNet_noGate: 1,051,136/3,941,639, RetNet_noFFN: 1,312,768/2,103,559 identical (a missing module shifts the RNG stream)"
+  },
+  {
+   "check": "[1024] dual_branch_embeddings: classifier(M_clam + M_ret) bit-identical to the v20 forward (5 dual-branch configs)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] dual_branch_embeddings: M_clam and M_ret each equal an independent re-computation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] reference block forward == v20 RetentionBlock forward (all components on)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_noGate: flag removes exactly 'gate' (module, keys, -262,656 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 2, param delta 262,656"
+  },
+  {
+   "check": "[1024] RetNet_noResidual: flag removes exactly 'residual' (module, keys, -0 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 0, param delta 0"
+  },
+  {
+   "check": "[1024] RetNet_noNorm: flag removes exactly 'norm' (module, keys, -1,024 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 2, param delta 1,024"
+  },
+  {
+   "check": "[1024] RetNet_noFFN: flag removes exactly 'ffn' (module, keys, -2,100,736 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 6, param delta 2,100,736"
+  },
+  {
+   "check": "[1024] RetNetOnly: classifier input == mean-pooled block output over the top-K (M_ret only, no M_clam)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNetOnly: gated attention receives no gradient and is unchanged by AdamW (ranker stays at init)",
+   "passed": true,
+   "detail": "262,913 attention parameters untrained"
+  },
+  {
+   "check": "[1024] RetNetOnly_attnPool (run 14): attention-weighted pooling gives the ranker a gradient",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_fusionConcat: classifier input re-computed by hand (concat); head shapes",
+   "passed": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "check": "[1024] RetNet_fusionGated: classifier input re-computed by hand (gated); head shapes",
+   "passed": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "check": "[1024] FusionDualBranchModel(fusion='add') loads the RetNet state strictly and reproduces the v20 logits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_bestHP: model.K = 128, block input = min(K, N=300) = 128 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_K32: model.K = 32, block input = min(K, N=300) = 32 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_K64: model.K = 64, block input = min(K, N=300) = 64 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_K256: model.K = 256, block input = min(K, N=300) = 256 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_K512: model.K = 512, block input = min(K, N=300) = 300 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] SpatialMultRetNet_bestHP: heads use gammas [0.88, 0.9, 0.92, 0.94, 0.96, 0.98, 0.99, 0.995] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] SMRN_gammaA: heads use gammas [0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] SMRN_gammaB: heads use gammas [0.5, 0.741, 0.8659, 0.9305, 0.964, 0.9814, 0.9903, 0.995] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet variants use plain RetentionHead (no decay) and record gamma_values_effective = None",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] same initial weights + different gamma bank -> different logits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] invalid specs are rejected (gamma on RetNet, fusion on single branch, unknown key, unknown name)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] forward + backward + AdamW step for 14 variants; parameter deltas as derived analytically",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] init-cache hook: fold worker gets the main-thread seeded state; other names untouched",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1024] RetNet_bestHP fold 0 best_model_state_dict: strict load into the module (v20 path + builder path); logits vs notebook-cell class",
+   "passed": true,
+   "detail": "max abs diff 0 / 0"
+  },
+  {
+   "check": "[1024] RetNet_K32 accepts the published RetNet state with strict=True (same layout)",
+   "passed": true,
+   "detail": "logit shift vs the published model on the same bag 7.77"
+  },
+  {
+   "check": "[1024] RetNet_noResidual accepts the published RetNet state with strict=True (same layout)",
+   "passed": true,
+   "detail": "logit shift vs the published model on the same bag 42.4"
+  },
+  {
+   "check": "[1024] RetNetOnly accepts the published RetNet state with strict=True (same layout)",
+   "passed": true,
+   "detail": "logit shift vs the published model on the same bag 4.46"
+  },
+  {
+   "check": "[1024] real-slide spot check: module RetNet + published weights vs published fold-0 predictions (CPU fp32 vs GPU AMP)",
+   "passed": true,
+   "detail": "8/8 argmax agree"
+  },
+  {
+   "check": "[1024] SpatialMultRetNet_bestHP fold 0 best_model_state_dict: strict load into the module (v20 path + builder path); logits vs notebook-cell class",
+   "passed": true,
+   "detail": "max abs diff 0 / 0"
+  },
+  {
+   "check": "[1024] SMRN_gammaA accepts the published SpatialMultRetNet state with strict=True (same layout)",
+   "passed": true,
+   "detail": "logit shift vs the published model on the same bag 0.145"
+  },
+  {
+   "check": "[1024] SMRN_gammaB accepts the published SpatialMultRetNet state with strict=True (same layout)",
+   "passed": true,
+   "detail": "logit shift vs the published model on the same bag 0.561"
+  },
+  {
+   "check": "[1536] six published configurations (both HP sets) reproduce the v20 parameter counts",
+   "passed": true,
+   "detail": "ABMIL 1,052,935, DualBranch 1,052,935, SpatialMult 2,102,023, SpatialAdd 2,102,023, RetNet 4,466,439, SpatialMultRetNet 4,466,439"
+  },
+  {
+   "check": "[1536] empty-spec builder == v20 factory for RetNet (state under same seed, logits, hp, classes)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] empty-spec builder == v20 factory for SpatialMultRetNet (state under same seed, logits, hp, classes)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] same seed -> identical initial weights to the baseline for K / gamma / noResidual / noNorm / RetNetOnly runs; fusion runs share all but the new layer",
+   "passed": true,
+   "detail": "RetNet_noGate: 1,051,136/4,203,783, RetNet_noFFN: 1,312,768/2,365,703 identical (a missing module shifts the RNG stream)"
+  },
+  {
+   "check": "[1536] dual_branch_embeddings: classifier(M_clam + M_ret) bit-identical to the v20 forward (5 dual-branch configs)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] dual_branch_embeddings: M_clam and M_ret each equal an independent re-computation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] reference block forward == v20 RetentionBlock forward (all components on)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_noGate: flag removes exactly 'gate' (module, keys, -262,656 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 2, param delta 262,656"
+  },
+  {
+   "check": "[1536] RetNet_noResidual: flag removes exactly 'residual' (module, keys, -0 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 0, param delta 0"
+  },
+  {
+   "check": "[1536] RetNet_noNorm: flag removes exactly 'norm' (module, keys, -1,024 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 2, param delta 1,024"
+  },
+  {
+   "check": "[1536] RetNet_noFFN: flag removes exactly 'ffn' (module, keys, -2,100,736 params, step) and changes the output",
+   "passed": true,
+   "detail": "unexpected keys 6, param delta 2,100,736"
+  },
+  {
+   "check": "[1536] RetNetOnly: classifier input == mean-pooled block output over the top-K (M_ret only, no M_clam)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNetOnly: gated attention receives no gradient and is unchanged by AdamW (ranker stays at init)",
+   "passed": true,
+   "detail": "262,913 attention parameters untrained"
+  },
+  {
+   "check": "[1536] RetNetOnly_attnPool (run 14): attention-weighted pooling gives the ranker a gradient",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_fusionConcat: classifier input re-computed by hand (concat); head shapes",
+   "passed": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "check": "[1536] RetNet_fusionGated: classifier input re-computed by hand (gated); head shapes",
+   "passed": true,
+   "detail": "max diff 0.00e+00"
+  },
+  {
+   "check": "[1536] FusionDualBranchModel(fusion='add') loads the RetNet state strictly and reproduces the v20 logits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_bestHP: model.K = 128, block input = min(K, N=300) = 128 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_K32: model.K = 32, block input = min(K, N=300) = 32 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_K64: model.K = 64, block input = min(K, N=300) = 64 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_K256: model.K = 256, block input = min(K, N=300) = 256 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet_K512: model.K = 512, block input = min(K, N=300) = 300 patches",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] SpatialMultRetNet_bestHP: heads use gammas [0.88, 0.9, 0.92, 0.94, 0.96, 0.98, 0.99, 0.995] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] SMRN_gammaA: heads use gammas [0.8, 0.85, 0.9, 0.93, 0.95, 0.97, 0.98, 0.99] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] SMRN_gammaB: heads use gammas [0.5, 0.741, 0.8659, 0.9305, 0.964, 0.9814, 0.9903, 0.995] in order (multiplicative spatial heads, needs_coords)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] RetNet variants use plain RetentionHead (no decay) and record gamma_values_effective = None",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] same initial weights + different gamma bank -> different logits",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] invalid specs are rejected (gamma on RetNet, fusion on single branch, unknown key, unknown name)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] forward + backward + AdamW step for 14 variants; parameter deltas as derived analytically",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "[1536] init-cache hook: fold worker gets the main-thread seeded state; other names untouched",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "peak process memory < 1 GB",
+   "passed": true,
+   "detail": "406 MB"
+  }
+ ],
+ "all_passed": true
+}

@@ -1,0 +1,639 @@
+{
+ "gates": [
+  {
+   "name": "R2 cancer-only QWK",
+   "got": 0.5172057338986473,
+   "want": 0.5172,
+   "tol": 5e-05,
+   "status": "PASS"
+  },
+  {
+   "name": "overall mean signed error (ia02 +0.836)",
+   "got": 0.8356807511737089,
+   "want": 0.836,
+   "tol": 0.0005,
+   "status": "PASS"
+  },
+  {
+   "name": "number of sites with n >= 4",
+   "got": 19.0,
+   "want": 19.0,
+   "tol": 0.0,
+   "status": "PASS"
+  },
+  {
+   "name": "number of sites with n >= 8",
+   "got": 15.0,
+   "want": 15.0,
+   "tol": 0.0,
+   "status": "PASS"
+  },
+  {
+   "name": "max |site QWK - ia02 site QWK| over the 19 sites",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-09,
+   "status": "PASS"
+  }
+ ],
+ "rule": "R2 slide-level E[ISUP], T = 1",
+ "B": 2000,
+ "sites": [
+  {
+   "site": "HC",
+   "n": 61,
+   "n_patients": 61,
+   "bias": 0.9836065573770492,
+   "bias_ci": [
+    0.655327868852459,
+    1.3114754098360655
+   ],
+   "qwk": 0.4088042970574498,
+   "qwk_ci": [
+    0.24288497360976297,
+    0.5730469572535603
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.4262295081967213,
+   "true5": 0.16393442622950818,
+   "label_sd": 1.2459016393442621,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.5901639344262295,
+   "exact": 0.29508196721311475,
+   "under_graded": 0.11475409836065574
+  },
+  {
+   "site": "EJ",
+   "n": 60,
+   "n_patients": 60,
+   "bias": 1.2833333333333334,
+   "bias_ci": [
+    1.0333333333333334,
+    1.5333333333333334
+   ],
+   "qwk": 0.298735665980594,
+   "qwk_ci": [
+    0.1897072135192684,
+    0.4171024791178803
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.5,
+   "true5": 0.05,
+   "label_sd": 0.9502923526765622,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.7666666666666667,
+   "exact": 0.2,
+   "under_graded": 0.03333333333333333
+  },
+  {
+   "site": "G9",
+   "n": 43,
+   "n_patients": 43,
+   "bias": 1.0232558139534884,
+   "bias_ci": [
+    0.7209302325581395,
+    1.372093023255814
+   ],
+   "qwk": 0.41015089163237306,
+   "qwk_ci": [
+    0.21856342387139552,
+    0.5894029594203962
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.4418604651162791,
+   "true5": 0.09302325581395349,
+   "label_sd": 1.0722922682231166,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.6511627906976745,
+   "exact": 0.27906976744186046,
+   "under_graded": 0.06976744186046512
+  },
+  {
+   "site": "YL",
+   "n": 42,
+   "n_patients": 25,
+   "bias": 0.2619047619047619,
+   "bias_ci": [
+    0.047619047619047616,
+    0.5
+   ],
+   "qwk": -0.06654991243432584,
+   "qwk_ci": [
+    -0.18811881188118829,
+    0.10448862246146319
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.8809523809523809,
+   "true5": 0.7380952380952381,
+   "label_sd": 0.6884205854667124,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.23809523809523808,
+   "exact": 0.6666666666666666,
+   "under_graded": 0.09523809523809523
+  },
+  {
+   "site": "KK",
+   "n": 40,
+   "n_patients": 40,
+   "bias": 0.55,
+   "bias_ci": [
+    0.25,
+    0.85
+   ],
+   "qwk": 0.4276279581728123,
+   "qwk_ci": [
+    0.15377984084880628,
+    0.6428864168618265
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.6,
+   "true5": 0.525,
+   "label_sd": 1.1913752557443855,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.45,
+   "exact": 0.425,
+   "under_graded": 0.125
+  },
+  {
+   "site": "V1",
+   "n": 31,
+   "n_patients": 31,
+   "bias": 1.064516129032258,
+   "bias_ci": [
+    0.7419354838709677,
+    1.4516129032258065
+   ],
+   "qwk": 0.567561940453883,
+   "qwk_ci": [
+    0.367926780709204,
+    0.7375226770384863
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.6774193548387096,
+   "true5": 0.3548387096774194,
+   "label_sd": 1.620626669300706,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.6451612903225806,
+   "exact": 0.3548387096774194,
+   "under_graded": 0.0
+  },
+  {
+   "site": "J4",
+   "n": 22,
+   "n_patients": 22,
+   "bias": 1.0454545454545454,
+   "bias_ci": [
+    0.6363636363636364,
+    1.4545454545454546
+   ],
+   "qwk": 0.48167539267015713,
+   "qwk_ci": [
+    0.26225522647247884,
+    0.6608939359770211
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.36363636363636365,
+   "true5": 0.045454545454545456,
+   "label_sd": 1.0295228775369205,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.6818181818181818,
+   "exact": 0.2727272727272727,
+   "under_graded": 0.045454545454545456
+  },
+  {
+   "site": "CH",
+   "n": 19,
+   "n_patients": 19,
+   "bias": 0.3684210526315789,
+   "bias_ci": [
+    -0.2631578947368421,
+    1.0526315789473684
+   ],
+   "qwk": 0.369111969111969,
+   "qwk_ci": [
+    -0.09153935690382656,
+    0.7045465823774195
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.3684210526315789,
+   "true5": 0.21052631578947367,
+   "label_sd": 1.190916684103659,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.42105263157894735,
+   "exact": 0.3157894736842105,
+   "under_graded": 0.2631578947368421
+  },
+  {
+   "site": "VP",
+   "n": 13,
+   "n_patients": 13,
+   "bias": 0.6153846153846154,
+   "bias_ci": [
+    0.0,
+    1.3076923076923077
+   ],
+   "qwk": 0.358744394618834,
+   "qwk_ci": [
+    -0.03539823008849541,
+    0.7059591747146615
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.5384615384615384,
+   "true5": 0.38461538461538464,
+   "label_sd": 1.309952797378954,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.3076923076923077,
+   "exact": 0.6153846153846154,
+   "under_graded": 0.07692307692307693
+  },
+  {
+   "site": "X4",
+   "n": 13,
+   "n_patients": 2,
+   "bias": 0.3076923076923077,
+   "bias_ci": [
+    -0.07692307692307693,
+    0.7692307692307693
+   ],
+   "qwk": 0.7314049586776858,
+   "qwk_ci": [
+    0.40167364016736407,
+    0.9602623906705539
+   ],
+   "qwk_boot_undefined": 4,
+   "pred5": 0.6153846153846154,
+   "true5": 0.6923076923076923,
+   "label_sd": 1.3846153846153846,
+   "exploratory": false,
+   "few_patients": true,
+   "over_graded": 0.23076923076923078,
+   "exact": 0.6923076923076923,
+   "under_graded": 0.07692307692307693
+  },
+  {
+   "site": "Y6",
+   "n": 11,
+   "n_patients": 2,
+   "bias": 0.8181818181818182,
+   "bias_ci": [
+    0.18181818181818182,
+    1.3636363636363635
+   ],
+   "qwk": 0.6247755834829443,
+   "qwk_ci": [
+    0.32751091703056767,
+    0.7904761904761904
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.36363636363636365,
+   "true5": 0.0,
+   "label_sd": 1.4937887931959075,
+   "exploratory": false,
+   "few_patients": true,
+   "over_graded": 0.7272727272727273,
+   "exact": 0.09090909090909091,
+   "under_graded": 0.18181818181818182
+  },
+  {
+   "site": "2A",
+   "n": 10,
+   "n_patients": 10,
+   "bias": 0.9,
+   "bias_ci": [
+    0.3,
+    1.5
+   ],
+   "qwk": 0.6502057613168724,
+   "qwk_ci": [
+    0.1721588695682969,
+    0.9197860962566845
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.2,
+   "true5": 0.2,
+   "label_sd": 1.6248076809271923,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.6,
+   "exact": 0.4,
+   "under_graded": 0.0
+  },
+  {
+   "site": "M7",
+   "n": 8,
+   "n_patients": 8,
+   "bias": 1.75,
+   "bias_ci": [
+    1.125,
+    2.375
+   ],
+   "qwk": 0.19999999999999996,
+   "qwk_ci": [
+    -0.1875,
+    0.5586206896551724
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.75,
+   "true5": 0.0,
+   "label_sd": 0.9682458365518543,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.875,
+   "exact": 0.125,
+   "under_graded": 0.0
+  },
+  {
+   "site": "WW",
+   "n": 8,
+   "n_patients": 1,
+   "bias": 0.5,
+   "bias_ci": [
+    0.125,
+    0.875
+   ],
+   "qwk": 0.0,
+   "qwk_ci": [
+    0.0,
+    0.0
+   ],
+   "qwk_boot_undefined": 12,
+   "pred5": 0.5,
+   "true5": 0.0,
+   "label_sd": 0.0,
+   "exploratory": false,
+   "few_patients": true,
+   "over_graded": 0.5,
+   "exact": 0.5,
+   "under_graded": 0.0
+  },
+  {
+   "site": "XK",
+   "n": 8,
+   "n_patients": 8,
+   "bias": 1.125,
+   "bias_ci": [
+    0.625,
+    1.625
+   ],
+   "qwk": 0.1428571428571429,
+   "qwk_ci": [
+    0.0,
+    0.4545454545454546
+   ],
+   "qwk_boot_undefined": 1,
+   "pred5": 0.75,
+   "true5": 0.25,
+   "label_sd": 0.8569568250501305,
+   "exploratory": false,
+   "few_patients": false,
+   "over_graded": 0.75,
+   "exact": 0.25,
+   "under_graded": 0.0
+  },
+  {
+   "site": "FC",
+   "n": 7,
+   "n_patients": 7,
+   "bias": 0.42857142857142855,
+   "bias_ci": [
+    -0.2857142857142857,
+    1.1428571428571428
+   ],
+   "qwk": 0.7292817679558011,
+   "qwk_ci": [
+    0.18604651162790709,
+    0.9278350515463918
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.5714285714285714,
+   "true5": 0.2857142857142857,
+   "label_sd": 1.2936264483053452,
+   "exploratory": true,
+   "few_patients": false,
+   "over_graded": 0.42857142857142855,
+   "exact": 0.42857142857142855,
+   "under_graded": 0.14285714285714285
+  },
+  {
+   "site": "XJ",
+   "n": 7,
+   "n_patients": 7,
+   "bias": 0.5714285714285714,
+   "bias_ci": [
+    0.0,
+    1.4285714285714286
+   ],
+   "qwk": 0.7543859649122807,
+   "qwk_ci": [
+    0.1428571428571429,
+    1.0
+   ],
+   "qwk_boot_undefined": 0,
+   "pred5": 0.42857142857142855,
+   "true5": 0.2857142857142857,
+   "label_sd": 1.4568627181693672,
+   "exploratory": true,
+   "few_patients": false,
+   "over_graded": 0.2857142857142857,
+   "exact": 0.7142857142857143,
+   "under_graded": 0.0
+  },
+  {
+   "site": "QU",
+   "n": 5,
+   "n_patients": 5,
+   "bias": 1.4,
+   "bias_ci": [
+    0.6,
+    2.4
+   ],
+   "qwk": 0.21052631578947367,
+   "qwk_ci": [
+    0.0,
+    0.30379746835443044
+   ],
+   "qwk_boot_undefined": 25,
+   "pred5": 0.2,
+   "true5": 0.0,
+   "label_sd": 0.4898979485566356,
+   "exploratory": true,
+   "few_patients": false,
+   "over_graded": 0.8,
+   "exact": 0.2,
+   "under_graded": 0.0
+  },
+  {
+   "site": "HI",
+   "n": 4,
+   "n_patients": 4,
+   "bias": 0.0,
+   "bias_ci": [
+    -0.75,
+    0.75
+   ],
+   "qwk": 0.9215686274509804,
+   "qwk_ci": [
+    -0.7799999999999984,
+    0.9473684210526316
+   ],
+   "qwk_boot_undefined": 137,
+   "pred5": 0.5,
+   "true5": 0.5,
+   "label_sd": 1.7853571071357126,
+   "exploratory": true,
+   "few_patients": false,
+   "over_graded": 0.25,
+   "exact": 0.5,
+   "under_graded": 0.25
+  }
+ ],
+ "pooled_small_sites": {
+  "site": "8 sites with n <= 3 (pooled)",
+  "n": 14,
+  "n_patients": 12,
+  "bias": 0.5714285714285714,
+  "bias_ci": [
+   -0.14285714285714285,
+   1.2857142857142858
+  ],
+  "qwk": 0.5238095238095238,
+  "qwk_ci": [
+   -0.0077821011673153695,
+   0.8454775846546116
+  ],
+  "qwk_boot_undefined": 0,
+  "pred5": 0.7142857142857143,
+  "true5": 0.35714285714285715,
+  "label_sd": 1.349603116263656,
+  "exploratory": true,
+  "few_patients": false,
+  "over_graded": 0.35714285714285715,
+  "exact": 0.42857142857142855,
+  "under_graded": 0.21428571428571427,
+  "sites": [
+   "H9",
+   "XQ",
+   "MG",
+   "TP",
+   "4L",
+   "SU",
+   "TK",
+   "XA"
+  ]
+ },
+ "overall": {
+  "site": "All cancer slides",
+  "n": 426,
+  "n_patients": 380,
+  "bias": 0.8356807511737089,
+  "bias_ci": [
+   0.7276995305164319,
+   0.9436619718309859
+  ],
+  "qwk": 0.5172057338986473,
+  "qwk_ci": [
+   0.4561940116478344,
+   0.5741886914051582
+  ],
+  "qwk_boot_undefined": 0,
+  "pred5": 0.5375586854460094,
+  "true5": 0.2676056338028169,
+  "label_sd": 1.3600951931812557,
+  "exploratory": false,
+  "few_patients": false,
+  "over_graded": 0.5492957746478874,
+  "exact": 0.36619718309859156,
+  "under_graded": 0.08450704225352113
+ },
+ "heterogeneity_n_ge_8": {
+  "n_sites": 15,
+  "n_slides": 389,
+  "between_var": 0.1312515048309055,
+  "perm_p": 0.00019998000199980003,
+  "n_perm": 10000,
+  "kw_H": 43.66277330395303,
+  "kw_p": 6.707727185261972e-05
+ },
+ "heterogeneity_n_ge_4": {
+  "n_sites": 19,
+  "n_slides": 412,
+  "between_var": 0.13898753881609505,
+  "perm_p": 0.00029997000299970003,
+  "n_perm": 10000,
+  "kw_H": 49.02302994439712,
+  "kw_p": 0.00010591750301475455
+ },
+ "heterogeneity_patient_level_ge_8_patients": {
+  "n_sites": 12,
+  "n_slides": 340,
+  "between_var": 0.12059903707792777,
+  "perm_p": 0.0011998800119988001,
+  "n_perm": 10000,
+  "kw_H": 35.049494497102486,
+  "kw_p": 0.0002431859551865891,
+  "sites": [
+   "HC",
+   "EJ",
+   "G9",
+   "KK",
+   "V1",
+   "YL",
+   "J4",
+   "CH",
+   "VP",
+   "2A",
+   "M7",
+   "XK"
+  ]
+ },
+ "spearman_qwk_vs_label_sd_n_ge_4": {
+  "rho": 0.8649122807017543,
+  "p": 1.7651302951832295e-06,
+  "n_sites": 19
+ },
+ "spearman_qwk_vs_label_sd_n_ge_8": {
+  "rho": 0.8607142857142854,
+  "p": 3.8055250226647814e-05,
+  "n_sites": 15
+ },
+ "n_sites_ge8_bias_ci_above_0": 12,
+ "n_sites_ge4_bias_ci_above_0": 13,
+ "site_counts_all": {
+  "2A": 10,
+  "4L": 1,
+  "CH": 19,
+  "EJ": 60,
+  "FC": 7,
+  "G9": 43,
+  "H9": 3,
+  "HC": 61,
+  "HI": 4,
+  "J4": 22,
+  "KK": 40,
+  "M7": 8,
+  "MG": 2,
+  "QU": 5,
+  "SU": 1,
+  "TK": 1,
+  "TP": 2,
+  "V1": 31,
+  "VP": 13,
+  "WW": 8,
+  "X4": 13,
+  "XA": 1,
+  "XJ": 7,
+  "XK": 8,
+  "XQ": 3,
+  "Y6": 11,
+  "YL": 42
+ }
+}

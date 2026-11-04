@@ -14,7 +14,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import cohen_kappa_score
 
-sys.path.insert(0, '.claude/bin')
+sys.path.insert(0, 'scripts')
 from q1_fig_style import apply_style, COLORS, FIG_DOUBLE, save_fig
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -89,7 +89,7 @@ print(f'Cancer-only: {kappa_cancer:.4f} [{ci_cancer[0]:.4f}, {ci_cancer[1]:.4f}]
 print(f'Full cohort: {kappa_full:.4f} [{ci_full[0]:.4f}, {ci_full[1]:.4f}]')
 print(f'Random-20  : {kappa_rand20:.4f} [{ci_rand20[0]:.4f}, {ci_rand20[1]:.4f}] (across-seed)')
 
-# DSPA-U-MIL published numbers (Hao et al. Medical Image Analysis 2026; updated S121 from MIA 2026 PDF)
+# DSPA-U-MIL published numbers (Hao et al. Medical Image Analysis 2026; updated from the MIA 2026 PDF)
 # Mean ± 1.96σ for 95% CI from reported σ
 def dspa_ci(mean, sigma):
     return mean - 1.96 * sigma, mean + 1.96 * sigma

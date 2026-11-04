@@ -14,7 +14,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import cohen_kappa_score
 
-sys.path.insert(0, '.claude/bin')
+sys.path.insert(0, 'scripts')
 from q1_fig_style import apply_style, COLORS, FIG_DOUBLE_TALL, save_fig
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')

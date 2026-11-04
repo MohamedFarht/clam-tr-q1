@@ -1,0 +1,339 @@
+{
+ "meta": {
+  "script": "analysis/bag_sizes.py",
+  "run": "2026-10-30T14:10:52",
+  "runtime_s": 65.1,
+  "bytes_per_patch_pt": {
+   "uni1": 4104,
+   "uni2h": 6152
+  },
+  "note": "IQR = 25th-75th percentile (numpy linear interpolation)"
+ },
+ "rows": {
+  "panda_uni1_ours_full": {
+   "cohort": "PANDA training cohort (9,128)",
+   "material": "FFPE needle biopsy",
+   "features": "UNI v1, our pipeline",
+   "count_source": "exact (file size; verified)",
+   "n": 9128,
+   "median": 457.0,
+   "q25": 347.0,
+   "q75": 563.0,
+   "min": 14.0,
+   "max": 2404.0,
+   "mean": 461.45574057844,
+   "total": 4212168.0
+  },
+  "panda_uni2h_provider_full": {
+   "cohort": "PANDA training cohort (9,128)",
+   "material": "FFPE needle biopsy",
+   "features": "UNI2-h, provider pipeline (MahmoodLab/UNI2-h-features)",
+   "count_source": "exact (file size of the .pt copy; h5 header where the copy is empty or absent; verified)",
+   "n": 9128,
+   "median": 538.0,
+   "q25": 414.0,
+   "q75": 656.0,
+   "min": 21.0,
+   "max": 2770.0,
+   "mean": 540.9669149868537,
+   "total": 4937946.0
+  },
+  "tcga_dx_uni1_ours": {
+   "cohort": "TCGA-PRAD DX (426)",
+   "material": "FFPE radical prostatectomy",
+   "features": "UNI v1, our pipeline",
+   "count_source": "exact (file size; verified)",
+   "n": 426,
+   "median": 13505.5,
+   "q25": 6698.5,
+   "q75": 18625.0,
+   "min": 309.0,
+   "max": 43959.0,
+   "mean": 13303.969483568075,
+   "total": 5667491.0
+  },
+  "tcga_dx_uni2h_provider": {
+   "cohort": "TCGA-PRAD DX (426)",
+   "material": "FFPE radical prostatectomy",
+   "features": "UNI2-h, provider archive TCGA/TCGA-PRAD.tar.gz",
+   "count_source": "estimated from archive member sizes (calibrated)",
+   "n": 426,
+   "median": 8130.0,
+   "q25": 4099.0,
+   "q75": 13611.5,
+   "min": 7.0,
+   "max": 46173.0,
+   "mean": 9810.854460093897,
+   "total": 4179424.0
+  },
+  "tcga_ts_uni1_ours": {
+   "cohort": "TCGA-PRAD TS benign (118)",
+   "material": "frozen section, solid tissue normal",
+   "features": "UNI v1, our pipeline",
+   "count_source": "exact (file size; verified)",
+   "n": 118,
+   "median": 2263.0,
+   "q25": 1255.5,
+   "q75": 3903.0,
+   "min": 413.0,
+   "max": 11650.0,
+   "mean": 3013.169491525424,
+   "total": 355554.0
+  }
+ },
+ "extra_rows": {
+  "panda_uni1_ours_streamed_sample": {
+   "n": 1200,
+   "median": 450.0,
+   "q25": 333.75,
+   "q75": 553.25,
+   "min": 26.0,
+   "max": 2404.0,
+   "mean": 451.5825,
+   "total": 541899.0
+  },
+  "panda_uni1_ours_ia03_sample300": {
+   "n": 300,
+   "median": 459.0,
+   "q25": 328.5,
+   "q75": 559.0,
+   "min": 26.0,
+   "max": 1879.0,
+   "mean": 454.24,
+   "total": 136272.0
+  },
+  "panda_uni2h_provider_ia03_sample300": {
+   "n": 300,
+   "median": 543.0,
+   "q25": 390.5,
+   "q75": 647.75,
+   "min": 29.0,
+   "max": 2186.0,
+   "mean": 532.3966666666666,
+   "total": 159719.0
+  },
+  "tcga_dx_uni2h_provider_ia04_rule_6152": {
+   "n": 426,
+   "median": 8238.812743823146,
+   "q25": 4156.019180754227,
+   "q75": 13790.366384915475,
+   "min": 11.621586475942783,
+   "max": 46768.35500650195,
+   "mean": 9940.879288845339,
+   "total": 4234814.5770481145
+  },
+  "tcga_all449_uni2h_provider_ia04_rule_6152": {
+   "n": 449,
+   "median": 8000.834850455137,
+   "q25": 3962.187256176853,
+   "q75": 13657.53055916775,
+   "min": 11.621586475942783,
+   "max": 46768.35500650195,
+   "mean": 9734.287550574749,
+   "total": 4370695.110208062
+  },
+  "tcga_all449_uni2h_provider_calibrated": {
+   "n": 449,
+   "median": 7895.0,
+   "q25": 3908.0,
+   "q75": 13481.0,
+   "min": 7.0,
+   "max": 46173.0,
+   "mean": 9606.875278396437,
+   "total": 4313487.0
+  },
+  "tcga_dx_uni1_ours_streamed": {
+   "n": 426,
+   "median": 13505.5,
+   "q25": 6698.5,
+   "q75": 18625.0,
+   "min": 309.0,
+   "max": 43959.0,
+   "mean": 13303.969483568075,
+   "total": 5667491.0
+  },
+  "tcga_ts_uni1_ours_streamed": {
+   "n": 118,
+   "median": 2263.0,
+   "q25": 1255.5,
+   "q75": 3903.0,
+   "min": 413.0,
+   "max": 11650.0,
+   "mean": 3013.169491525424,
+   "total": 355554.0
+  }
+ },
+ "ratios": {
+  "panda_to_tcga_dx_median_ratio": {
+   "uni1_ours": 29.552516411378555,
+   "uni2h_provider": 15.111524163568774,
+   "uni2h_provider_ia04_rule": 15.313778334243766
+  },
+  "panda_to_tcga_dx_mean_ratio": {
+   "uni1_ours": 28.830434457032432,
+   "uni2h_provider": 18.13577538347667
+  },
+  "panda_to_tcga_ts_median_ratio_uni1": 4.951859956236324,
+  "provider_over_ours_same_slide": {
+   "panda": {
+    "n": 9128,
+    "median": 1.1753749799261282,
+    "q25": 1.1506546066927423,
+    "q75": 1.2046814798189505,
+    "spearman": 0.996093179093824
+   },
+   "tcga_dx": {
+    "n": 426,
+    "median": 0.604894062716667,
+    "q25": 0.450776954161831,
+    "q75": 1.0265051020562181,
+    "spearman": 0.8115894663581106
+   }
+  }
+ },
+ "verification": {
+  "panda_uni1_vs_streamed": {
+   "n_checked": 1200,
+   "n_equal": 1200
+  },
+  "tcga_dx_uni1_vs_streamed": {
+   "n_checked": 426,
+   "n_equal": 426
+  },
+  "tcga_ts_uni1_vs_streamed": {
+   "n_checked": 118,
+   "n_equal": 118
+  },
+  "panda_uni1_vs_ia03": {
+   "n_checked": 300,
+   "n_equal": 300
+  },
+  "panda_uni2h_vs_ia03": {
+   "n_checked": 300,
+   "n_equal": 300
+  },
+  "panda_uni2h_pt_vs_h5_random20": {
+   "n_checked": 20,
+   "n_equal": 20
+  },
+  "panda_uni2h_source": {
+   "pt_copy": 9111,
+   "h5_header": 17,
+   "pt_copy_zero_bytes": 9,
+   "pt_copy_absent": 3,
+   "pt_copy_bad_container": 5,
+   "pt_copy_bad_container_sizes": [
+    4096,
+    4096,
+    4096,
+    4096,
+    4096
+   ],
+   "pt_copy_inconsistent_with_h5_size": 0,
+   "h5_size_model": {
+    "slope": 6284.081398531021,
+    "intercept": 31804.118100172218,
+    "n_fit": 9111
+   },
+   "rule": "a .pt copy is used when its zip overhead (size mod bytes-per-patch) lies in the intact range and its count agrees within 2 patches with the count implied by the h5 file size; otherwise the h5 header is read"
+  },
+  "container_overhead_bytes": {
+   "panda_uni1": [
+    2125,
+    2181
+   ],
+   "panda_uni2h": [
+    2125,
+    2181
+   ],
+   "tcga_dx_uni1": [
+    2501,
+    2557
+   ],
+   "tcga_ts_uni1": [
+    2501,
+    2557
+   ]
+  }
+ },
+ "provider_tcga_calibration": {
+  "n_exact_members": 8,
+  "slope_bytes_per_patch": 6230.7941682151495,
+  "intercept_bytes": 26616.793018458815,
+  "loo_rel_error_calibrated": {
+   "max_abs": 9.641849278289355e-05,
+   "mean": -6.213045538215507e-06
+  },
+  "rel_error_ia04_rule": {
+   "max_abs": 0.028369160567664878,
+   "mean": 0.01527633124011632
+  },
+  "members": [
+   {
+    "size": 1752448,
+    "n": 277
+   },
+   {
+    "size": 135976368,
+    "n": 21819
+   },
+   {
+    "size": 11105416,
+    "n": 1778
+   },
+   {
+    "size": 148443624,
+    "n": 23820
+   },
+   {
+    "size": 59012440,
+    "n": 9467
+   },
+   {
+    "size": 135570784,
+    "n": 21754
+   },
+   {
+    "size": 107179632,
+    "n": 17197
+   },
+   {
+    "size": 61823328,
+    "n": 9918
+   }
+  ]
+ },
+ "missing_files": {
+  "panda_uni1": {
+   "n": 0,
+   "ids": []
+  },
+  "panda_uni2h_pt_copy_empty_or_absent": {
+   "n": 17,
+   "ids": [
+    "efadb69675bdbc972dc32aac8f0aed11",
+    "cf7f123c8b625d018cd97190a3fb3d51",
+    "c7bd85a7a10ef6226a9873afaf00d3a2",
+    "c7ddeaad5609cc586d0668dd9a9f9dcf",
+    "cf55f513b16209a90e3d71b1f5234c95",
+    "c7b0acedb4eb5178f14ae30d1c3053b7",
+    "efc999f01b27bc25d9a75a5583dbd938",
+    "c7e5735bcf728c93fa7dfcb24b975ead",
+    "cf9442b28b0296a240c1766e910ab08f",
+    "cf8b47846bb4ca7eb4445600a32480b1"
+   ]
+  },
+  "panda_uni2h": {
+   "n": 0,
+   "ids": []
+  },
+  "tcga_dx_uni1": {
+   "n": 0,
+   "ids": []
+  },
+  "tcga_ts_uni1": {
+   "n": 0,
+   "ids": []
+  }
+ }
+}

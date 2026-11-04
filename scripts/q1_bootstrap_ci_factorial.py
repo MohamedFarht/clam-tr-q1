@@ -22,7 +22,7 @@ OUT_TEX = Path('papers/NCA 2026/figures/factorial_ci_inline.tex')
 
 N_BOOT = 10000
 SEED = 42
-HP = 'best'  # the headline configuration (gamma bestHP per CODE_INDEX)
+HP = 'best'  # the headline configuration (gamma bestHP)
 
 AGG_ORDER = ['ABMIL', 'DualBranch', 'SpatialMult', 'SpatialAdd', 'RetNet',
              'SpatialMultRetNet']

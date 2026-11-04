@@ -173,7 +173,7 @@ print(f'  DSPA-MIL CLAM-SB              : 0.6890 +/- 0.022')
 print(f'  DSPA-MIL CLAM-MB              : 0.7270 +/- 0.020')
 print(f'  DSPA-MIL (their proposed best): 0.7420 +/- 0.037')
 print()
-print(f'  Synthetic-95% benign estimate (S118):  0.71  (replaced)')
+print(f'  Synthetic-95% benign estimate (earlier audit):  0.71  (replaced)')
 print(f'  REAL-benign full cohort  (A)  : {qwk_full:.4f}')
 print(f'  REAL-benign random-20    (B)  : {qwk_B_mean:.4f}  '
       f'(95% range across seeds [{qwk_B_lo:.4f}, {qwk_B_hi:.4f}])')

@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import cohen_kappa_score
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, '.claude/bin')
+sys.path.insert(0, 'scripts')
 from q1_fig_style import apply_style, COLORS, FIG_DOUBLE, save_fig
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')

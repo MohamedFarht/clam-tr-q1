@@ -1,0 +1,46 @@
+{
+ "generated_by": "tools/test_clam_models.py",
+ "date": "2026-10-30T13:36:45",
+ "counts_by_input_dim": {
+  "CLAM_SB": {
+   "1024": 796947,
+   "1536": 1059091
+  },
+  "CLAM_MB": {
+   "1024": 798232,
+   "1536": 1060376
+  }
+ },
+ "by_encoder": {
+  "UNI": {
+   "CLAM_SB": 796947,
+   "CLAM_MB": 798232
+  },
+  "UNI2-h": {
+   "CLAM_SB": 1059091,
+   "CLAM_MB": 1060376
+  }
+ },
+ "reference_v20_ABMIL": {
+  "UNI": 790791,
+  "UNI2-h": 1052935
+ },
+ "breakdown_UNI_v1": {
+  "fc_1024_to_512": 524800,
+  "gated_attention_SB": 262913,
+  "gated_attention_MB": 264198,
+  "bag_classifiers": 3078,
+  "instance_classifiers": 6156
+ },
+ "note": "CLAM_SB = v20 ABMIL architecture (fc 512 + gated attention 256 + linear 6) + 6 instance classifiers (512 -> 2); CLAM_MB adds 5 attention heads (6-way attention_c) and uses 6 one-output bag classifiers.",
+ "clam_settings": {
+  "gate": true,
+  "size_arg": "small",
+  "dropout": 0.25,
+  "k_sample": 8,
+  "inst_loss": "ce",
+  "subtyping": true,
+  "bag_weight": 0.7,
+  "attention_temperature": 1.0
+ }
+}

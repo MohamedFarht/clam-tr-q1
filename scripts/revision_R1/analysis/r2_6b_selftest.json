@@ -1,0 +1,27 @@
+{
+ "run": "2026-10-30T14:11:37",
+ "check": "chunked torch-zip reader vs torch.load(weights_only=True)",
+ "files": [
+  {
+   "file": "0005f7aaab2800f6170c399693a96917.pt",
+   "n": 425,
+   "n_torch": 425,
+   "max_abs_mean_diff": 0.0,
+   "sample_equal": true
+  },
+  {
+   "file": "TCGA-CH-5761-11A-01-TS1.bf06da2a-34df-46d6-929f-fdccb3e40053.pt",
+   "n": 1085,
+   "n_torch": 1085,
+   "max_abs_mean_diff": 0.0,
+   "sample_equal": true
+  },
+  {
+   "file": "TCGA-2A-A8VT-01Z-00-DX1.F2CD9AAB-7B40-46A4-832B-1279A8A77737.pt",
+   "n": 17914,
+   "n_torch": 17914,
+   "max_abs_mean_diff": 0.0,
+   "sample_equal": true
+  }
+ ]
+}

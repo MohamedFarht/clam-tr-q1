@@ -24,7 +24,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, cohen_kappa_score
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, '.claude/bin')
+sys.path.insert(0, 'scripts')
 from q1_fig_style import apply_style, COLORS, save_fig
 
 apply_style()
