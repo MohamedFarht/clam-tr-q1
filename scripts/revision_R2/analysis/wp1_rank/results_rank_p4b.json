@@ -1,0 +1,2753 @@
+{
+ "script": "r2_wp1_rank_p4b.py",
+ "scope": "post hoc (second review); CPU only; read-only on the project",
+ "pre_specification": "revision_R2/01_decision_and_plan.md, section 11, bullet 'P4b' (2026-12-05 17:58)",
+ "inputs_sha256": {
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/r1_05_results.json": "167f9c4871898e652b09ed63597dea15f62f4ddb1459850ea6390efd41d6ded9",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/r1_08_results.json": "d8d553223429388f73832ab315f0548c07d91d8523f59677b30e66928b358bc8",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/multiseed_tables_final_2026-11-02.json": "528012d5b1f406e75ad8785f4c6759b8bc8099022da0922f28987833bb87f8d4",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/stat_audit/a1_fold_qwk.json": "2646a6a577ed6e7e6d51e93b2153305509be57808cd10add17073b4500f714eb",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/tcga_cells_nested.csv": "e466a918033173e30625f009602631e8ce965f360f1205e4de1e35a1658c194b",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/manuscript/tables/tab_external_uni2h_nested.tex": "4094d81cae5246ef67698b3a44c61480e0acbdc22dde7f567e21c18a933c062d",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/manuscript/tables/tab_multiseed.tex": "a3c47a012f3db061ea2240a23f960507c7bccabcd0c2c41aa224ff7cff5aa436",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/manuscript/supplementary_revised.md": "ac213fd5122cd405a83a0fa5ea3f0e007c4a324a7db774f34918b0316c8b0724",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/manuscript/supplementary_revised.md": "7b44eae9bd16bad9349a4c8f26693abc2d740cd1592c0d3ea9ba81bf2eb2ef20",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/upload_EM/manuscript_R1.tex": "daee91f3c28a3f50ee57e4c6a853633f84e1c40442104c3f5ff6350d8e2f4e5a",
+  "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/01_decision_and_plan.md": "8fb614147905e00f1fabe99548bd8e27a73d968127afafcbc71684874099a417",
+  "<SCRATCH_DIR>/r2_wp1_rank/results_rank.json": "6a3aa2937c2e6ac16a99352b46b93c3dfaa10ee3ef39cb351df75758ae9234de"
+ },
+ "inventory_bag_subsampling": {
+  "nested|42|provider_trident_archive": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "nested|42|reproduced_clam_pipeline": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "nested|43|provider_trident_archive": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "nested|43|reproduced_clam_pipeline": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "nested|44|provider_trident_archive": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "nested|44|reproduced_clam_pipeline": {
+   "ABMIL": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "v20_submitted|42|provider_trident_archive": {
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  },
+  "v20_submitted|42|reproduced_clam_pipeline": {
+   "DualBranch": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "RetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialAdd": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMult": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "SpatialMultRetNet": [
+    "128",
+    "256",
+    "512",
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ]
+  }
+ },
+ "gates": [
+  {
+   "name": "A1 nested seeds 42, 43, 44: all six aggregators x 7 sizes present for both feature sources",
+   "got": {
+    "nested|42|provider_trident_archive": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "nested|42|reproduced_clam_pipeline": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "nested|43|provider_trident_archive": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "nested|43|reproduced_clam_pipeline": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "nested|44|provider_trident_archive": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "nested|44|reproduced_clam_pipeline": [
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "v20_submitted|42|provider_trident_archive": [
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ],
+    "v20_submitted|42|reproduced_clam_pipeline": [
+     "DualBranch",
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet"
+    ]
+   },
+   "want": true,
+   "tol": null,
+   "source": "r1_05_results.json bag_subsampling.summary",
+   "status": "PASS"
+  },
+  {
+   "name": "A2 every nested entry has per-draw records for draws 0-4",
+   "got": true,
+   "want": true,
+   "tol": null,
+   "source": "r1_05_results.json bag_subsampling.per_draw",
+   "status": "PASS"
+  },
+  {
+   "name": "A3 summary cancer_qwk_R2_mean == mean of the five per-draw values (primary source), max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05 bag_subsampling",
+   "status": "PASS"
+  },
+  {
+   "name": "A4 full bags are deterministic: max range of the five full-bag draw values (primary source)",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_05 bag_subsampling.per_draw",
+   "status": "PASS"
+  },
+  {
+   "name": "A5 median number of patches used per cancer slide == nominal bag size (128 ... 4,096), max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_05 bag_subsampling",
+   "status": "PASS"
+  },
+  {
+   "name": "A6 full-bag bag value == ensemble value configs[nested|s|agg|reproduced].R2.cancer_only.qwk, max |diff|",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05 configs",
+   "status": "PASS"
+  },
+  {
+   "name": "B1 tab_external_uni2h_nested.tex (R2 working copy): per-seed values, mean +/- SD (ddof 1) and provider-archive mean +/- SD reproduce at 4 dp (6 rows)",
+   "got": {
+    "rows": 6,
+    "mismatches": []
+   },
+   "want": true,
+   "tol": null,
+   "source": "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/manuscript/tables/tab_external_uni2h_nested.tex",
+   "status": "PASS"
+  },
+  {
+   "name": "B2 the six rows of the R1 uploaded table (label tab:external-uni2h-nested) are identical to the R2 table file",
+   "got": {
+    "ABMIL": 798,
+    "DualBranch": 799,
+    "SpatialMult": 800,
+    "SpatialAdd": 801,
+    "RetNet": 802,
+    "SpatialMultRetNet": 803
+   },
+   "want": true,
+   "tol": null,
+   "source": "revision_R1/upload_EM/manuscript_R1.tex",
+   "status": "PASS"
+  },
+  {
+   "name": "B3 Supplement S13(a2), row 'ABMIL (nested seed 42)' (the only nested entry it prints): 7 values at 3 dp, R2 working copy and R1",
+   "got": {
+    "r2": [
+     [
+      "0.651",
+      "0.656",
+      "0.671",
+      "0.673",
+      "0.671",
+      "0.671",
+      "0.670"
+     ],
+     693
+    ],
+    "r1": [
+     [
+      "0.651",
+      "0.656",
+      "0.671",
+      "0.673",
+      "0.671",
+      "0.671",
+      "0.670"
+     ],
+     691
+    ],
+    "want": [
+     "0.651",
+     "0.656",
+     "0.671",
+     "0.673",
+     "0.671",
+     "0.671",
+     "0.670"
+    ]
+   },
+   "want": true,
+   "tol": null,
+   "source": "supplementary_revised.md S13(a2)",
+   "status": "PASS"
+  },
+  {
+   "name": "B4 full-bag mean over seeds of the six UNI2-h values == tcga_cells_nested.csv UNI2-h cells (H4 input), max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "analysis/tcga_cells_nested.csv",
+   "status": "PASS"
+  },
+  {
+   "name": "B5 seed 42: full-bag six values == r1_05 h4.uni2h_cells_per_seed[42], max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05 h4",
+   "status": "PASS"
+  },
+  {
+   "name": "B5 seed 43: full-bag six values == r1_05 h4.uni2h_cells_per_seed[43], max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05 h4",
+   "status": "PASS"
+  },
+  {
+   "name": "B5 seed 44: full-bag six values == r1_05 h4.uni2h_cells_per_seed[44], max |diff|",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05 h4",
+   "status": "PASS"
+  },
+  {
+   "name": "C1 per-seed PANDA means (a1 recomputation, mean over the 5 folds) == multiseed_tables cells[UNI2-h|*].seed_means, max |diff|",
+   "got": 2.220446049250313e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "a1_fold_qwk.json; multiseed_tables",
+   "status": "PASS"
+  },
+  {
+   "name": "C2 three-seed PANDA means == multiseed_tables cells[UNI2-h|*].mean, max |diff|",
+   "got": 2.220446049250313e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "multiseed_tables",
+   "status": "PASS"
+  },
+  {
+   "name": "C3 three-seed PANDA means == r1_08 h4_confirmatory.x (UNI2-h part), max |diff|",
+   "got": 2.220446049250313e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_08 h4_confirmatory.x",
+   "status": "PASS"
+  },
+  {
+   "name": "C4 seed 42: own-seed PANDA means == r1_08 h4_sensitivity.per_seed_matched_panda[42].x (UNI2-h part), max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_08",
+   "status": "PASS"
+  },
+  {
+   "name": "C4 seed 43: own-seed PANDA means == r1_08 h4_sensitivity.per_seed_matched_panda[43].x (UNI2-h part), max |diff|",
+   "got": 1.1102230246251565e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_08",
+   "status": "PASS"
+  },
+  {
+   "name": "C4 seed 44: own-seed PANDA means == r1_08 h4_sensitivity.per_seed_matched_panda[44].x (UNI2-h part), max |diff|",
+   "got": 2.220446049250313e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_08",
+   "status": "PASS"
+  },
+  {
+   "name": "C5 tab_multiseed.tex (R2 working copy), UNI2-h rows: per-seed and three-seed PANDA means reproduce at 4 dp",
+   "got": [],
+   "want": true,
+   "tol": null,
+   "source": "<PROJECT_ROOT>/papers/NCA 2026/revision_R2/manuscript/tables/tab_multiseed.tex",
+   "status": "PASS"
+  },
+  {
+   "name": "D1 within-UNI2-h tau_b, full-bag three-seed cells vs three-seed PANDA == r1_08 within_encoder_nested[UNI2-h]",
+   "got": -0.6,
+   "want": -0.6,
+   "tol": 1e-12,
+   "source": "r1_08",
+   "status": "PASS"
+  },
+  {
+   "name": "D2 its exact two-sided p == r1_08 within_encoder_nested[UNI2-h].p_two_sided",
+   "got": 0.1361111111111111,
+   "want": 0.1361111111111111,
+   "tol": 1e-12,
+   "source": "r1_08",
+   "status": "PASS"
+  },
+  {
+   "name": "D3 R1 L808 prints it as -0.60 on UNI2-h (p = 0.14)",
+   "got": [
+    -0.6,
+    0.1361111111111111
+   ],
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L808",
+   "status": "PASS"
+  },
+  {
+   "name": "D4 seed-42 checkpoint sets (P4, UNI2-h): recomputed values == results_rank.json P4 values, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-15,
+   "source": "results_rank.json",
+   "status": "PASS"
+  },
+  {
+   "name": "D5 seed-42 checkpoint sets: recomputed ABMIL and RetNet ranks == P4",
+   "got": [],
+   "want": true,
+   "tol": null,
+   "source": "results_rank.json",
+   "status": "PASS"
+  }
+ ],
+ "definitions": {
+  "tcga": "cancer-only QWK (426 Diagnostic Slides), rule R2 = round(E[ISUP]) at T = 1, five-fold softmax-average ensemble of the nested seed-s checkpoints, reproduced-pipeline UNI2-h features; mean over the five subsampling draws (full bags: one evaluation); key r1_05_results.json bag_subsampling.summary['nested|<seed>|<agg>|reproduced_clam_pipeline|<size>'].cancer_qwk_R2_mean",
+  "panda_own_seed": "mean of the five nested outer-fold QWKs of that seed (multiseed_tables cells[UNI2-h|agg].seed_means; = main-text Table 6 per-seed columns)",
+  "panda_three_seed": "mean over seeds 42-44 (multiseed_tables cells[UNI2-h|agg].mean; = Table 6 Mean; the UNI2-h part of the PANDA side of H4)",
+  "ranks": "1 = highest cancer-only QWK among the six UNI2-h configurations; ties would share the lowest rank (none occurred)",
+  "spread": "highest minus lowest of the six values, from unrounded values",
+  "kendall": "scipy.stats.kendalltau default (tau-b), exact two-sided p (no ties), checked against an own enumeration of the null; n = 6",
+  "not_used": "provider-archive entries (nested|<seed>|<agg>|provider_trident_archive|<size>) exist for the same seeds and sizes; the pre-specification names no feature source, and P4b uses the primary source of R1 and of P4"
+ },
+ "per_seed": {
+  "42": {
+   "128": {
+    "values": {
+     "ABMIL": 0.6511461608293599,
+     "DualBranch": 0.596441573719692,
+     "SpatialMult": 0.6143225882583494,
+     "SpatialAdd": 0.6593781986749422,
+     "RetNet": 0.6761729673525162,
+     "SpatialMultRetNet": 0.6694964241503392
+    },
+    "ranks": {
+     "ABMIL": 4,
+     "DualBranch": 6,
+     "SpatialMult": 5,
+     "SpatialAdd": 3,
+     "RetNet": 1,
+     "SpatialMultRetNet": 2
+    },
+    "ABMIL_rank": 4,
+    "RetNet_rank": 1,
+    "order_best_to_worst": [
+     "RetNet",
+     "SpatialMultRetNet",
+     "SpatialAdd",
+     "ABMIL",
+     "SpatialMult",
+     "DualBranch"
+    ],
+    "best": "RetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.07973139363282422,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.011932660343995736,
+     "DualBranch": 0.013739996106409233,
+     "SpatialMult": 0.0037440209333474738,
+     "SpatialAdd": 0.011717071065053125,
+     "RetNet": 0.007862505324748243,
+     "SpatialMultRetNet": 0.013975607143472542
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    }
+   },
+   "256": {
+    "values": {
+     "ABMIL": 0.655516407646815,
+     "DualBranch": 0.6520752444960156,
+     "SpatialMult": 0.6793347620241659,
+     "SpatialAdd": 0.693761628642467,
+     "RetNet": 0.7007267655825317,
+     "SpatialMultRetNet": 0.6923408116658931
+    },
+    "ranks": {
+     "ABMIL": 5,
+     "DualBranch": 6,
+     "SpatialMult": 4,
+     "SpatialAdd": 2,
+     "RetNet": 1,
+     "SpatialMultRetNet": 3
+    },
+    "ABMIL_rank": 5,
+    "RetNet_rank": 1,
+    "order_best_to_worst": [
+     "RetNet",
+     "SpatialAdd",
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "ABMIL",
+     "DualBranch"
+    ],
+    "best": "RetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.04865152108651605,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.012122141133453957,
+     "DualBranch": 0.01893180659158022,
+     "SpatialMult": 0.014563475231782454,
+     "SpatialAdd": 0.010998412197961927,
+     "RetNet": 0.009664034631124457,
+     "SpatialMultRetNet": 0.012151376045568414
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   },
+   "512": {
+    "values": {
+     "ABMIL": 0.6714646200465497,
+     "DualBranch": 0.6786099786725679,
+     "SpatialMult": 0.7118823287893012,
+     "SpatialAdd": 0.7083071417621076,
+     "RetNet": 0.6851191133438753,
+     "SpatialMultRetNet": 0.7241370497487998
+    },
+    "ranks": {
+     "ABMIL": 6,
+     "DualBranch": 5,
+     "SpatialMult": 2,
+     "SpatialAdd": 3,
+     "RetNet": 4,
+     "SpatialMultRetNet": 1
+    },
+    "ABMIL_rank": 6,
+    "RetNet_rank": 4,
+    "order_best_to_worst": [
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "SpatialAdd",
+     "RetNet",
+     "DualBranch",
+     "ABMIL"
+    ],
+    "best": "SpatialMultRetNet",
+    "worst": "ABMIL",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": true,
+    "spread": 0.052672429702250056,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.00821660042891338,
+     "DualBranch": 0.015506618530748428,
+     "SpatialMult": 0.014972373096187205,
+     "SpatialAdd": 0.01289597679083153,
+     "RetNet": 0.004164274479902887,
+     "SpatialMultRetNet": 0.009447136033332117
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    }
+   },
+   "1024": {
+    "values": {
+     "ABMIL": 0.6727499491668494,
+     "DualBranch": 0.6772566537711898,
+     "SpatialMult": 0.7103400331887196,
+     "SpatialAdd": 0.6864656781342702,
+     "RetNet": 0.6615464304415931,
+     "SpatialMultRetNet": 0.7307410694991073
+    },
+    "ranks": {
+     "ABMIL": 5,
+     "DualBranch": 4,
+     "SpatialMult": 2,
+     "SpatialAdd": 3,
+     "RetNet": 6,
+     "SpatialMultRetNet": 1
+    },
+    "ABMIL_rank": 5,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "SpatialAdd",
+     "DualBranch",
+     "ABMIL",
+     "RetNet"
+    ],
+    "best": "SpatialMultRetNet",
+    "worst": "RetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.06919463905751422,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.006938664249453575,
+     "DualBranch": 0.002899225986092955,
+     "SpatialMult": 0.010084787260934045,
+     "SpatialAdd": 0.0020531981534239246,
+     "RetNet": 0.008882849618126428,
+     "SpatialMultRetNet": 0.005344229105288415
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -1,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.06666666666666665,
+     "p_two_sided": 1.0,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 1.0
+    }
+   },
+   "2048": {
+    "values": {
+     "ABMIL": 0.6707842805466621,
+     "DualBranch": 0.676152568759022,
+     "SpatialMult": 0.7037274996436308,
+     "SpatialAdd": 0.6612999485761246,
+     "RetNet": 0.6389861410058432,
+     "SpatialMultRetNet": 0.7137464688597192
+    },
+    "ranks": {
+     "ABMIL": 4,
+     "DualBranch": 3,
+     "SpatialMult": 2,
+     "SpatialAdd": 5,
+     "RetNet": 6,
+     "SpatialMultRetNet": 1
+    },
+    "ABMIL_rank": 4,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "DualBranch",
+     "ABMIL",
+     "SpatialAdd",
+     "RetNet"
+    ],
+    "best": "SpatialMultRetNet",
+    "worst": "RetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.07476032785387599,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.007209968775342699,
+     "DualBranch": 0.012714316959438596,
+     "SpatialMult": 0.004084237260464591,
+     "SpatialAdd": 0.007460282043252211,
+     "RetNet": 0.007429812800335087,
+     "SpatialMultRetNet": 0.0022729282187989325
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -1,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.06666666666666665,
+     "p_two_sided": 1.0,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 1.0
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    }
+   },
+   "4096": {
+    "values": {
+     "ABMIL": 0.6708028262241174,
+     "DualBranch": 0.6646867383482424,
+     "SpatialMult": 0.6719227261741475,
+     "SpatialAdd": 0.619445437320848,
+     "RetNet": 0.5946168187300891,
+     "SpatialMultRetNet": 0.6628501776936885
+    },
+    "ranks": {
+     "ABMIL": 2,
+     "DualBranch": 3,
+     "SpatialMult": 1,
+     "SpatialAdd": 5,
+     "RetNet": 6,
+     "SpatialMultRetNet": 4
+    },
+    "ABMIL_rank": 2,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "SpatialMult",
+     "ABMIL",
+     "DualBranch",
+     "SpatialMultRetNet",
+     "SpatialAdd",
+     "RetNet"
+    ],
+    "best": "SpatialMult",
+    "worst": "RetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.07730590744405841,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.00804889841468591,
+     "DualBranch": 0.004393665059483919,
+     "SpatialMult": 0.00425953864038929,
+     "SpatialAdd": 0.005916272104548645,
+     "RetNet": 0.005428081734882726,
+     "SpatialMultRetNet": 0.0019444376037626168
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -9,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.6,
+     "p_two_sided": 0.1361111111111111,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.1361111111111111
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -13,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.8666666666666666,
+     "p_two_sided": 0.016666666666666666,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.016666666666666666
+    }
+   },
+   "full": {
+    "values": {
+     "ABMIL": 0.6701933811741586,
+     "DualBranch": 0.6284554521097858,
+     "SpatialMult": 0.6005789072778893,
+     "SpatialAdd": 0.5253221626803068,
+     "RetNet": 0.5222089145850746,
+     "SpatialMultRetNet": 0.6081478154138426
+    },
+    "ranks": {
+     "ABMIL": 1,
+     "DualBranch": 2,
+     "SpatialMult": 4,
+     "SpatialAdd": 5,
+     "RetNet": 6,
+     "SpatialMultRetNet": 3
+    },
+    "ABMIL_rank": 1,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "ABMIL",
+     "DualBranch",
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "SpatialAdd",
+     "RetNet"
+    ],
+    "best": "ABMIL",
+    "worst": "RetNet",
+    "ABMIL_best": true,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.14798446658908404,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.0,
+     "DualBranch": 0.0,
+     "SpatialMult": 0.0,
+     "SpatialAdd": 0.0,
+     "RetNet": 0.0,
+     "SpatialMultRetNet": 0.0
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   }
+  },
+  "43": {
+   "128": {
+    "values": {
+     "ABMIL": 0.6612925313654453,
+     "DualBranch": 0.6137235683178695,
+     "SpatialMult": 0.6152944991627443,
+     "SpatialAdd": 0.6610411301352108,
+     "RetNet": 0.6727320416964371,
+     "SpatialMultRetNet": 0.68048300633004
+    },
+    "ranks": {
+     "ABMIL": 3,
+     "DualBranch": 6,
+     "SpatialMult": 5,
+     "SpatialAdd": 4,
+     "RetNet": 2,
+     "SpatialMultRetNet": 1
+    },
+    "ABMIL_rank": 3,
+    "RetNet_rank": 2,
+    "order_best_to_worst": [
+     "SpatialMultRetNet",
+     "RetNet",
+     "ABMIL",
+     "SpatialAdd",
+     "SpatialMult",
+     "DualBranch"
+    ],
+    "best": "SpatialMultRetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.06675943801217055,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.019304416670886563,
+     "DualBranch": 0.015153707392315384,
+     "SpatialMult": 0.012043647890293259,
+     "SpatialAdd": 0.011919677220016377,
+     "RetNet": 0.00415070072517784,
+     "SpatialMultRetNet": 0.009193056151884092
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   },
+   "256": {
+    "values": {
+     "ABMIL": 0.6709340278247404,
+     "DualBranch": 0.6623297012571754,
+     "SpatialMult": 0.6677412914266994,
+     "SpatialAdd": 0.6966195770273971,
+     "RetNet": 0.7092478572188187,
+     "SpatialMultRetNet": 0.7061737855465626
+    },
+    "ranks": {
+     "ABMIL": 4,
+     "DualBranch": 6,
+     "SpatialMult": 5,
+     "SpatialAdd": 3,
+     "RetNet": 1,
+     "SpatialMultRetNet": 2
+    },
+    "ABMIL_rank": 4,
+    "RetNet_rank": 1,
+    "order_best_to_worst": [
+     "RetNet",
+     "SpatialMultRetNet",
+     "SpatialAdd",
+     "ABMIL",
+     "SpatialMult",
+     "DualBranch"
+    ],
+    "best": "RetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.04691815596164328,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.0162101725955314,
+     "DualBranch": 0.014003863268922197,
+     "SpatialMult": 0.017174341832331578,
+     "SpatialAdd": 0.01754649288722649,
+     "RetNet": 0.011696446757065304,
+     "SpatialMultRetNet": 0.010972544502745802
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    }
+   },
+   "512": {
+    "values": {
+     "ABMIL": 0.6937274687526502,
+     "DualBranch": 0.6923761967938579,
+     "SpatialMult": 0.7078278792654469,
+     "SpatialAdd": 0.7140136314642768,
+     "RetNet": 0.7126326351215487,
+     "SpatialMultRetNet": 0.707958382688321
+    },
+    "ranks": {
+     "ABMIL": 5,
+     "DualBranch": 6,
+     "SpatialMult": 4,
+     "SpatialAdd": 1,
+     "RetNet": 2,
+     "SpatialMultRetNet": 3
+    },
+    "ABMIL_rank": 5,
+    "RetNet_rank": 2,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "RetNet",
+     "SpatialMultRetNet",
+     "SpatialMult",
+     "ABMIL",
+     "DualBranch"
+    ],
+    "best": "SpatialAdd",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.021637434670418898,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.008635094583528931,
+     "DualBranch": 0.005446040528934436,
+     "SpatialMult": 0.009652250326380923,
+     "SpatialAdd": 0.01186083613298463,
+     "RetNet": 0.011185229651181764,
+     "SpatialMultRetNet": 0.00857204860939977
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    }
+   },
+   "1024": {
+    "values": {
+     "ABMIL": 0.6956141719483464,
+     "DualBranch": 0.6925976356961728,
+     "SpatialMult": 0.7150595796670928,
+     "SpatialAdd": 0.727218764539461,
+     "RetNet": 0.6946660552036074,
+     "SpatialMultRetNet": 0.6830908944490856
+    },
+    "ranks": {
+     "ABMIL": 3,
+     "DualBranch": 5,
+     "SpatialMult": 2,
+     "SpatialAdd": 1,
+     "RetNet": 4,
+     "SpatialMultRetNet": 6
+    },
+    "ABMIL_rank": 3,
+    "RetNet_rank": 4,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "SpatialMult",
+     "ABMIL",
+     "RetNet",
+     "DualBranch",
+     "SpatialMultRetNet"
+    ],
+    "best": "SpatialAdd",
+    "worst": "SpatialMultRetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.04412787009037544,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.01095367751444134,
+     "DualBranch": 0.009781486331990939,
+     "SpatialMult": 0.014024629681241239,
+     "SpatialAdd": 0.011652349490960452,
+     "RetNet": 0.009134384585562969,
+     "SpatialMultRetNet": 0.004831760567983709
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    }
+   },
+   "2048": {
+    "values": {
+     "ABMIL": 0.7032385219004897,
+     "DualBranch": 0.6982821394639898,
+     "SpatialMult": 0.7090195592415625,
+     "SpatialAdd": 0.7204806709896505,
+     "RetNet": 0.6738703056581041,
+     "SpatialMultRetNet": 0.6675152973928851
+    },
+    "ranks": {
+     "ABMIL": 3,
+     "DualBranch": 4,
+     "SpatialMult": 2,
+     "SpatialAdd": 1,
+     "RetNet": 5,
+     "SpatialMultRetNet": 6
+    },
+    "ABMIL_rank": 3,
+    "RetNet_rank": 5,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "SpatialMult",
+     "ABMIL",
+     "DualBranch",
+     "RetNet",
+     "SpatialMultRetNet"
+    ],
+    "best": "SpatialAdd",
+    "worst": "SpatialMultRetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.05296537359676545,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.002751990130597778,
+     "DualBranch": 0.004744850726332415,
+     "SpatialMult": 0.004045005183125223,
+     "SpatialAdd": 0.009353248868344185,
+     "RetNet": 0.00308631132275267,
+     "SpatialMultRetNet": 0.006510199662140322
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   },
+   "4096": {
+    "values": {
+     "ABMIL": 0.7017130964319899,
+     "DualBranch": 0.6969788958119023,
+     "SpatialMult": 0.6679847613638303,
+     "SpatialAdd": 0.7011480639236967,
+     "RetNet": 0.6238254523520181,
+     "SpatialMultRetNet": 0.6314094994351152
+    },
+    "ranks": {
+     "ABMIL": 1,
+     "DualBranch": 3,
+     "SpatialMult": 4,
+     "SpatialAdd": 2,
+     "RetNet": 6,
+     "SpatialMultRetNet": 5
+    },
+    "ABMIL_rank": 1,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "ABMIL",
+     "SpatialAdd",
+     "DualBranch",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "RetNet"
+    ],
+    "best": "ABMIL",
+    "worst": "RetNet",
+    "ABMIL_best": true,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.07788764407997173,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.004632417236626008,
+     "DualBranch": 0.006170454658659791,
+     "SpatialMult": 0.004626528242101602,
+     "SpatialAdd": 0.007297553312493343,
+     "RetNet": 0.0049558050378119105,
+     "SpatialMultRetNet": 0.007191008279774236
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   },
+   "full": {
+    "values": {
+     "ABMIL": 0.6991358259369198,
+     "DualBranch": 0.6896727195626164,
+     "SpatialMult": 0.5749854216124941,
+     "SpatialAdd": 0.6436897427621147,
+     "RetNet": 0.5417717109304094,
+     "SpatialMultRetNet": 0.5749719950788403
+    },
+    "ranks": {
+     "ABMIL": 1,
+     "DualBranch": 2,
+     "SpatialMult": 4,
+     "SpatialAdd": 3,
+     "RetNet": 6,
+     "SpatialMultRetNet": 5
+    },
+    "ABMIL_rank": 1,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "ABMIL",
+     "DualBranch",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "RetNet"
+    ],
+    "best": "ABMIL",
+    "worst": "RetNet",
+    "ABMIL_best": true,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.15736411500651037,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.0,
+     "DualBranch": 0.0,
+     "SpatialMult": 0.0,
+     "SpatialAdd": 0.0,
+     "RetNet": 0.0,
+     "SpatialMultRetNet": 0.0
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -5,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.3333333333333333,
+     "p_two_sided": 0.46944444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.46944444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -9,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.6,
+     "p_two_sided": 0.1361111111111111,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.1361111111111111
+    }
+   }
+  },
+  "44": {
+   "128": {
+    "values": {
+     "ABMIL": 0.6524890650981873,
+     "DualBranch": 0.5262891782754465,
+     "SpatialMult": 0.6430440239237466,
+     "SpatialAdd": 0.6509969863414561,
+     "RetNet": 0.6625478950300046,
+     "SpatialMultRetNet": 0.6351722467924812
+    },
+    "ranks": {
+     "ABMIL": 2,
+     "DualBranch": 6,
+     "SpatialMult": 4,
+     "SpatialAdd": 3,
+     "RetNet": 1,
+     "SpatialMultRetNet": 5
+    },
+    "ABMIL_rank": 2,
+    "RetNet_rank": 1,
+    "order_best_to_worst": [
+     "RetNet",
+     "ABMIL",
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "DualBranch"
+    ],
+    "best": "RetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.13625871675455803,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.007798150167196327,
+     "DualBranch": 0.010618966093639286,
+     "SpatialMult": 0.009692158521747644,
+     "SpatialAdd": 0.007315574075560848,
+     "RetNet": 0.017515426785037543,
+     "SpatialMultRetNet": 0.0038873738914411717
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    }
+   },
+   "256": {
+    "values": {
+     "ABMIL": 0.6609508705521685,
+     "DualBranch": 0.6075590420419592,
+     "SpatialMult": 0.6866968314191556,
+     "SpatialAdd": 0.6863597729796098,
+     "RetNet": 0.7009844624473678,
+     "SpatialMultRetNet": 0.6848929869149951
+    },
+    "ranks": {
+     "ABMIL": 5,
+     "DualBranch": 6,
+     "SpatialMult": 2,
+     "SpatialAdd": 3,
+     "RetNet": 1,
+     "SpatialMultRetNet": 4
+    },
+    "ABMIL_rank": 5,
+    "RetNet_rank": 1,
+    "order_best_to_worst": [
+     "RetNet",
+     "SpatialMult",
+     "SpatialAdd",
+     "SpatialMultRetNet",
+     "ABMIL",
+     "DualBranch"
+    ],
+    "best": "RetNet",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.09342542040540858,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.009901084638963449,
+     "DualBranch": 0.01514067591810786,
+     "SpatialMult": 0.019231379133030913,
+     "SpatialAdd": 0.014727510108707851,
+     "RetNet": 0.009657624418891769,
+     "SpatialMultRetNet": 0.01179233727576576
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -1,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.06666666666666665,
+     "p_two_sided": 1.0,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 1.0
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    }
+   },
+   "512": {
+    "values": {
+     "ABMIL": 0.6836947218120774,
+     "DualBranch": 0.6435824717519971,
+     "SpatialMult": 0.6985663958605249,
+     "SpatialAdd": 0.7087920055582122,
+     "RetNet": 0.6995492212518559,
+     "SpatialMultRetNet": 0.698531383911153
+    },
+    "ranks": {
+     "ABMIL": 5,
+     "DualBranch": 6,
+     "SpatialMult": 3,
+     "SpatialAdd": 1,
+     "RetNet": 2,
+     "SpatialMultRetNet": 4
+    },
+    "ABMIL_rank": 5,
+    "RetNet_rank": 2,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "RetNet",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "ABMIL",
+     "DualBranch"
+    ],
+    "best": "SpatialAdd",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.06520953380621508,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.014157108999353487,
+     "DualBranch": 0.016853442917940595,
+     "SpatialMult": 0.016291044756589077,
+     "SpatialAdd": 0.01873124176191144,
+     "RetNet": 0.009047948073944208,
+     "SpatialMultRetNet": 0.013533034449766848
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -1,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.06666666666666665,
+     "p_two_sided": 1.0,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 1.0
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": 3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    }
+   },
+   "1024": {
+    "values": {
+     "ABMIL": 0.6868654989115184,
+     "DualBranch": 0.6460606720650356,
+     "SpatialMult": 0.7079182946055425,
+     "SpatialAdd": 0.7213062763983991,
+     "RetNet": 0.6727327694949283,
+     "SpatialMultRetNet": 0.6967457029022786
+    },
+    "ranks": {
+     "ABMIL": 4,
+     "DualBranch": 6,
+     "SpatialMult": 2,
+     "SpatialAdd": 1,
+     "RetNet": 5,
+     "SpatialMultRetNet": 3
+    },
+    "ABMIL_rank": 4,
+    "RetNet_rank": 5,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "ABMIL",
+     "RetNet",
+     "DualBranch"
+    ],
+    "best": "SpatialAdd",
+    "worst": "DualBranch",
+    "ABMIL_best": false,
+    "RetNet_worst": false,
+    "ABMIL_last": false,
+    "spread": 0.07524560433336347,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.012177215617289556,
+     "DualBranch": 0.007654054931742582,
+     "SpatialMult": 0.01122100246853449,
+     "SpatialAdd": 0.005598077085153696,
+     "RetNet": 0.011041879458085678,
+     "SpatialMultRetNet": 0.012824925372251982
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -3,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.2,
+     "p_two_sided": 0.7194444444444444,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.7194444444444444
+    }
+   },
+   "2048": {
+    "values": {
+     "ABMIL": 0.6921003851687952,
+     "DualBranch": 0.6496289905459327,
+     "SpatialMult": 0.7049259186198726,
+     "SpatialAdd": 0.7270884035070851,
+     "RetNet": 0.6445953944572735,
+     "SpatialMultRetNet": 0.6600887168848388
+    },
+    "ranks": {
+     "ABMIL": 3,
+     "DualBranch": 5,
+     "SpatialMult": 2,
+     "SpatialAdd": 1,
+     "RetNet": 6,
+     "SpatialMultRetNet": 4
+    },
+    "ABMIL_rank": 3,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "SpatialMult",
+     "ABMIL",
+     "SpatialMultRetNet",
+     "DualBranch",
+     "RetNet"
+    ],
+    "best": "SpatialAdd",
+    "worst": "RetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.0824930090498116,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.0036777770236594786,
+     "DualBranch": 0.00820374169151514,
+     "SpatialMult": 0.006556547549061456,
+     "SpatialAdd": 0.005430730273325933,
+     "RetNet": 0.011955238548764225,
+     "SpatialMultRetNet": 0.008055190403261837
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -11,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.7333333333333333,
+     "p_two_sided": 0.05555555555555555,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.05555555555555555
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   },
+   "4096": {
+    "values": {
+     "ABMIL": 0.6888277651097288,
+     "DualBranch": 0.6532264353702265,
+     "SpatialMult": 0.6958348808310474,
+     "SpatialAdd": 0.7229229209048345,
+     "RetNet": 0.5751318761484135,
+     "SpatialMultRetNet": 0.6334345989555217
+    },
+    "ranks": {
+     "ABMIL": 3,
+     "DualBranch": 4,
+     "SpatialMult": 2,
+     "SpatialAdd": 1,
+     "RetNet": 6,
+     "SpatialMultRetNet": 5
+    },
+    "ABMIL_rank": 3,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "SpatialAdd",
+     "SpatialMult",
+     "ABMIL",
+     "DualBranch",
+     "SpatialMultRetNet",
+     "RetNet"
+    ],
+    "best": "SpatialAdd",
+    "worst": "RetNet",
+    "ABMIL_best": false,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.1477910447564209,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.004305321071176697,
+     "DualBranch": 0.009822688161965841,
+     "SpatialMult": 0.002611052212654512,
+     "SpatialAdd": 0.004668968014389274,
+     "RetNet": 0.004415324935970308,
+     "SpatialMultRetNet": 0.01481629416653914
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -13,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.8666666666666666,
+     "p_two_sided": 0.016666666666666666,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.016666666666666666
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -9,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.6,
+     "p_two_sided": 0.1361111111111111,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.1361111111111111
+    }
+   },
+   "full": {
+    "values": {
+     "ABMIL": 0.691419842861684,
+     "DualBranch": 0.6533999941066115,
+     "SpatialMult": 0.6410382884271533,
+     "SpatialAdd": 0.6853738164213344,
+     "RetNet": 0.44788726126872797,
+     "SpatialMultRetNet": 0.5505366764607622
+    },
+    "ranks": {
+     "ABMIL": 1,
+     "DualBranch": 3,
+     "SpatialMult": 4,
+     "SpatialAdd": 2,
+     "RetNet": 6,
+     "SpatialMultRetNet": 5
+    },
+    "ABMIL_rank": 1,
+    "RetNet_rank": 6,
+    "order_best_to_worst": [
+     "ABMIL",
+     "SpatialAdd",
+     "DualBranch",
+     "SpatialMult",
+     "SpatialMultRetNet",
+     "RetNet"
+    ],
+    "best": "ABMIL",
+    "worst": "RetNet",
+    "ABMIL_best": true,
+    "RetNet_worst": true,
+    "ABMIL_last": false,
+    "spread": 0.24353258159295604,
+    "any_tie": false,
+    "sd_over_draws": {
+     "ABMIL": 0.0,
+     "DualBranch": 0.0,
+     "SpatialMult": 0.0,
+     "SpatialAdd": 0.0,
+     "RetNet": 6.206335383118183e-17,
+     "SpatialMultRetNet": 0.0
+    },
+    "tau_vs_own_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "tau_vs_three_seed_panda": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    }
+   }
+  }
+ },
+ "mean_over_seeds": {
+  "128": {
+   "values": {
+    "ABMIL": 0.6549759190976642,
+    "DualBranch": 0.5788181067710026,
+    "SpatialMult": 0.6242203704482802,
+    "SpatialAdd": 0.6571387717172031,
+    "RetNet": 0.6704843013596525,
+    "SpatialMultRetNet": 0.6617172257576202
+   },
+   "ranks": {
+    "ABMIL": 4,
+    "DualBranch": 6,
+    "SpatialMult": 5,
+    "SpatialAdd": 3,
+    "RetNet": 1,
+    "SpatialMultRetNet": 2
+   },
+   "ABMIL_rank": 4,
+   "RetNet_rank": 1,
+   "order_best_to_worst": [
+    "RetNet",
+    "SpatialMultRetNet",
+    "SpatialAdd",
+    "ABMIL",
+    "SpatialMult",
+    "DualBranch"
+   ],
+   "best": "RetNet",
+   "worst": "DualBranch",
+   "ABMIL_best": false,
+   "RetNet_worst": false,
+   "ABMIL_last": false,
+   "spread": 0.09166619458864989,
+   "any_tie": false
+  },
+  "256": {
+   "values": {
+    "ABMIL": 0.6624671020079079,
+    "DualBranch": 0.6406546625983834,
+    "SpatialMult": 0.6779242949566736,
+    "SpatialAdd": 0.6922469928831579,
+    "RetNet": 0.7036530284162393,
+    "SpatialMultRetNet": 0.6944691947091503
+   },
+   "ranks": {
+    "ABMIL": 5,
+    "DualBranch": 6,
+    "SpatialMult": 4,
+    "SpatialAdd": 3,
+    "RetNet": 1,
+    "SpatialMultRetNet": 2
+   },
+   "ABMIL_rank": 5,
+   "RetNet_rank": 1,
+   "order_best_to_worst": [
+    "RetNet",
+    "SpatialMultRetNet",
+    "SpatialAdd",
+    "SpatialMult",
+    "ABMIL",
+    "DualBranch"
+   ],
+   "best": "RetNet",
+   "worst": "DualBranch",
+   "ABMIL_best": false,
+   "RetNet_worst": false,
+   "ABMIL_last": false,
+   "spread": 0.0629983658178559,
+   "any_tie": false
+  },
+  "512": {
+   "values": {
+    "ABMIL": 0.6829622702037591,
+    "DualBranch": 0.6715228824061409,
+    "SpatialMult": 0.7060922013050911,
+    "SpatialAdd": 0.7103709262615322,
+    "RetNet": 0.6991003232390933,
+    "SpatialMultRetNet": 0.7102089387827579
+   },
+   "ranks": {
+    "ABMIL": 5,
+    "DualBranch": 6,
+    "SpatialMult": 3,
+    "SpatialAdd": 1,
+    "RetNet": 4,
+    "SpatialMultRetNet": 2
+   },
+   "ABMIL_rank": 5,
+   "RetNet_rank": 4,
+   "order_best_to_worst": [
+    "SpatialAdd",
+    "SpatialMultRetNet",
+    "SpatialMult",
+    "RetNet",
+    "ABMIL",
+    "DualBranch"
+   ],
+   "best": "SpatialAdd",
+   "worst": "DualBranch",
+   "ABMIL_best": false,
+   "RetNet_worst": false,
+   "ABMIL_last": false,
+   "spread": 0.03884804385539131,
+   "any_tie": false
+  },
+  "1024": {
+   "values": {
+    "ABMIL": 0.6850765400089047,
+    "DualBranch": 0.6719716538441327,
+    "SpatialMult": 0.711105969153785,
+    "SpatialAdd": 0.7116635730240434,
+    "RetNet": 0.6763150850467096,
+    "SpatialMultRetNet": 0.7035258889501571
+   },
+   "ranks": {
+    "ABMIL": 4,
+    "DualBranch": 6,
+    "SpatialMult": 2,
+    "SpatialAdd": 1,
+    "RetNet": 5,
+    "SpatialMultRetNet": 3
+   },
+   "ABMIL_rank": 4,
+   "RetNet_rank": 5,
+   "order_best_to_worst": [
+    "SpatialAdd",
+    "SpatialMult",
+    "SpatialMultRetNet",
+    "ABMIL",
+    "RetNet",
+    "DualBranch"
+   ],
+   "best": "SpatialAdd",
+   "worst": "DualBranch",
+   "ABMIL_best": false,
+   "RetNet_worst": false,
+   "ABMIL_last": false,
+   "spread": 0.03969191917991066,
+   "any_tie": false
+  },
+  "2048": {
+   "values": {
+    "ABMIL": 0.6887077292053156,
+    "DualBranch": 0.6746878995896481,
+    "SpatialMult": 0.7058909925016886,
+    "SpatialAdd": 0.7029563410242868,
+    "RetNet": 0.6524839470404069,
+    "SpatialMultRetNet": 0.6804501610458145
+   },
+   "ranks": {
+    "ABMIL": 3,
+    "DualBranch": 5,
+    "SpatialMult": 1,
+    "SpatialAdd": 2,
+    "RetNet": 6,
+    "SpatialMultRetNet": 4
+   },
+   "ABMIL_rank": 3,
+   "RetNet_rank": 6,
+   "order_best_to_worst": [
+    "SpatialMult",
+    "SpatialAdd",
+    "ABMIL",
+    "SpatialMultRetNet",
+    "DualBranch",
+    "RetNet"
+   ],
+   "best": "SpatialMult",
+   "worst": "RetNet",
+   "ABMIL_best": false,
+   "RetNet_worst": true,
+   "ABMIL_last": false,
+   "spread": 0.05340704546128172,
+   "any_tie": false
+  },
+  "4096": {
+   "values": {
+    "ABMIL": 0.687114562588612,
+    "DualBranch": 0.6716306898434571,
+    "SpatialMult": 0.6785807894563417,
+    "SpatialAdd": 0.6811721407164596,
+    "RetNet": 0.5978580490768403,
+    "SpatialMultRetNet": 0.642564758694775
+   },
+   "ranks": {
+    "ABMIL": 1,
+    "DualBranch": 4,
+    "SpatialMult": 3,
+    "SpatialAdd": 2,
+    "RetNet": 6,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 1,
+   "RetNet_rank": 6,
+   "order_best_to_worst": [
+    "ABMIL",
+    "SpatialAdd",
+    "SpatialMult",
+    "DualBranch",
+    "SpatialMultRetNet",
+    "RetNet"
+   ],
+   "best": "ABMIL",
+   "worst": "RetNet",
+   "ABMIL_best": true,
+   "RetNet_worst": true,
+   "ABMIL_last": false,
+   "spread": 0.08925651351177177,
+   "any_tie": false
+  },
+  "full": {
+   "values": {
+    "ABMIL": 0.6869163499909208,
+    "DualBranch": 0.6571760552596713,
+    "SpatialMult": 0.6055342057725123,
+    "SpatialAdd": 0.6181285739545853,
+    "RetNet": 0.5039559622614039,
+    "SpatialMultRetNet": 0.5778854956511483
+   },
+   "ranks": {
+    "ABMIL": 1,
+    "DualBranch": 2,
+    "SpatialMult": 4,
+    "SpatialAdd": 3,
+    "RetNet": 6,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 1,
+   "RetNet_rank": 6,
+   "order_best_to_worst": [
+    "ABMIL",
+    "DualBranch",
+    "SpatialAdd",
+    "SpatialMult",
+    "SpatialMultRetNet",
+    "RetNet"
+   ],
+   "best": "ABMIL",
+   "worst": "RetNet",
+   "ABMIL_best": true,
+   "RetNet_worst": true,
+   "ABMIL_last": false,
+   "spread": 0.18296038772951684,
+   "any_tie": false
+  }
+ },
+ "seed42_checkpoint_sets_reference": {
+  "128": {
+   "values": {
+    "ABMIL": 0.6511461608293599,
+    "DualBranch": 0.6146647483318161,
+    "SpatialMult": 0.6528536375927141,
+    "SpatialAdd": 0.6669909872561671,
+    "RetNet": 0.683870528033547,
+    "SpatialMultRetNet": 0.6964282839099133
+   },
+   "ranks": {
+    "ABMIL": 5,
+    "DualBranch": 6,
+    "SpatialMult": 4,
+    "SpatialAdd": 3,
+    "RetNet": 2,
+    "SpatialMultRetNet": 1
+   },
+   "ABMIL_rank": 5,
+   "RetNet_rank": 2
+  },
+  "256": {
+   "values": {
+    "ABMIL": 0.655516407646815,
+    "DualBranch": 0.6524342516603202,
+    "SpatialMult": 0.6908884079175289,
+    "SpatialAdd": 0.7077118608469941,
+    "RetNet": 0.7110481026596627,
+    "SpatialMultRetNet": 0.6998001512287428
+   },
+   "ranks": {
+    "ABMIL": 5,
+    "DualBranch": 6,
+    "SpatialMult": 4,
+    "SpatialAdd": 2,
+    "RetNet": 1,
+    "SpatialMultRetNet": 3
+   },
+   "ABMIL_rank": 5,
+   "RetNet_rank": 1
+  },
+  "512": {
+   "values": {
+    "ABMIL": 0.6714646200465497,
+    "DualBranch": 0.6762718792765912,
+    "SpatialMult": 0.7131668551274302,
+    "SpatialAdd": 0.7187001984460709,
+    "RetNet": 0.7087984595842504,
+    "SpatialMultRetNet": 0.7040402094589165
+   },
+   "ranks": {
+    "ABMIL": 6,
+    "DualBranch": 5,
+    "SpatialMult": 2,
+    "SpatialAdd": 1,
+    "RetNet": 3,
+    "SpatialMultRetNet": 4
+   },
+   "ABMIL_rank": 6,
+   "RetNet_rank": 3
+  },
+  "1024": {
+   "values": {
+    "ABMIL": 0.6727499491668494,
+    "DualBranch": 0.6911050282044944,
+    "SpatialMult": 0.7138953041769128,
+    "SpatialAdd": 0.7095572736564486,
+    "RetNet": 0.6771415526028415,
+    "SpatialMultRetNet": 0.6733036892658802
+   },
+   "ranks": {
+    "ABMIL": 6,
+    "DualBranch": 3,
+    "SpatialMult": 1,
+    "SpatialAdd": 2,
+    "RetNet": 4,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 6,
+   "RetNet_rank": 4
+  },
+  "2048": {
+   "values": {
+    "ABMIL": 0.6707842805466621,
+    "DualBranch": 0.6977637629478798,
+    "SpatialMult": 0.706186719084261,
+    "SpatialAdd": 0.7103121506246947,
+    "RetNet": 0.6340227932362851,
+    "SpatialMultRetNet": 0.6375185851965786
+   },
+   "ranks": {
+    "ABMIL": 4,
+    "DualBranch": 3,
+    "SpatialMult": 2,
+    "SpatialAdd": 1,
+    "RetNet": 6,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 4,
+   "RetNet_rank": 6
+  },
+  "4096": {
+   "values": {
+    "ABMIL": 0.6708028262241174,
+    "DualBranch": 0.6902450249677603,
+    "SpatialMult": 0.6907166772025916,
+    "SpatialAdd": 0.6896991253398577,
+    "RetNet": 0.570773969510854,
+    "SpatialMultRetNet": 0.5937117339027718
+   },
+   "ranks": {
+    "ABMIL": 4,
+    "DualBranch": 2,
+    "SpatialMult": 1,
+    "SpatialAdd": 3,
+    "RetNet": 6,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 4,
+   "RetNet_rank": 6
+  },
+  "full": {
+   "values": {
+    "ABMIL": 0.6701933811741586,
+    "DualBranch": 0.6598961970717361,
+    "SpatialMult": 0.6348638426031501,
+    "SpatialAdd": 0.6291693753365493,
+    "RetNet": 0.43676957825399204,
+    "SpatialMultRetNet": 0.4990813551848313
+   },
+   "ranks": {
+    "ABMIL": 1,
+    "DualBranch": 2,
+    "SpatialMult": 3,
+    "SpatialAdd": 4,
+    "RetNet": 6,
+    "SpatialMultRetNet": 5
+   },
+   "ABMIL_rank": 1,
+   "RetNet_rank": 6
+  }
+ },
+ "patterns": {
+  "seed42_checkpoint_sets_P4_reference": {
+   "sizes_ABMIL_best_and_RetNet_worst": [
+    "full"
+   ],
+   "sizes_ABMIL_best": [
+    "full"
+   ],
+   "sizes_RetNet_worst": [
+    "2048",
+    "4096",
+    "full"
+   ],
+   "ABMIL_rank_at_512": 6,
+   "RetNet_rank_at_512": 3,
+   "repeats_A_full_bags_only": true,
+   "repeats_B_ABMIL_last_at_512": true
+  },
+  "nested_seed_42": {
+   "sizes_ABMIL_best_and_RetNet_worst": [
+    "full"
+   ],
+   "sizes_ABMIL_best": [
+    "full"
+   ],
+   "sizes_RetNet_worst": [
+    "1024",
+    "2048",
+    "4096",
+    "full"
+   ],
+   "ABMIL_rank_at_512": 6,
+   "RetNet_rank_at_512": 4,
+   "repeats_A_full_bags_only": true,
+   "repeats_B_ABMIL_last_at_512": true
+  },
+  "nested_seed_43": {
+   "sizes_ABMIL_best_and_RetNet_worst": [
+    "4096",
+    "full"
+   ],
+   "sizes_ABMIL_best": [
+    "4096",
+    "full"
+   ],
+   "sizes_RetNet_worst": [
+    "4096",
+    "full"
+   ],
+   "ABMIL_rank_at_512": 5,
+   "RetNet_rank_at_512": 2,
+   "repeats_A_full_bags_only": false,
+   "repeats_B_ABMIL_last_at_512": false
+  },
+  "nested_seed_44": {
+   "sizes_ABMIL_best_and_RetNet_worst": [
+    "full"
+   ],
+   "sizes_ABMIL_best": [
+    "full"
+   ],
+   "sizes_RetNet_worst": [
+    "2048",
+    "4096",
+    "full"
+   ],
+   "ABMIL_rank_at_512": 5,
+   "RetNet_rank_at_512": 2,
+   "repeats_A_full_bags_only": true,
+   "repeats_B_ABMIL_last_at_512": false
+  },
+  "mean_over_nested_seeds": {
+   "sizes_ABMIL_best_and_RetNet_worst": [
+    "4096",
+    "full"
+   ],
+   "sizes_ABMIL_best": [
+    "4096",
+    "full"
+   ],
+   "sizes_RetNet_worst": [
+    "2048",
+    "4096",
+    "full"
+   ],
+   "ABMIL_rank_at_512": 5,
+   "RetNet_rank_at_512": 4,
+   "repeats_A_full_bags_only": false,
+   "repeats_B_ABMIL_last_at_512": false
+  }
+ },
+ "panda": {
+  "own_seed": {
+   "42": {
+    "ABMIL": 0.9360241511076405,
+    "DualBranch": 0.9364243616763691,
+    "SpatialMult": 0.9374334287955838,
+    "SpatialAdd": 0.9378263236680568,
+    "RetNet": 0.9464233695728786,
+    "SpatialMultRetNet": 0.9437973199572521
+   },
+   "43": {
+    "ABMIL": 0.9343277327071291,
+    "DualBranch": 0.9386417521492991,
+    "SpatialMult": 0.9335357175981749,
+    "SpatialAdd": 0.9429202714865571,
+    "RetNet": 0.9398853118437316,
+    "SpatialMultRetNet": 0.945272401141807
+   },
+   "44": {
+    "ABMIL": 0.9374115735568301,
+    "DualBranch": 0.9403072582311376,
+    "SpatialMult": 0.9348072739866324,
+    "SpatialAdd": 0.9359455772971245,
+    "RetNet": 0.9469559690939444,
+    "SpatialMultRetNet": 0.9420476201558816
+   }
+  },
+  "three_seed": {
+   "ABMIL": 0.9359211524571999,
+   "DualBranch": 0.938457790685602,
+   "SpatialMult": 0.9352588067934636,
+   "SpatialAdd": 0.9388973908172463,
+   "RetNet": 0.9444215501701849,
+   "SpatialMultRetNet": 0.9437057804183135
+  },
+  "own_seed_rank": {
+   "42": {
+    "ABMIL": 6,
+    "DualBranch": 5,
+    "SpatialMult": 4,
+    "SpatialAdd": 3,
+    "RetNet": 1,
+    "SpatialMultRetNet": 2
+   },
+   "43": {
+    "ABMIL": 5,
+    "DualBranch": 4,
+    "SpatialMult": 6,
+    "SpatialAdd": 2,
+    "RetNet": 3,
+    "SpatialMultRetNet": 1
+   },
+   "44": {
+    "ABMIL": 4,
+    "DualBranch": 3,
+    "SpatialMult": 6,
+    "SpatialAdd": 5,
+    "RetNet": 1,
+    "SpatialMultRetNet": 2
+   }
+  },
+  "three_seed_rank": {
+   "ABMIL": 5,
+   "DualBranch": 4,
+   "SpatialMult": 6,
+   "SpatialAdd": 3,
+   "RetNet": 1,
+   "SpatialMultRetNet": 2
+  }
+ },
+ "max_sd_over_draws": 0.019304416670886563,
+ "any_tie": false,
+ "status": "complete",
+ "print_ties": {
+  "table_S19e": [
+   "seed 43, 128: ABMIL 0.66129 above SpatialAdd 0.66104",
+   "seed 43, 512: SpatialMultRetNet 0.70796 above SpatialMult 0.70783",
+   "seed 43, full bags: SpatialMult 0.57499 above SpatialMultRetNet 0.57497",
+   "seed 44, 512: SpatialMult 0.69857 above SpatialMultRetNet 0.69853"
+  ],
+  "table_S19f": [
+   "512: SpatialAdd 0.71037 above SpatialMultRetNet 0.71021"
+  ]
+ },
+ "rank_order_differs_between_seeds": {
+  "128": true,
+  "256": true,
+  "512": true,
+  "1024": true,
+  "2048": true,
+  "4096": true,
+  "full": true
+ },
+ "report_derived": {
+  "smallest_attainable_p_n6": 0.002777777777777778,
+  "taus_with_p_below_005": [
+   [
+    "42",
+    "4096",
+    "the three-seed PANDA means",
+    -0.8666666666666666,
+    0.016666666666666666
+   ],
+   [
+    "44",
+    "4096",
+    "its own PANDA means",
+    -0.8666666666666666,
+    0.016666666666666666
+   ]
+  ],
+  "n_taus": 42,
+  "abmil_rank_512_by_seed": {
+   "42": 6,
+   "43": 5,
+   "44": 5
+  },
+  "retnet_rank_512_by_seed": {
+   "42": 4,
+   "43": 2,
+   "44": 2
+  },
+  "best_512_by_seed": {
+   "42": "SpatialMultRetNet",
+   "43": "SpatialAdd",
+   "44": "SpatialAdd"
+  }
+ }
+}

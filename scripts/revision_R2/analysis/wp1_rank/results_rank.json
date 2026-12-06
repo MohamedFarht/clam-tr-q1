@@ -1,0 +1,2404 @@
+{
+ "script": "r2_wp1_rank.py",
+ "scope": "post hoc (second review); CPU only; read-only on the project",
+ "inputs_sha256": {
+  "papers\\NCA 2026\\revision_R1\\analysis\\stat_audit\\a1_fold_qwk.json": "2646a6a577ed6e7e6d51e93b2153305509be57808cd10add17073b4500f714eb",
+  "multiseed_tables_final_2026-11-02.json": "528012d5b1f406e75ad8785f4c6759b8bc8099022da0922f28987833bb87f8d4",
+  "multiseed_analysis.py": "00980b837478c066311d96b25d6f1f5ba2cc409923d6f5cde275e4edf42c203d",
+  "r1_01_results.json": "60a6a53297cda7ce69f1fa033495081c047cad95b08e8ac1ed8fed005a2ef679",
+  "r1_05_results.json": "167f9c4871898e652b09ed63597dea15f62f4ddb1459850ea6390efd41d6ded9",
+  "r1_08_results.json": "d8d553223429388f73832ab315f0548c07d91d8523f59677b30e66928b358bc8",
+  "r1_05_holm.json": "aa10d5e5762aa950ca48bfb0e0bc81966fc71b96d5245e98f651a9b589e22500",
+  "tcga_cells_nested.csv": "e466a918033173e30625f009602631e8ce965f360f1205e4de1e35a1658c194b",
+  "h4_tcga_cells_primary.csv": "9498185d74872b8999936f786f84bafd33850b3e7613fe2a6b02b83e4ab36f0e",
+  "h4_tcga_cells_sensitivity.csv": "da7bf16686a6ac297c787e2e8f3e92d82d594cbf7cef165e8cc4a4a38bc95091",
+  "r2_7b_results.json": "71191582389b9d0c0a5846f52e2602c160b7d7250cd27651f8286341db3e2153",
+  "r2_7b_report.md": "80c15df98489db638122cc78f05e64de2193811461bfa4586fe5bf680375fda1",
+  "papers\\NCA 2026\\revision_R1\\upload_EM\\manuscript_R1.tex": "daee91f3c28a3f50ee57e4c6a853633f84e1c40442104c3f5ff6350d8e2f4e5a",
+  "papers\\NCA 2026\\revision_R1\\manuscript\\supplementary_revised.md": "7b44eae9bd16bad9349a4c8f26693abc2d740cd1592c0d3ea9ba81bf2eb2ef20"
+ },
+ "multiseed_analysis_sha256": "00980b837478c066311d96b25d6f1f5ba2cc409923d6f5cde275e4edf42c203d",
+ "v20_local_qwk_minus_a1_nonzero": {
+  "UNI2-h|ABMIL|0": 0.0024084140789667474
+ },
+ "inner_split_descriptor_identical_across_encoders_within_seed": true,
+ "gates": [
+  {
+   "name": "A1 PANDA cell means: a1 recomputation (mean over seeds and folds) vs multiseed_tables cells[*].mean, max |diff|",
+   "got": 2.220446049250313e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "stat_audit/a1_fold_qwk.json nested; multiseed_tables_final_2026-11-02.json cells",
+   "status": "PASS"
+  },
+  {
+   "name": "A2 PANDA vector of the interim H4 (r1_05 h4.primary.panda) == multiseed cells means, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_05_results.json h4.primary.panda",
+   "status": "PASS"
+  },
+  {
+   "name": "A3 PANDA vector of the pre-registered H4 (r1_08 h4_confirmatory.x) == interim PANDA vector, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_08_results.json h4_confirmatory.x",
+   "status": "PASS"
+  },
+  {
+   "name": "A4 PANDA vector of r1_08 interim_primary_pairing.x == pre-registered x, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_08_results.json h4_sensitivity.interim_primary_pairing.x",
+   "status": "PASS"
+  },
+  {
+   "name": "A5 panda_source strings name the three-seed nested means",
+   "got": [
+    "multiseed_tables_final_2026-11-02.json cells[*].mean (nested, mean over seeds 42-44 of the fold-mean QWK)",
+    "multiseed_tables_final_2026-11-02.json cells[*].mean (nested; mean over seeds of the fold-mean QWK)"
+   ],
+   "want": true,
+   "tol": null,
+   "source": "r1_05 h4.panda_source; r1_08 h4_confirmatory.panda_source",
+   "status": "PASS"
+  },
+  {
+   "name": "A6 R1 Table 6 (tab:multiseed) per-seed and three-seed means == stored values at 4 dp (12 rows)",
+   "got": {
+    "rows": 12,
+    "mismatches": []
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L498-L526",
+   "status": "PASS"
+  },
+  {
+   "name": "B1 tcga_cells_nested.csv == r1_08 h4_confirmatory.y, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-15,
+   "source": "r1_08_results.json h4_confirmatory.y",
+   "status": "PASS"
+  },
+  {
+   "name": "B2 h4_tcga_cells_primary.csv == r1_05 h4.primary.tcga, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_05_results.json h4.primary.tcga",
+   "status": "PASS"
+  },
+  {
+   "name": "B3 h4_tcga_cells_primary.csv == r1_08 interim_primary_pairing.y, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_08_results.json h4_sensitivity.interim_primary_pairing.y",
+   "status": "PASS"
+  },
+  {
+   "name": "B4 pre-registered H4 tau_b (reproduced vs r1_08 h4_confirmatory.tau_b)",
+   "got": -0.5151515151515151,
+   "want": -0.5151515151515151,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B5 pre-registered H4 exact two-sided p (vs r1_08 h4_confirmatory.p_two_sided)",
+   "got": 0.020980351631393297,
+   "want": 0.020980351631393297,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B6 pre-registered H4 S (vs r1_08 h4_confirmatory.S)",
+   "got": -34,
+   "want": -34,
+   "tol": 0,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B7 R1 L808 prints the pre-registered H4 as tau = -0.52 (S = -34; exact two-sided p = 0.021)",
+   "got": {
+    "tau": -0.5151515151515151,
+    "p": 0.020980351631393297,
+    "S": -34
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L808",
+   "status": "PASS"
+  },
+  {
+   "name": "B8 interim H4 tau_b (vs r1_05 h4.primary.tau)",
+   "got": -0.5151515151515151,
+   "want": -0.5151515151515151,
+   "tol": 1e-12,
+   "source": "r1_05_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B9 interim H4 two-sided p (vs r1_05 h4.primary.p_scipy_two_sided)",
+   "got": 0.020980351631393297,
+   "want": 0.020980351631393297,
+   "tol": 1e-12,
+   "source": "r1_05_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B10 interim H4 S (vs r1_08 interim_primary_pairing.S)",
+   "got": -34,
+   "want": -34,
+   "tol": 0,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B11 interim H4 with three-seed UNI2-h cells, tau_b (vs r1_05 h4.sensitivity_seed_mean.tau)",
+   "got": -0.4848484848484848,
+   "want": -0.4848484848484848,
+   "tol": 1e-12,
+   "source": "r1_05_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B12 interim H4 with three-seed UNI2-h cells, p (vs r1_05 h4.sensitivity_seed_mean.p_scipy_two_sided)",
+   "got": 0.031050242838437284,
+   "want": 0.031050242838437284,
+   "tol": 1e-12,
+   "source": "r1_05_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B13 R1 L808 prints the interim pairing as tau = -0.52 (p = 0.021), or -0.48 (p = 0.031) with the three-seed UNI2-h values",
+   "got": {
+    "interim": [
+     -0.5151515151515151,
+     0.020980351631393297
+    ],
+    "interim_3seed_uni2h": [
+     -0.4848484848484848,
+     0.031050242838437284
+    ]
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L808",
+   "status": "PASS"
+  },
+  {
+   "name": "B14 pre-registered within-encoder tau (UNI) vs r1_08 within_encoder_nested",
+   "got": -0.4666666666666666,
+   "want": -0.4666666666666666,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B15 pre-registered within-encoder p (UNI) vs r1_08 within_encoder_nested",
+   "got": 0.2722222222222222,
+   "want": 0.2722222222222222,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B14 pre-registered within-encoder tau (UNI2-h) vs r1_08 within_encoder_nested",
+   "got": -0.6,
+   "want": -0.6,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B15 pre-registered within-encoder p (UNI2-h) vs r1_08 within_encoder_nested",
+   "got": 0.1361111111111111,
+   "want": 0.1361111111111111,
+   "tol": 1e-12,
+   "source": "r1_08_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "B16 R1 L808 prints the within-encoder taus as -0.47 (p = 0.27) and -0.60 (p = 0.14)",
+   "got": {
+    "UNI": [
+     -0.4666666666666666,
+     0.2722222222222222
+    ],
+    "UNI2-h": [
+     -0.6,
+     0.1361111111111111
+    ]
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L808",
+   "status": "PASS"
+  },
+  {
+   "name": "B17 Holm over H1-H4 (multiseed_analysis.holm): H1 adjusted",
+   "got": 0.05018116775917583,
+   "want": 0.05018116775917583,
+   "tol": 1e-12,
+   "source": "r1_08_results.json holm_H1_H4",
+   "status": "PASS"
+  },
+  {
+   "name": "B18 Holm over H1-H4: H4 adjusted",
+   "got": 0.0629410548941799,
+   "want": 0.0629410548941799,
+   "tol": 1e-12,
+   "source": "r1_08_results.json holm_H1_H4",
+   "status": "PASS"
+  },
+  {
+   "name": "B19 raw H4 p in the Holm family == reproduced pre-registered H4 p",
+   "got": 0.020980351631393297,
+   "want": 0.020980351631393297,
+   "tol": 1e-12,
+   "source": "r1_08_results.json holm_H1_H4.raw.H4",
+   "status": "PASS"
+  },
+  {
+   "name": "C1 r1_01 bag_subsampling holds exactly 6 aggregators x 7 sizes (42 records, no duplicates)",
+   "got": 42,
+   "want": true,
+   "tol": null,
+   "source": "r1_01_results.json bag_subsampling",
+   "status": "PASS"
+  },
+  {
+   "name": "C2 r1_01 'full' bag values == r1_01 configs[*].R2.cancer_only.qwk, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_01_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "C3 r1_01 'full' bag values == UNI v1 cells of the interim H4, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "h4_tcga_cells_primary.csv",
+   "status": "PASS"
+  },
+  {
+   "name": "C4 r1_01 'full' SD over draws == 0 (whole bag is deterministic), max",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 0.0,
+   "source": "r1_01_results.json",
+   "status": "PASS"
+  },
+  {
+   "name": "C5 r1_05 per_draw holds draws 0-4 for every P4 UNI2-h set and size",
+   "got": true,
+   "want": true,
+   "tol": null,
+   "source": "r1_05_results.json bag_subsampling.per_draw",
+   "status": "PASS"
+  },
+  {
+   "name": "C6 r1_05 summary cancer_qwk_R2_mean == mean over the 5 per_draw values, max |diff|",
+   "got": 0.0,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05_results.json bag_subsampling",
+   "status": "PASS"
+  },
+  {
+   "name": "C7 r1_05 'full' bag values == UNI2-h cells of the interim H4, max |diff|",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "h4_tcga_cells_primary.csv",
+   "status": "PASS"
+  },
+  {
+   "name": "C8 r1_05 'full' bag values == r1_05 configs[*].R2.cancer_only.qwk, max |diff|",
+   "got": 5.551115123125783e-17,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "r1_05_results.json configs",
+   "status": "PASS"
+  },
+  {
+   "name": "C9 v20_submitted UNI2-h ABMIL set absent from r1_05 (only 1/5 fold checkpoints; ABMIL uses nested seed 42)",
+   "got": [
+    "v20 UNI2-h ABMIL_bestHP: only 1/5 fold checkpoints on Drive -> not used (no ensemble possible)"
+   ],
+   "want": true,
+   "tol": null,
+   "source": "r1_05_results.json provenance.run_info.notes",
+   "status": "PASS"
+  },
+  {
+   "name": "C10 Supplement S13 tables (a)/(a2): all 84 printed cancer-only QWKs == stored means at 3 dp",
+   "got": {
+    "compared": 84,
+    "mismatches": []
+   },
+   "want": true,
+   "tol": null,
+   "source": "supplementary_revised.md S13 (a), (a2)",
+   "status": "PASS"
+  },
+  {
+   "name": "D1 a1 nested fold QWK (fold-indexed) == multiseed_tables seedcells[*].fold_qwks (fold-indexed), max |diff| over 180 runs",
+   "got": 1.1102230246251565e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "a1_fold_qwk.json nested; multiseed_tables_final seedcells",
+   "status": "PASS"
+  },
+  {
+   "name": "D2 a1 audit recorded identical sorted slide sets and labels per fold across all 36 nested runs (both encoders) and 12 v20 runs",
+   "got": "PASS: identical sorted slide sets and labels per fold across 36 nested runs and 12 v20 runs",
+   "want": true,
+   "tol": null,
+   "source": "a1_fold_qwk.json checks",
+   "status": "PASS"
+  },
+  {
+   "name": "D3 a1 check max_abs_recomputed_vs_stored",
+   "got": 1.1102230246251565e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "a1_fold_qwk.json checks",
+   "status": "PASS"
+  },
+  {
+   "name": "D3 a1 check max_abs_own_vs_sklearn",
+   "got": 1.1102230246251565e-16,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "a1_fold_qwk.json checks",
+   "status": "PASS"
+  },
+  {
+   "name": "D4 a1 files read (180 nested + 60 v20)",
+   "got": 240,
+   "want": 240,
+   "tol": 0,
+   "source": "a1_fold_qwk.json checks",
+   "status": "PASS"
+  },
+  {
+   "name": "D5 local v20 bestHP files: identical sorted slide ids and labels per fold across 2 encoders x 6 aggregators",
+   "got": [],
+   "want": true,
+   "tol": null,
+   "source": "CLAM-master/CLAM_TR_Results/v20_fullscale/{UNI,UNI2-h}/predictions",
+   "status": "PASS"
+  },
+  {
+   "name": "D6 local v20 fold sizes and label counts == a1 fold_n_test / fold_label_counts (recorded from the nested runs)",
+   "got": {
+    "0": {
+     "n": 1803,
+     "label_counts": [
+      520,
+      495,
+      218,
+      185,
+      173,
+      212
+     ]
+    },
+    "1": {
+     "n": 1787,
+     "label_counts": [
+      522,
+      504,
+      218,
+      146,
+      215,
+      182
+     ]
+    },
+    "2": {
+     "n": 1816,
+     "label_counts": [
+      571,
+      477,
+      232,
+      142,
+      202,
+      192
+     ]
+    },
+    "3": {
+     "n": 1933,
+     "label_counts": [
+      616,
+      473,
+      228,
+      182,
+      210,
+      224
+     ]
+    },
+    "4": {
+     "n": 1789,
+     "label_counts": [
+      529,
+      489,
+      237,
+      170,
+      184,
+      180
+     ]
+    }
+   },
+   "want": true,
+   "tol": null,
+   "source": "a1_fold_qwk.json fold_n_test, fold_label_counts",
+   "status": "PASS"
+  },
+  {
+   "name": "D7 H1 mean difference (vs multiseed_tables pairs UNI|ABMIL|RetNet.mean)",
+   "got": 0.012419316708293503,
+   "want": 0.012419316708293496,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D8 H1 replicates positive",
+   "got": 14,
+   "want": 14,
+   "tol": 0,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D9 H1 Nadeau-Bengio p on seed-averaged folds (vs r1_05_holm h1_raw_nb_p_full_precision)",
+   "got": 0.012545291939793988,
+   "want": 0.012545291939793958,
+   "tol": 1e-12,
+   "source": "r1_05_holm.json",
+   "status": "PASS"
+  },
+  {
+   "name": "D10 H1 NB CI lower (vs pairs ci_nb[0])",
+   "got": 0.00441909707585798,
+   "want": 0.004419097075857983,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D11 H1 NB CI upper (vs pairs ci_nb[1])",
+   "got": 0.020419536340729027,
+   "want": 0.02041953634072901,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D12 H1 sign-flip p over 15 replicates (vs pairs signflip_replicates)",
+   "got": 0.0001220703125,
+   "want": 0.0001220703125,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D13 H1 seed-level paired t p (vs pairs seed_level.p_naive)",
+   "got": 0.020845957506880113,
+   "want": 0.020845957506880133,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D14 H1 seed-averaged fold differences (vs pairs by_fold), max |diff|",
+   "got": 3.642919299551295e-17,
+   "want": 0.0,
+   "tol": 1e-12,
+   "source": "multiseed_tables_final pairs",
+   "status": "PASS"
+  },
+  {
+   "name": "D15 R1 Abstract L41 prints H1 as 0.0124, 14 of 15 replicates positive, overlap-corrected p = 0.013",
+   "got": {
+    "mean": 0.012419316708293503,
+    "positive": 14,
+    "p_nb": 0.012545291939793988
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L41",
+   "status": "PASS"
+  },
+  {
+   "name": "D16 R1 L534 prints the per-seed gains +0.0126, +0.0155, +0.0092, CI +0.0044 to +0.0204, sign-flip p = 0.00012, seed-level p = 0.021",
+   "got": {
+    "per_seed": [
+     0.012552770242141608,
+     0.015505789847020801,
+     0.009199390035718102
+    ],
+    "ci": [
+     0.00441909707585798,
+     0.020419536340729027
+    ],
+    "sf": 0.0001220703125,
+    "seed_p": 0.020845957506880113
+   },
+   "want": true,
+   "tol": null,
+   "source": "manuscript_R1.tex L534",
+   "status": "PASS"
+  },
+  {
+   "name": "E1 r2_7b gates all PASS",
+   "got": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ],
+   "want": true,
+   "tol": null,
+   "source": "r2_7b_results.json gates",
+   "status": "PASS"
+  }
+ ],
+ "step0": {
+  "pre_registered_H4": {
+   "n": 12,
+   "S": -34,
+   "n_pairs": 66,
+   "tied_pairs_x": 0,
+   "tied_pairs_y": 0,
+   "tau_b": -0.5151515151515151,
+   "p_two_sided": 0.020980351631393297,
+   "method": "exact (no ties)",
+   "p_exact_own_enumeration": 0.020980351631393297,
+   "within_encoder": {
+    "UNI": {
+     "n": 6,
+     "S": -7,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4666666666666666,
+     "p_two_sided": 0.2722222222222222,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.2722222222222222
+    },
+    "UNI2-h": {
+     "n": 6,
+     "S": -9,
+     "n_pairs": 15,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.6,
+     "p_two_sided": 0.1361111111111111,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.1361111111111111
+    }
+   },
+   "panda": "three-seed nested means (multiseed_tables cells[*].mean)",
+   "tcga": "tcga_cells_nested.csv (three-seed means of the nested five-fold ensembles, R2, cancer-only)"
+  },
+  "interim_H4": {
+   "n": 12,
+   "S": -34,
+   "n_pairs": 66,
+   "tied_pairs_x": 0,
+   "tied_pairs_y": 0,
+   "tau_b": -0.5151515151515151,
+   "p_two_sided": 0.020980351631393297,
+   "method": "exact (no ties)",
+   "p_exact_own_enumeration": 0.020980351631393297,
+   "panda": "the same three-seed nested means",
+   "tcga": "h4_tcga_cells_primary.csv (seed-42 checkpoint sets)"
+  },
+  "interim_H4_three_seed_uni2h": {
+   "n": 12,
+   "S": -32,
+   "n_pairs": 66,
+   "tied_pairs_x": 0,
+   "tied_pairs_y": 0,
+   "tau_b": -0.4848484848484848,
+   "p_two_sided": 0.031050242838437284,
+   "method": "exact (no ties)",
+   "p_exact_own_enumeration": 0.031050242838437284
+  },
+  "holm_H1_H4_reproduced": {
+   "H1": 0.05018116775917583,
+   "H2": 0.8822927031453403,
+   "H3": 0.28426182108125125,
+   "H4": 0.0629410548941799
+  },
+  "H1": {
+   "replicate_level": {
+    "n": 15,
+    "mean": 0.012419316708293503,
+    "sd": 0.006413334031408112,
+    "p_naive": 2.8789952425956456e-06,
+    "ci_naive": [
+     0.008867730701811342,
+     0.015970902714775664
+    ],
+    "p_signflip": 0.0001220703125
+   },
+   "seed_averaged_folds": {
+    "n": 5,
+    "mean": 0.012419316708293503,
+    "sd": 0.004295429168174812,
+    "p_naive": 0.0029482755752634105,
+    "ci_naive": [
+     0.007085836953336489,
+     0.01775279646325052
+    ],
+    "p_nb": 0.012545291939793988,
+    "ci_nb": [
+     0.00441909707585798,
+     0.020419536340729027
+    ],
+    "p_signflip": 0.0625
+   },
+   "seed_level": {
+    "n": 3,
+    "mean": 0.012419316708293505,
+    "sd": 0.0031553172628552093,
+    "p_naive": 0.020845957506880113,
+    "ci_naive": [
+     0.004581074103195184,
+     0.020257559313391828
+    ],
+    "p_signflip": 0.25
+   },
+   "replicates_positive": 14,
+   "per_seed_mean": {
+    "42": 0.012552770242141608,
+    "43": 0.015505789847020801,
+    "44": 0.009199390035718102
+   },
+   "seed_averaged_fold_differences": [
+    0.013260968994537955,
+    0.005602722425969375,
+    0.017141556546675818,
+    0.011714440846437024,
+    0.014376894727847348
+   ]
+  },
+  "panda_columns_identical": true,
+  "panda_columns_note": "The PANDA vector of the interim (seed-42) form of H4 and that of the pre-registered H4 are bit-identical (gates A2-A4): both are the 12 three-seed nested cell means. The two requested columns therefore coincide."
+ },
+ "P4": {
+  "definition": "Kendall tau-b (scipy default as in multiseed_analysis.py; exact two-sided p, no ties) between the 12 three-seed nested PANDA cell means (the PANDA quantity of both the interim and the pre-registered H4) and the 12 cancer-only TCGA-PRAD QWKs (426 DX slides, rule R2 = round(E[ISUP]) at T = 1, five-fold softmax-average ensemble), mean over five subsampling draws per bag size; whole bags = the stored 'full' value (one evaluation).",
+  "provenance": {
+   "UNI|*": "r1_01_results.json bag_subsampling[aggregator, bag_size].cancer_qwk_R2_mean; R1_01 notebook; v20 seed-42 checkpoints of the original protocol (epoch selected on the evaluation fold); UNI v1 features of our pipeline; fp32, attention T 0.7",
+   "UNI2-h|DualBranch,SpatialMult,SpatialAdd,RetNet,SpatialMultRetNet": "r1_05_results.json bag_subsampling.summary['v20_submitted|42|<agg>|reproduced_clam_pipeline|<size>'].cancer_qwk_R2_mean; v20 seed-42 checkpoints of the original protocol; UNI2-h features of the reproduced provider pipeline (primary source)",
+   "UNI2-h|ABMIL": "r1_05_results.json bag_subsampling.summary['nested|42|ABMIL|reproduced_clam_pipeline|<size>'].cancer_qwk_R2_mean; NESTED-protocol seed-42 checkpoints (the v20 seed-42 UNI2-h ABMIL checkpoints were partly lost: 1 of 5 folds); reproduced-pipeline features",
+   "PANDA": "multiseed_tables_final_2026-11-02.json cells[<enc>|<agg>].mean (three-seed nested means; = r1_05 h4.primary.panda = r1_08 h4_confirmatory.x)"
+  },
+  "panda": {
+   "UNI|ABMIL": 0.9364039978939568,
+   "UNI|DualBranch": 0.9389579833257854,
+   "UNI|SpatialMult": 0.9345371247108387,
+   "UNI|SpatialAdd": 0.9333574432371278,
+   "UNI|RetNet": 0.9488233146022501,
+   "UNI|SpatialMultRetNet": 0.9464626821800289,
+   "UNI2-h|ABMIL": 0.9359211524571999,
+   "UNI2-h|DualBranch": 0.938457790685602,
+   "UNI2-h|SpatialMult": 0.9352588067934636,
+   "UNI2-h|SpatialAdd": 0.9388973908172461,
+   "UNI2-h|RetNet": 0.9444215501701848,
+   "UNI2-h|SpatialMultRetNet": 0.9437057804183135
+  },
+  "panda_rank_overall": {
+   "UNI|ABMIL": 8,
+   "UNI|DualBranch": 5,
+   "UNI|SpatialMult": 11,
+   "UNI|SpatialAdd": 12,
+   "UNI|RetNet": 1,
+   "UNI|SpatialMultRetNet": 2,
+   "UNI2-h|ABMIL": 9,
+   "UNI2-h|DualBranch": 7,
+   "UNI2-h|SpatialMult": 10,
+   "UNI2-h|SpatialAdd": 6,
+   "UNI2-h|RetNet": 3,
+   "UNI2-h|SpatialMultRetNet": 4
+  },
+  "panda_rank_within_encoder": {
+   "UNI|ABMIL": 4,
+   "UNI|DualBranch": 3,
+   "UNI|SpatialMult": 5,
+   "UNI|SpatialAdd": 6,
+   "UNI|RetNet": 1,
+   "UNI|SpatialMultRetNet": 2,
+   "UNI2-h|ABMIL": 5,
+   "UNI2-h|DualBranch": 4,
+   "UNI2-h|SpatialMult": 6,
+   "UNI2-h|SpatialAdd": 3,
+   "UNI2-h|RetNet": 1,
+   "UNI2-h|SpatialMultRetNet": 2
+  },
+  "by_size": {
+   "128": {
+    "values": {
+     "UNI|ABMIL": 0.6915311584539067,
+     "UNI|DualBranch": 0.6279662354978747,
+     "UNI|SpatialMult": 0.6804385311083182,
+     "UNI|SpatialAdd": 0.6883494896037072,
+     "UNI|RetNet": 0.7061170956993335,
+     "UNI|SpatialMultRetNet": 0.7025913067080009,
+     "UNI2-h|ABMIL": 0.6511461608293599,
+     "UNI2-h|DualBranch": 0.6146647483318161,
+     "UNI2-h|SpatialMult": 0.6528536375927141,
+     "UNI2-h|SpatialAdd": 0.6669909872561671,
+     "UNI2-h|RetNet": 0.683870528033547,
+     "UNI2-h|SpatialMultRetNet": 0.6964282839099133
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0135464868291891,
+     "UNI|DualBranch": 0.0095032407127446,
+     "UNI|SpatialMult": 0.0168224834193028,
+     "UNI|SpatialAdd": 0.0124564364857532,
+     "UNI|RetNet": 0.0026854574255089,
+     "UNI|SpatialMultRetNet": 0.0098123215245942,
+     "UNI2-h|ABMIL": 0.011932660343995736,
+     "UNI2-h|DualBranch": 0.016130204092296672,
+     "UNI2-h|SpatialMult": 0.008236037326882098,
+     "UNI2-h|SpatialAdd": 0.005680308648360114,
+     "UNI2-h|RetNet": 0.014554025966034962,
+     "UNI2-h|SpatialMultRetNet": 0.013274946596297426
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 4,
+     "UNI|DualBranch": 11,
+     "UNI|SpatialMult": 7,
+     "UNI|SpatialAdd": 5,
+     "UNI|RetNet": 1,
+     "UNI|SpatialMultRetNet": 2,
+     "UNI2-h|ABMIL": 10,
+     "UNI2-h|DualBranch": 12,
+     "UNI2-h|SpatialMult": 9,
+     "UNI2-h|SpatialAdd": 8,
+     "UNI2-h|RetNet": 6,
+     "UNI2-h|SpatialMultRetNet": 3
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 3,
+     "UNI|DualBranch": 6,
+     "UNI|SpatialMult": 5,
+     "UNI|SpatialAdd": 4,
+     "UNI|RetNet": 1,
+     "UNI|SpatialMultRetNet": 2,
+     "UNI2-h|ABMIL": 5,
+     "UNI2-h|DualBranch": 6,
+     "UNI2-h|SpatialMult": 4,
+     "UNI2-h|SpatialAdd": 3,
+     "UNI2-h|RetNet": 2,
+     "UNI2-h|SpatialMultRetNet": 1
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": 20,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.303030303030303,
+     "p_two_sided": 0.19694994338223504,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.19694994338223504
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": 7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": 0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": 7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": 0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "RetNet",
+       "SpatialMultRetNet",
+       "ABMIL",
+       "SpatialAdd",
+       "SpatialMult",
+       "DualBranch"
+      ],
+      "best": "RetNet",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 3,
+      "RetNet_rank_of_6": 1,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "SpatialMultRetNet",
+       "RetNet",
+       "SpatialAdd",
+       "SpatialMult",
+       "ABMIL",
+       "DualBranch"
+      ],
+      "best": "SpatialMultRetNet",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 5,
+      "RetNet_rank_of_6": 2,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 4,
+     "UNI2-h": 10
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 1,
+     "UNI2-h": 6
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.6146647483318161,
+     0.7061170956993335
+    ],
+    "spread_of_12": 0.0914523473675174,
+    "max_sd_over_draws": 0.0168224834193028,
+    "any_tie_among_12": false
+   },
+   "256": {
+    "values": {
+     "UNI|ABMIL": 0.7065320865467559,
+     "UNI|DualBranch": 0.6826714159901603,
+     "UNI|SpatialMult": 0.7155991980904535,
+     "UNI|SpatialAdd": 0.7196084159142865,
+     "UNI|RetNet": 0.7195277242471041,
+     "UNI|SpatialMultRetNet": 0.7217802168780559,
+     "UNI2-h|ABMIL": 0.655516407646815,
+     "UNI2-h|DualBranch": 0.6524342516603202,
+     "UNI2-h|SpatialMult": 0.6908884079175289,
+     "UNI2-h|SpatialAdd": 0.7077118608469941,
+     "UNI2-h|RetNet": 0.7110481026596627,
+     "UNI2-h|SpatialMultRetNet": 0.6998001512287428
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0121119321914897,
+     "UNI|DualBranch": 0.0090604918280803,
+     "UNI|SpatialMult": 0.0175436220832094,
+     "UNI|SpatialAdd": 0.0099798442663664,
+     "UNI|RetNet": 0.0102017457225182,
+     "UNI|SpatialMultRetNet": 0.011218931747485,
+     "UNI2-h|ABMIL": 0.012122141133453957,
+     "UNI2-h|DualBranch": 0.01132377613860318,
+     "UNI2-h|SpatialMult": 0.0114523180699981,
+     "UNI2-h|SpatialAdd": 0.015261412265784981,
+     "UNI2-h|RetNet": 0.0065360294859454545,
+     "UNI2-h|SpatialMultRetNet": 0.008523050033671405
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 7,
+     "UNI|DualBranch": 10,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 2,
+     "UNI|RetNet": 3,
+     "UNI|SpatialMultRetNet": 1,
+     "UNI2-h|ABMIL": 11,
+     "UNI2-h|DualBranch": 12,
+     "UNI2-h|SpatialMult": 9,
+     "UNI2-h|SpatialAdd": 6,
+     "UNI2-h|RetNet": 5,
+     "UNI2-h|SpatialMultRetNet": 8
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 5,
+     "UNI|DualBranch": 6,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 2,
+     "UNI|RetNet": 3,
+     "UNI|SpatialMultRetNet": 1,
+     "UNI2-h|ABMIL": 5,
+     "UNI2-h|DualBranch": 6,
+     "UNI2-h|SpatialMult": 4,
+     "UNI2-h|SpatialAdd": 2,
+     "UNI2-h|RetNet": 1,
+     "UNI2-h|SpatialMultRetNet": 3
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": 10,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": 0.1515151515151515,
+     "p_two_sided": 0.5452047007776174,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.5452047007776174
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -1,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.06666666666666665,
+      "p_two_sided": 1.0,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 1.0
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": 7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": 0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "SpatialMultRetNet",
+       "SpatialAdd",
+       "RetNet",
+       "SpatialMult",
+       "ABMIL",
+       "DualBranch"
+      ],
+      "best": "SpatialMultRetNet",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 5,
+      "RetNet_rank_of_6": 3,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "RetNet",
+       "SpatialAdd",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "ABMIL",
+       "DualBranch"
+      ],
+      "best": "RetNet",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 5,
+      "RetNet_rank_of_6": 1,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 7,
+     "UNI2-h": 11
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 3,
+     "UNI2-h": 5
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.6524342516603202,
+     0.7217802168780559
+    ],
+    "spread_of_12": 0.06934596521773573,
+    "max_sd_over_draws": 0.0175436220832094,
+    "any_tie_among_12": false
+   },
+   "512": {
+    "values": {
+     "UNI|ABMIL": 0.7123873815736028,
+     "UNI|DualBranch": 0.6972498984410755,
+     "UNI|SpatialMult": 0.7219984978582811,
+     "UNI|SpatialAdd": 0.7367674577361853,
+     "UNI|RetNet": 0.7156900505773263,
+     "UNI|SpatialMultRetNet": 0.7244242447853659,
+     "UNI2-h|ABMIL": 0.6714646200465497,
+     "UNI2-h|DualBranch": 0.6762718792765912,
+     "UNI2-h|SpatialMult": 0.7131668551274302,
+     "UNI2-h|SpatialAdd": 0.7187001984460709,
+     "UNI2-h|RetNet": 0.7087984595842504,
+     "UNI2-h|SpatialMultRetNet": 0.7040402094589165
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0065250822023019,
+     "UNI|DualBranch": 0.0078421775590635,
+     "UNI|SpatialMult": 0.0054488793438262,
+     "UNI|SpatialAdd": 0.0142307863769354,
+     "UNI|RetNet": 0.0025541548472906,
+     "UNI|SpatialMultRetNet": 0.0042577250043747,
+     "UNI2-h|ABMIL": 0.00821660042891338,
+     "UNI2-h|DualBranch": 0.005337866351506239,
+     "UNI2-h|SpatialMult": 0.011180225248701799,
+     "UNI2-h|SpatialAdd": 0.008922181615234484,
+     "UNI2-h|RetNet": 0.009297601113517283,
+     "UNI2-h|SpatialMultRetNet": 0.00954703711483574
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 7,
+     "UNI|DualBranch": 10,
+     "UNI|SpatialMult": 3,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 5,
+     "UNI|SpatialMultRetNet": 2,
+     "UNI2-h|ABMIL": 12,
+     "UNI2-h|DualBranch": 11,
+     "UNI2-h|SpatialMult": 6,
+     "UNI2-h|SpatialAdd": 4,
+     "UNI2-h|RetNet": 8,
+     "UNI2-h|SpatialMultRetNet": 9
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 5,
+     "UNI|DualBranch": 6,
+     "UNI|SpatialMult": 3,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 4,
+     "UNI|SpatialMultRetNet": 2,
+     "UNI2-h|ABMIL": 6,
+     "UNI2-h|DualBranch": 5,
+     "UNI2-h|SpatialMult": 2,
+     "UNI2-h|SpatialAdd": 1,
+     "UNI2-h|RetNet": 3,
+     "UNI2-h|SpatialMultRetNet": 4
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": -4,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.0606060606060606,
+     "p_two_sided": 0.8405883696421891,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.8405883696421891
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -5,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.3333333333333333,
+      "p_two_sided": 0.46944444444444444,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.46944444444444444
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": 3,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": 0.2,
+      "p_two_sided": 0.7194444444444444,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.7194444444444444
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "RetNet",
+       "ABMIL",
+       "DualBranch"
+      ],
+      "best": "SpatialAdd",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 5,
+      "RetNet_rank_of_6": 4,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "SpatialMult",
+       "RetNet",
+       "SpatialMultRetNet",
+       "DualBranch",
+       "ABMIL"
+      ],
+      "best": "SpatialAdd",
+      "worst": "ABMIL",
+      "ABMIL_rank_of_6": 6,
+      "RetNet_rank_of_6": 3,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 7,
+     "UNI2-h": 12
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 5,
+     "UNI2-h": 8
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.6714646200465497,
+     0.7367674577361853
+    ],
+    "spread_of_12": 0.06530283768963563,
+    "max_sd_over_draws": 0.0142307863769354,
+    "any_tie_among_12": false
+   },
+   "1024": {
+    "values": {
+     "UNI|ABMIL": 0.7165693283483596,
+     "UNI|DualBranch": 0.675298365944183,
+     "UNI|SpatialMult": 0.7027900771259361,
+     "UNI|SpatialAdd": 0.7271441066226604,
+     "UNI|RetNet": 0.6892639655938174,
+     "UNI|SpatialMultRetNet": 0.7043997660595851,
+     "UNI2-h|ABMIL": 0.6727499491668494,
+     "UNI2-h|DualBranch": 0.6911050282044944,
+     "UNI2-h|SpatialMult": 0.7138953041769128,
+     "UNI2-h|SpatialAdd": 0.7095572736564486,
+     "UNI2-h|RetNet": 0.6771415526028415,
+     "UNI2-h|SpatialMultRetNet": 0.6733036892658802
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0086881122326951,
+     "UNI|DualBranch": 0.011104263718538,
+     "UNI|SpatialMult": 0.0054760609095248,
+     "UNI|SpatialAdd": 0.0072481544610788,
+     "UNI|RetNet": 0.0063845200938378,
+     "UNI|SpatialMultRetNet": 0.0067156167486296,
+     "UNI2-h|ABMIL": 0.006938664249453575,
+     "UNI2-h|DualBranch": 0.009820792415671317,
+     "UNI2-h|SpatialMult": 0.0025045915717885107,
+     "UNI2-h|SpatialAdd": 0.0026049411352100284,
+     "UNI2-h|RetNet": 0.008266931073589306,
+     "UNI2-h|SpatialMultRetNet": 0.008375989674131312
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 10,
+     "UNI|SpatialMult": 6,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 8,
+     "UNI|SpatialMultRetNet": 5,
+     "UNI2-h|ABMIL": 12,
+     "UNI2-h|DualBranch": 7,
+     "UNI2-h|SpatialMult": 3,
+     "UNI2-h|SpatialAdd": 4,
+     "UNI2-h|RetNet": 9,
+     "UNI2-h|SpatialMultRetNet": 11
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 6,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 5,
+     "UNI|SpatialMultRetNet": 3,
+     "UNI2-h|ABMIL": 6,
+     "UNI2-h|DualBranch": 3,
+     "UNI2-h|SpatialMult": 1,
+     "UNI2-h|SpatialAdd": 2,
+     "UNI2-h|RetNet": 4,
+     "UNI2-h|SpatialMultRetNet": 5
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": -20,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.303030303030303,
+     "p_two_sided": 0.19694994338223504,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.19694994338223504
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": -3,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.2,
+      "p_two_sided": 0.7194444444444444,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.7194444444444444
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "ABMIL",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "RetNet",
+       "DualBranch"
+      ],
+      "best": "SpatialAdd",
+      "worst": "DualBranch",
+      "ABMIL_rank_of_6": 2,
+      "RetNet_rank_of_6": 5,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "SpatialMult",
+       "SpatialAdd",
+       "DualBranch",
+       "RetNet",
+       "SpatialMultRetNet",
+       "ABMIL"
+      ],
+      "best": "SpatialMult",
+      "worst": "ABMIL",
+      "ABMIL_rank_of_6": 6,
+      "RetNet_rank_of_6": 4,
+      "ABMIL_best": false,
+      "RetNet_worst": false,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 2,
+     "UNI2-h": 12
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 8,
+     "UNI2-h": 9
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.6727499491668494,
+     0.7271441066226604
+    ],
+    "spread_of_12": 0.054394157455811,
+    "max_sd_over_draws": 0.011104263718538,
+    "any_tie_among_12": false
+   },
+   "2048": {
+    "values": {
+     "UNI|ABMIL": 0.719849067707816,
+     "UNI|DualBranch": 0.6600697804204241,
+     "UNI|SpatialMult": 0.6796942332855875,
+     "UNI|SpatialAdd": 0.7303887761904961,
+     "UNI|RetNet": 0.6567229372721475,
+     "UNI|SpatialMultRetNet": 0.6832868005082736,
+     "UNI2-h|ABMIL": 0.6707842805466621,
+     "UNI2-h|DualBranch": 0.6977637629478798,
+     "UNI2-h|SpatialMult": 0.706186719084261,
+     "UNI2-h|SpatialAdd": 0.7103121506246947,
+     "UNI2-h|RetNet": 0.6340227932362851,
+     "UNI2-h|SpatialMultRetNet": 0.6375185851965786
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.008680272011756,
+     "UNI|DualBranch": 0.0070993021326768,
+     "UNI|SpatialMult": 0.0055955961564206,
+     "UNI|SpatialAdd": 0.0084878505908922,
+     "UNI|RetNet": 0.0026311059412046,
+     "UNI|SpatialMultRetNet": 0.0101502423610428,
+     "UNI2-h|ABMIL": 0.007209968775342699,
+     "UNI2-h|DualBranch": 0.003848077498455618,
+     "UNI2-h|SpatialMult": 0.006497522396034658,
+     "UNI2-h|SpatialAdd": 0.003695152973103424,
+     "UNI2-h|RetNet": 0.010774413991174356,
+     "UNI2-h|SpatialMultRetNet": 0.006518359966057993
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 9,
+     "UNI|SpatialMult": 7,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 10,
+     "UNI|SpatialMultRetNet": 6,
+     "UNI2-h|ABMIL": 8,
+     "UNI2-h|DualBranch": 5,
+     "UNI2-h|SpatialMult": 4,
+     "UNI2-h|SpatialAdd": 3,
+     "UNI2-h|RetNet": 12,
+     "UNI2-h|SpatialMultRetNet": 11
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 5,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 6,
+     "UNI|SpatialMultRetNet": 3,
+     "UNI2-h|ABMIL": 4,
+     "UNI2-h|DualBranch": 3,
+     "UNI2-h|SpatialMult": 2,
+     "UNI2-h|SpatialAdd": 1,
+     "UNI2-h|RetNet": 6,
+     "UNI2-h|SpatialMultRetNet": 5
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": -32,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.4848484848484848,
+     "p_two_sided": 0.031050242838437284,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.031050242838437284
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -9,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.6,
+      "p_two_sided": 0.1361111111111111,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.1361111111111111
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": -7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "ABMIL",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "DualBranch",
+       "RetNet"
+      ],
+      "best": "SpatialAdd",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 2,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": false,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "SpatialMult",
+       "DualBranch",
+       "ABMIL",
+       "SpatialMultRetNet",
+       "RetNet"
+      ],
+      "best": "SpatialAdd",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 4,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": false,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 2,
+     "UNI2-h": 8
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 10,
+     "UNI2-h": 12
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.6340227932362851,
+     0.7303887761904961
+    ],
+    "spread_of_12": 0.09636598295421106,
+    "max_sd_over_draws": 0.010774413991174356,
+    "any_tie_among_12": false
+   },
+   "4096": {
+    "values": {
+     "UNI|ABMIL": 0.7178543380953238,
+     "UNI|DualBranch": 0.6329023299016457,
+     "UNI|SpatialMult": 0.6418063004492371,
+     "UNI|SpatialAdd": 0.7326158938785737,
+     "UNI|RetNet": 0.6139174596913893,
+     "UNI|SpatialMultRetNet": 0.6522636647704239,
+     "UNI2-h|ABMIL": 0.6708028262241174,
+     "UNI2-h|DualBranch": 0.6902450249677603,
+     "UNI2-h|SpatialMult": 0.6907166772025916,
+     "UNI2-h|SpatialAdd": 0.6896991253398577,
+     "UNI2-h|RetNet": 0.570773969510854,
+     "UNI2-h|SpatialMultRetNet": 0.5937117339027718
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0059739751502595,
+     "UNI|DualBranch": 0.005090290650348,
+     "UNI|SpatialMult": 0.0084894697362639,
+     "UNI|SpatialAdd": 0.0048576997648391,
+     "UNI|RetNet": 0.0076172718980808,
+     "UNI|SpatialMultRetNet": 0.0070477415336745,
+     "UNI2-h|ABMIL": 0.00804889841468591,
+     "UNI2-h|DualBranch": 0.002235375087450004,
+     "UNI2-h|SpatialMult": 0.007220048388179667,
+     "UNI2-h|SpatialAdd": 0.005748493613591576,
+     "UNI2-h|RetNet": 0.008851375406777008,
+     "UNI2-h|SpatialMultRetNet": 0.005079293059131164
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 9,
+     "UNI|SpatialMult": 8,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 10,
+     "UNI|SpatialMultRetNet": 7,
+     "UNI2-h|ABMIL": 6,
+     "UNI2-h|DualBranch": 4,
+     "UNI2-h|SpatialMult": 3,
+     "UNI2-h|SpatialAdd": 5,
+     "UNI2-h|RetNet": 12,
+     "UNI2-h|SpatialMultRetNet": 11
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 2,
+     "UNI|DualBranch": 5,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 1,
+     "UNI|RetNet": 6,
+     "UNI|SpatialMultRetNet": 3,
+     "UNI2-h|ABMIL": 4,
+     "UNI2-h|DualBranch": 2,
+     "UNI2-h|SpatialMult": 1,
+     "UNI2-h|SpatialAdd": 3,
+     "UNI2-h|RetNet": 6,
+     "UNI2-h|SpatialMultRetNet": 5
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": -36,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.5454545454545454,
+     "p_two_sided": 0.013770768197851531,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.013770768197851531
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -9,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.6,
+      "p_two_sided": 0.1361111111111111,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.1361111111111111
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": -11,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.7333333333333333,
+      "p_two_sided": 0.05555555555555555,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.05555555555555555
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "SpatialAdd",
+       "ABMIL",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "DualBranch",
+       "RetNet"
+      ],
+      "best": "SpatialAdd",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 2,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": false,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "SpatialMult",
+       "DualBranch",
+       "SpatialAdd",
+       "ABMIL",
+       "SpatialMultRetNet",
+       "RetNet"
+      ],
+      "best": "SpatialMult",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 4,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": false,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 2,
+     "UNI2-h": 6
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 10,
+     "UNI2-h": 12
+    },
+    "abstract_sentence_holds": false,
+    "range_of_12": [
+     0.570773969510854,
+     0.7326158938785737
+    ],
+    "spread_of_12": 0.16184192436771971,
+    "max_sd_over_draws": 0.008851375406777008,
+    "any_tie_among_12": false
+   },
+   "full": {
+    "values": {
+     "UNI|ABMIL": 0.7193063350403938,
+     "UNI|DualBranch": 0.5347315890782063,
+     "UNI|SpatialMult": 0.5524590024857261,
+     "UNI|SpatialAdd": 0.7149429885977197,
+     "UNI|RetNet": 0.5172057338986473,
+     "UNI|SpatialMultRetNet": 0.5576237079115247,
+     "UNI2-h|ABMIL": 0.6701933811741586,
+     "UNI2-h|DualBranch": 0.6598961970717361,
+     "UNI2-h|SpatialMult": 0.6348638426031501,
+     "UNI2-h|SpatialAdd": 0.6291693753365493,
+     "UNI2-h|RetNet": 0.43676957825399204,
+     "UNI2-h|SpatialMultRetNet": 0.4990813551848313
+    },
+    "sd_over_draws": {
+     "UNI|ABMIL": 0.0,
+     "UNI|DualBranch": 0.0,
+     "UNI|SpatialMult": 0.0,
+     "UNI|SpatialAdd": 0.0,
+     "UNI|RetNet": 0.0,
+     "UNI|SpatialMultRetNet": 0.0,
+     "UNI2-h|ABMIL": 0.0,
+     "UNI2-h|DualBranch": 0.0,
+     "UNI2-h|SpatialMult": 0.0,
+     "UNI2-h|SpatialAdd": 0.0,
+     "UNI2-h|RetNet": 6.206335383118183e-17,
+     "UNI2-h|SpatialMultRetNet": 0.0
+    },
+    "rank_overall": {
+     "UNI|ABMIL": 1,
+     "UNI|DualBranch": 9,
+     "UNI|SpatialMult": 8,
+     "UNI|SpatialAdd": 2,
+     "UNI|RetNet": 10,
+     "UNI|SpatialMultRetNet": 7,
+     "UNI2-h|ABMIL": 3,
+     "UNI2-h|DualBranch": 4,
+     "UNI2-h|SpatialMult": 5,
+     "UNI2-h|SpatialAdd": 6,
+     "UNI2-h|RetNet": 12,
+     "UNI2-h|SpatialMultRetNet": 11
+    },
+    "rank_within_encoder": {
+     "UNI|ABMIL": 1,
+     "UNI|DualBranch": 5,
+     "UNI|SpatialMult": 4,
+     "UNI|SpatialAdd": 2,
+     "UNI|RetNet": 6,
+     "UNI|SpatialMultRetNet": 3,
+     "UNI2-h|ABMIL": 1,
+     "UNI2-h|DualBranch": 2,
+     "UNI2-h|SpatialMult": 3,
+     "UNI2-h|SpatialAdd": 4,
+     "UNI2-h|RetNet": 6,
+     "UNI2-h|SpatialMultRetNet": 5
+    },
+    "kendall_vs_three_seed_nested_panda": {
+     "n": 12,
+     "S": -34,
+     "n_pairs": 66,
+     "tied_pairs_x": 0,
+     "tied_pairs_y": 0,
+     "tau_b": -0.5151515151515151,
+     "p_two_sided": 0.020980351631393297,
+     "method": "exact (no ties)",
+     "p_exact_own_enumeration": 0.020980351631393297
+    },
+    "kendall_within_encoder": {
+     "UNI": {
+      "n": 6,
+      "S": -7,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.4666666666666666,
+      "p_two_sided": 0.2722222222222222,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.2722222222222222
+     },
+     "UNI2-h": {
+      "n": 6,
+      "S": -11,
+      "n_pairs": 15,
+      "tied_pairs_x": 0,
+      "tied_pairs_y": 0,
+      "tau_b": -0.7333333333333333,
+      "p_two_sided": 0.05555555555555555,
+      "method": "exact (no ties)",
+      "p_exact_own_enumeration": 0.05555555555555555
+     }
+    },
+    "per_encoder": {
+     "UNI": {
+      "order_best_to_worst": [
+       "ABMIL",
+       "SpatialAdd",
+       "SpatialMultRetNet",
+       "SpatialMult",
+       "DualBranch",
+       "RetNet"
+      ],
+      "best": "ABMIL",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 1,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": true,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     },
+     "UNI2-h": {
+      "order_best_to_worst": [
+       "ABMIL",
+       "DualBranch",
+       "SpatialMult",
+       "SpatialAdd",
+       "SpatialMultRetNet",
+       "RetNet"
+      ],
+      "best": "ABMIL",
+      "worst": "RetNet",
+      "ABMIL_rank_of_6": 1,
+      "RetNet_rank_of_6": 6,
+      "ABMIL_best": true,
+      "RetNet_worst": true,
+      "ties_within_encoder": 0
+     }
+    },
+    "ABMIL_rank_of_12": {
+     "UNI": 1,
+     "UNI2-h": 3
+    },
+    "RetNet_rank_of_12": {
+     "UNI": 10,
+     "UNI2-h": 12
+    },
+    "abstract_sentence_holds": true,
+    "range_of_12": [
+     0.43676957825399204,
+     0.7193063350403938
+    ],
+    "spread_of_12": 0.2825367567864017,
+    "max_sd_over_draws": 6.206335383118183e-17,
+    "any_tie_among_12": false
+   }
+  },
+  "whole_bag_equals_interim_H4": {
+   "tau": -0.5151515151515151,
+   "interim_tau": -0.5151515151515151,
+   "identical": true
+  },
+  "second_column_note": "The PANDA vector of the interim (seed-42) form of H4 and that of the pre-registered H4 are bit-identical (gates A2-A4): both are the 12 three-seed nested cell means. The two requested columns therefore coincide.",
+  "not_computed": "UNI v1 nested checkpoints have no bag-subsampling outputs (r1_08_results.json has no such key), so no three-seed 12-cell version is possible. UNI2-h nested seeds 42-44 do have bag-subsampling outputs in r1_05_results.json (keys 'nested|43|*', 'nested|44|*'); they are not used here because P4 is defined on the seed-42 checkpoint sets."
+ },
+ "P5": {
+  "method": "multiseed_analysis.py paired() (imported from the R1 file, sha256 recorded): Nadeau-Bengio corrected t on the five seed-averaged fold differences (variance factor 1/5 + 1/4), exact sign-flip over the 15 seed-fold replicates and over the five seed-averaged differences, paired t on the three seed means. Unadjusted (post hoc, no pre-specified family).",
+  "fold_alignment": "a1_fold_qwk.json stores nested[seed][encoder][aggregator][fold] by the fold index of the file name ({agg}_bestHP_fold{k}_predictions.json) with an assert on the stored 'fold' field (a1_recompute_fold_qwk.py L97-L124); it agrees with the independently written, fold-indexed multiseed_tables seedcells (gate D1).",
+  "partition_check": {
+   "a1_record": "PASS: identical sorted slide sets and labels per fold across 36 nested runs and 12 v20 runs",
+   "local_v20_identical_across_encoders": true,
+   "fold_n": {
+    "0": 1803,
+    "1": 1787,
+    "2": 1816,
+    "3": 1933,
+    "4": 1789
+   },
+   "note": "The nested prediction files (with slide ids) are on Google Drive only; the identity of the nested partition across encoders rests on the asserts of a1_recompute_fold_qwk.py (L76-L86, L108) and multiseed_tables.py (L120-L125), whose recorded outcomes are PASS. The local v20 seed-42 files confirm the same five slide sets and labels for both encoders, with fold sizes and label counts equal to those a1 recorded from the nested runs."
+  },
+  "seed_pairing": "Across encoders, seed s of one configuration is paired with seed s of the other (as H1 pairs within an encoder). The inner-split descriptors (size, random_state, strata) are identical across encoders within each seed: True. The seed-averaged fold test does not depend on this pairing; the replicate-level and seed-level statistics do.",
+  "three_seed_means": {
+   "UNI": {
+    "ABMIL": 0.9364039978939568,
+    "DualBranch": 0.9389579833257853,
+    "SpatialMult": 0.9345371247108389,
+    "SpatialAdd": 0.9333574432371275,
+    "RetNet": 0.9488233146022503,
+    "SpatialMultRetNet": 0.9464626821800289
+   },
+   "UNI2-h": {
+    "ABMIL": 0.9359211524571999,
+    "DualBranch": 0.9384577906856019,
+    "SpatialMult": 0.9352588067934636,
+    "SpatialAdd": 0.9388973908172461,
+    "RetNet": 0.9444215501701848,
+    "SpatialMultRetNet": 0.9437057804183137
+   }
+  },
+  "best_by_three_seed_mean": {
+   "UNI": "RetNet",
+   "UNI2-h": "RetNet"
+  },
+  "runner_up": {
+   "UNI": "SpatialMultRetNet",
+   "UNI2-h": "SpatialMultRetNet"
+  },
+  "best_margin_over_runner_up": {
+   "UNI": 0.002360632422221398,
+   "UNI2-h": 0.0007157697518711537
+  },
+  "contrasts": {
+   "i_RetNet_UNI_minus_ABMIL_UNI2h": {
+    "definition": "RetNet (UNI) minus ABMIL (UNI2-h); per seed s and fold k: QWK[s, UNI, RetNet, k] - QWK[s, UNI2-h, ABMIL, k]",
+    "mean": 0.012902162145050385,
+    "replicates_positive": 14,
+    "n_replicates": 15,
+    "per_seed_mean": {
+     "42": 0.01270894346137148,
+     "43": 0.016852373536856445,
+     "44": 0.009145169436923228
+    },
+    "per_seed_folds_positive": {
+     "42": 5,
+     "43": 5,
+     "44": 4
+    },
+    "seed_averaged_fold_differences": [
+     0.012775695008139873,
+     0.0036543312129105887,
+     0.015846140029886713,
+     0.014547219379964726,
+     0.017687425094350024
+    ],
+    "seed_averaged_folds_positive": 5,
+    "d_z_seed_averaged": 2.3574655568243204,
+    "replicate_level": {
+     "n": 15,
+     "mean": 0.012902162145050385,
+     "sd": 0.007298284391576727,
+     "p_naive": 7.974726896214424e-06,
+     "ci_naive": [
+      0.008860506963905862,
+      0.016943817326194908
+     ],
+     "p_signflip": 0.000244140625
+    },
+    "seed_averaged_folds": {
+     "n": 5,
+     "mean": 0.012902162145050387,
+     "sd": 0.0054728952911747095,
+     "p_naive": 0.006206018302355587,
+     "ci_naive": [
+      0.00610666509605983,
+      0.019697659194040942
+     ],
+     "p_nb": 0.024576169723290717,
+     "ci_nb": [
+      0.0027089165715645513,
+      0.023095407718536222
+     ],
+     "p_signflip": 0.0625
+    },
+    "seed_level": {
+     "n": 3,
+     "mean": 0.012902162145050383,
+     "sd": 0.003857233316030909,
+     "p_naive": 0.028523861508854834,
+     "ci_naive": [
+      0.003320263401796964,
+      0.022484060888303802
+     ],
+     "p_signflip": 0.25
+    },
+    "replicate_matrix": [
+     [
+      0.016293897249182288,
+      0.004461481744836626,
+      0.013955822814481267,
+      0.010884169582792147,
+      0.017949345915565074
+     ],
+     [
+      0.013040627832501261,
+      0.01567509569721992,
+      0.01997748320423509,
+      0.01663618684342405,
+      0.01893247410690191
+     ],
+     [
+      0.008992559942736067,
+      -0.00917358380332478,
+      0.01360511407094378,
+      0.016121301713677982,
+      0.016180455260583093
+     ]
+    ]
+   },
+   "ii_best_UNI_minus_best_UNI2h_DESCRIPTIVE": {
+    "definition": "RetNet (UNI) minus RetNet (UNI2-h); per seed s and fold k: QWK[s, UNI, RetNet, k] - QWK[s, UNI2-h, RetNet, k]",
+    "mean": 0.004401764432065406,
+    "replicates_positive": 10,
+    "n_replicates": 15,
+    "per_seed_mean": {
+     "42": 0.0023097249961332887,
+     "43": 0.011294794400253983,
+     "44": -0.0003992261001910524
+    },
+    "per_seed_folds_positive": {
+     "42": 3,
+     "43": 5,
+     "44": 2
+    },
+    "seed_averaged_fold_differences": [
+     0.001501035872519929,
+     -0.0031141335925194045,
+     0.0003529198111460463,
+     0.018087426062820915,
+     0.005181574006359546
+    ],
+    "seed_averaged_folds_positive": 4,
+    "d_z_seed_averaged": 0.5365596760518688,
+    "replicate_level": {
+     "n": 15,
+     "mean": 0.004401764432065406,
+     "sd": 0.011396282151829064,
+     "p_naive": 0.1568732184546321,
+     "ci_naive": [
+      -0.0019092862660801038,
+      0.010712815130210915
+     ],
+     "p_signflip": 0.1378173828125
+    },
+    "seed_averaged_folds": {
+     "n": 5,
+     "mean": 0.004401764432065407,
+     "sd": 0.008203681022872639,
+     "p_naive": 0.29642653849499834,
+     "ci_naive": [
+      -0.0057844509467829975,
+      0.014587979810913811
+     ],
+     "p_nb": 0.468601692385702,
+     "ci_nb": [
+      -0.010877558636207202,
+      0.019681087500338014
+     ],
+     "p_signflip": 0.3125
+    },
+    "seed_level": {
+     "n": 3,
+     "mean": 0.004401764432065407,
+     "sd": 0.006121274427545996,
+     "p_naive": 0.33907389200368443,
+     "ci_naive": [
+      -0.010804324217186077,
+      0.019607853081316892
+     ],
+     "p_signflip": 0.5
+    },
+    "replicate_matrix": [
+     [
+      0.0033198841560311276,
+      -0.005095360870774446,
+      -0.0024210402009624543,
+      0.00449490428258148,
+      0.011250237613790737
+     ],
+     [
+      0.002575409982926713,
+      0.00714009353757028,
+      0.007345370711012156,
+      0.0391404036523334,
+      0.0002726941174273634
+     ],
+     [
+      -0.0013921865213980533,
+      -0.011387133444354047,
+      -0.0038655710766115625,
+      0.010626970253547863,
+      0.004021790287860538
+     ]
+    ],
+    "label": "descriptive: both arms selected as the highest three-seed mean on the same data"
+   },
+   "iii_ABMIL_UNI_minus_ABMIL_UNI2h": {
+    "definition": "ABMIL (UNI) minus ABMIL (UNI2-h); per seed s and fold k: QWK[s, UNI, ABMIL, k] - QWK[s, UNI2-h, ABMIL, k]",
+    "mean": 0.0004828454367568809,
+    "replicates_positive": 8,
+    "n_replicates": 15,
+    "per_seed_mean": {
+     "42": 0.0001561732192298715,
+     "43": 0.0013465836898356454,
+     "44": -5.422059879487406e-05
+    },
+    "per_seed_folds_positive": {
+     "42": 3,
+     "43": 3,
+     "44": 2
+    },
+    "seed_averaged_fold_differences": [
+     -0.0004852739863980826,
+     -0.0019483912130587866,
+     -0.0012954165167891052,
+     0.0028327785335277023,
+     0.0033105303665026766
+    ],
+    "seed_averaged_folds_positive": 2,
+    "d_z_seed_averaged": 0.19908668072944893,
+    "replicate_level": {
+     "n": 15,
+     "mean": 0.0004828454367568809,
+     "sd": 0.003593295554454305,
+     "p_naive": 0.6108972841239715,
+     "ci_naive": [
+      -0.0015070553146861977,
+      0.0024727461881999596
+     ],
+     "p_signflip": 0.60870361328125
+    },
+    "seed_averaged_folds": {
+     "n": 5,
+     "mean": 0.0004828454367568809,
+     "sd": 0.002425302561616611,
+     "p_naive": 0.6792253650500524,
+     "ci_naive": [
+      -0.002528565438753837,
+      0.003494256312267599
+     ],
+     "p_nb": 0.7814064630551553,
+     "ci_nb": [
+      -0.004034270876509196,
+      0.004999961750022958
+     ],
+     "p_signflip": 0.6875
+    },
+    "seed_level": {
+     "n": 3,
+     "mean": 0.0004828454367568809,
+     "sd": 0.0007553801804650585,
+     "p_naive": 0.38356544493655964,
+     "ci_naive": [
+      -0.0013936229562218872,
+      0.002359313829735649
+     ],
+     "p_signflip": 0.5
+    },
+    "replicate_matrix": [
+     [
+      -0.0019529944666056842,
+      -0.004220544941168192,
+      0.002641593864465941,
+      0.0028033133324025794,
+      0.001509498307054713
+     ],
+     [
+      0.0009721748173480149,
+      0.0021376525293147486,
+      -0.001060724146623837,
+      -0.0013930591090935973,
+      0.006076874358232898
+     ],
+     [
+      -0.00047500230993657855,
+      -0.0037622812273229167,
+      -0.005467119268209419,
+      0.007088081377274125,
+      0.0023452184342204196
+     ]
+    ]
+   }
+  },
+  "H1_reference": {
+   "replicate_level": {
+    "n": 15,
+    "mean": 0.012419316708293503,
+    "sd": 0.006413334031408112,
+    "p_naive": 2.8789952425956456e-06,
+    "ci_naive": [
+     0.008867730701811342,
+     0.015970902714775664
+    ],
+    "p_signflip": 0.0001220703125
+   },
+   "seed_averaged_folds": {
+    "n": 5,
+    "mean": 0.012419316708293503,
+    "sd": 0.004295429168174812,
+    "p_naive": 0.0029482755752634105,
+    "ci_naive": [
+     0.007085836953336489,
+     0.01775279646325052
+    ],
+    "p_nb": 0.012545291939793988,
+    "ci_nb": [
+     0.00441909707585798,
+     0.020419536340729027
+    ],
+    "p_signflip": 0.0625
+   },
+   "seed_level": {
+    "n": 3,
+    "mean": 0.012419316708293505,
+    "sd": 0.0031553172628552093,
+    "p_naive": 0.020845957506880113,
+    "ci_naive": [
+     0.004581074103195184,
+     0.020257559313391828
+    ],
+    "p_signflip": 0.25
+   },
+   "replicates_positive": 14,
+   "per_seed_mean": {
+    "42": 0.012552770242141608,
+    "43": 0.015505789847020801,
+    "44": 0.009199390035718102
+   },
+   "seed_averaged_fold_differences": [
+    0.013260968994537955,
+    0.005602722425969375,
+    0.017141556546675818,
+    0.011714440846437024,
+    0.014376894727847348
+   ]
+  }
+ },
+ "P6": {
+  "a_benign_isup0_share": {
+   "note": "share of the 118 benign (frozen Tissue) slides decoded as ISUP 0 under E[ISUP] rounding; in-sample temperatures fitted on the full TCGA-PRAD cohort (test-cohort-adapted); each benign patient has one benign slide, so slide and patient level use the same 118 units but different temperatures",
+   "slide_T1": {
+    "value": 0.09322033898305085,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_slide\"][\"T=1\"][\"benign_to_0\"]"
+   },
+   "slide_T_qwk": {
+    "value": 0.03389830508474576,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_slide\"][\"T_qwk\"][\"benign_to_0\"]"
+   },
+   "slide_T_qwk_value": {
+    "value": 1.7123745819397993,
+    "key_path": "r2_7b_results.json:[\"optima\"][\"full_slide\"][\"T_qwk\"]"
+   },
+   "slide_T_qwk_value_in_at_block": {
+    "value": 1.7123745819397993,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_slide\"][\"T_qwk\"][\"T\"]"
+   },
+   "patient_T1": {
+    "value": 0.09322033898305085,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_patient\"][\"T=1\"][\"benign_to_0\"]"
+   },
+   "patient_T_qwk": {
+    "value": 0.03389830508474576,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_patient\"][\"T_qwk\"][\"benign_to_0\"]"
+   },
+   "patient_T_qwk_value": {
+    "value": 1.6638795986622075,
+    "key_path": "r2_7b_results.json:[\"optima\"][\"full_patient\"][\"T_qwk\"]"
+   },
+   "patient_T_qwk_value_in_at_block": {
+    "value": 1.6638795986622075,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_patient\"][\"T_qwk\"][\"T\"]"
+   },
+   "oof_slide_pooled": {
+    "value": 0.03389830508474576,
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_slide\"][\"qwk\"][\"pooled\"][\"benign_to_0\"]"
+   },
+   "oof_slide_T_folds": {
+    "value": [
+     1.3729096989966556,
+     1.8093645484949834,
+     1.5668896321070234,
+     1.6638795986622075,
+     1.7123745819397993
+    ],
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_slide\"][\"qwk\"][\"T_folds\"]"
+   },
+   "oof_slide_T_mean": {
+    "value": 1.6250836120401337,
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_slide\"][\"qwk\"][\"T_mean\"]"
+   },
+   "oof_patient_pooled": {
+    "value": 0.03389830508474576,
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_patient\"][\"qwk\"][\"pooled\"][\"benign_to_0\"]"
+   },
+   "oof_patient_T_folds": {
+    "value": [
+     0.8394648829431438,
+     1.8093645484949834,
+     1.5668896321070234,
+     1.6638795986622075,
+     1.7123745819397993
+    ],
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_patient\"][\"qwk\"][\"T_folds\"]"
+   },
+   "oof_patient_T_mean": {
+    "value": 1.5183946488294313,
+    "key_path": "r2_7b_results.json:[\"oof\"][\"full_patient\"][\"qwk\"][\"T_mean\"]"
+   },
+   "slide_T_nll": {
+    "value": 0.0,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_slide\"][\"T_nll\"][\"benign_to_0\"]"
+   },
+   "slide_T_486": {
+    "value": 0.0,
+    "key_path": "r2_7b_results.json:[\"at\"][\"full_slide\"][\"T=4.86 (submitted R5)\"][\"benign_to_0\"]"
+   }
+  },
+  "b_cancer_only_ece": {
+   "note": "ECE: top-1 confidence, 10 equal-width bins, count-weighted; in-sample temperatures on the cancer-only TCGA-PRAD set",
+   "slide_T1": {
+    "value": 0.4507566980640506,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T=1\"][\"ece\"]"
+   },
+   "slide_T_nll": {
+    "value": 0.09241991470586375,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T_nll\"][\"ece\"]"
+   },
+   "slide_T_nll_value": {
+    "value": 13.108695652173914,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T_nll\"][\"T\"]"
+   },
+   "slide_T_qwk": {
+    "value": 0.20761864233571306,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T_qwk\"][\"ece\"]"
+   },
+   "slide_T_qwk_value": {
+    "value": 4.331103678929766,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T_qwk\"][\"T\"]"
+   },
+   "slide_T_486": {
+    "value": 0.1910494513990733,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_slide\"][\"T=4.86 (submitted R5)\"][\"ece\"]"
+   },
+   "patient_T1": {
+    "value": 0.4585941871630378,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_patient\"][\"T=1\"][\"ece\"]"
+   },
+   "patient_T_nll": {
+    "value": 0.0776311000134276,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_patient\"][\"T_nll\"][\"ece\"]"
+   },
+   "patient_T_nll_value": {
+    "value": 14.854515050167224,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_patient\"][\"T_nll\"][\"T\"]"
+   },
+   "patient_T_qwk": {
+    "value": 0.23176470239849756,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_patient\"][\"T_qwk\"][\"ece\"]"
+   },
+   "patient_T_qwk_value": {
+    "value": 4.331103678929766,
+    "key_path": "r2_7b_results.json:[\"at\"][\"cancer_patient\"][\"T_qwk\"][\"T\"]"
+   },
+   "slide_T1_all_binnings": {
+    "value": {
+     "T": 1.0,
+     "5_width": 0.45075669806405055,
+     "10_width": 0.4507566980640506,
+     "15_width": 0.45389263368913324,
+     "20_width": 0.45389263368913324,
+     "5_mass": 0.45075669806405066,
+     "10_mass": 0.4507566980640506,
+     "15_mass": 0.4507566980640506,
+     "20_mass": 0.45075669806405066
+    },
+    "key_path": "r2_7b_results.json:[\"ece_sensitivity\"][\"cancer_slide/T=1\"]"
+   },
+   "slide_T1_binning_min_max": [
+    0.45075669806405055,
+    0.45389263368913324
+   ]
+  },
+  "c_two_temperatures": {
+   "T_171": {
+    "copied": {
+     "value": 1.7123745819397993,
+     "key_path": "r2_7b_results.json:[\"optima\"][\"full_slide\"][\"T_qwk\"]"
+    },
+    "what": "in-sample QWK-optimal temperature for E[ISUP] decoding, slide level, full cohort (544 slides), first maximum on the 300-point grid np.linspace(0.5, 15, 300) (plateau of one grid point); quoted in R1 at L85, L1002, L1023, L1195"
+   },
+   "T_161": {
+    "copied": {
+     "value": 1.61,
+     "key_path": "supplementary_revised.md L283, L291 (fold-wise T* = 1.38, 1.67, 1.53, 1.67, 1.82; mean 1.61), L531; manuscript_R1.tex L996 ('fold temperatures 1.38 to 1.82, mean 1.61') and L1194"
+    },
+    "what": "rule R6: mean of the five fold-wise QWK-optimal temperatures, each fitted on four of five patient folds of the full cohort (498 patient-level units; StratifiedKFold(5, shuffle, random_state=42)), on the 100-point grid np.linspace(0.5, 15, 100) of the submitted pipeline (b1_common.GRID100; r2_7b script L227). Not stored in r2_7b_results.json; only its out-of-fold QWK is, as gate 'R6 out-of-fold full-cohort patient QWK'.",
+    "gate_copied": {
+     "name": "R6 out-of-fold full-cohort patient QWK",
+     "got": 0.6216489650211381,
+     "want": 0.6216,
+     "tol": 5e-05,
+     "status": "PASS"
+    }
+   },
+   "same_units_on_300_grid": {
+    "in_sample_patient": {
+     "value": 1.6638795986622075,
+     "key_path": "r2_7b_results.json:[\"optima\"][\"full_patient\"][\"T_qwk\"]"
+    },
+    "oof_patient_T_folds": {
+     "value": [
+      0.8394648829431438,
+      1.8093645484949834,
+      1.5668896321070234,
+      1.6638795986622075,
+      1.7123745819397993
+     ],
+     "key_path": "r2_7b_results.json:[\"oof\"][\"full_patient\"][\"qwk\"][\"T_folds\"]"
+    },
+    "oof_patient_T_mean": {
+     "value": 1.5183946488294313,
+     "key_path": "r2_7b_results.json:[\"oof\"][\"full_patient\"][\"qwk\"][\"T_mean\"]"
+    },
+    "oof_slide_T_folds": {
+     "value": [
+      1.3729096989966556,
+      1.8093645484949834,
+      1.5668896321070234,
+      1.6638795986622075,
+      1.7123745819397993
+     ],
+     "key_path": "r2_7b_results.json:[\"oof\"][\"full_slide\"][\"qwk\"][\"T_folds\"]"
+    },
+    "oof_slide_T_mean": {
+     "value": 1.6250836120401337,
+     "key_path": "r2_7b_results.json:[\"oof\"][\"full_slide\"][\"qwk\"][\"T_mean\"]"
+    }
+   }
+  }
+ },
+ "P6_report_crosscheck": [
+  {
+   "set": "cancer_slide",
+   "label": "T=1",
+   "printed": "0.4508",
+   "json": 0.4507566980640506,
+   "line": 28,
+   "match": true
+  },
+  {
+   "set": "cancer_slide",
+   "label": "T_nll",
+   "printed": "0.0924",
+   "json": 0.09241991470586375,
+   "line": 29,
+   "match": true
+  },
+  {
+   "set": "cancer_slide",
+   "label": "T_qwk",
+   "printed": "0.2076",
+   "json": 0.20761864233571306,
+   "line": 30,
+   "match": true
+  },
+  {
+   "set": "full_slide",
+   "label": "T=1",
+   "printed": "0.093",
+   "json": 0.09322033898305085,
+   "line": 32,
+   "match": true
+  },
+  {
+   "set": "full_slide",
+   "label": "T_qwk",
+   "printed": "0.034",
+   "json": 0.03389830508474576,
+   "line": 34,
+   "match": true
+  },
+  {
+   "set": "full_patient",
+   "label": "T=1",
+   "printed": "0.093",
+   "json": 0.09322033898305085,
+   "line": 40,
+   "match": true
+  },
+  {
+   "set": "full_patient",
+   "label": "T_qwk",
+   "printed": "0.034",
+   "json": 0.03389830508474576,
+   "line": 42,
+   "match": true
+  }
+ ],
+ "status": "complete"
+}

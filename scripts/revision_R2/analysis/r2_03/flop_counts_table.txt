@@ -1,0 +1,20 @@
+FLOP counts (fvcore; one multiply-add = one FLOP)
+
+Encoders, one 224 x 224 patch (batch 1, fp32, eval)
+encoder     parameters  GFLOPs/patch  timm default*
+UNI        303,350,784        61.603         59.696
+UNI2-h     681,394,176       185.570        180.392
+* timm default path: attention products inside scaled_dot_product_attention are not counted by fvcore
+
+Aggregators, one slide (MFLOPs)
+configuration       params 1024-d  params 1536-d  1024-d N=457  1536-d N=538  1024-d N=30054  1536-d N=30054
+ABMIL                     790,791      1,052,935        359.52        564.27        23643.12        31521.60
+DualBranch                790,791      1,052,935        359.52        564.27        23643.12        31521.60
+SpatialMult             1,839,879      2,102,023        510.51        715.27        23794.12        31672.59
+SpatialAdd              1,839,879      2,102,023        510.51        715.27        23794.12        31672.59
+RetNet                  4,204,295      4,466,439        813.16       1017.91        24096.76        31975.24
+SpatialMultRetNet       4,204,295      4,466,439        813.16       1017.91        24096.76        31975.24
+
+Derived: FLOPs per PANDA slide (encode all patches + aggregate) = N x F_encoder + F_aggregator(N); F_encoder = FLOPs of one 224 x 224 patch (primary count, attention products included); N = median PANDA bag of the encoder features (UNI v1: 457 patches, our tiling; UNI2-h: 538 patches, provider tiling)
+UNI      N = 457: encoding 28.153 TFLOPs; encode + aggregate 28.153 to 28.153 TFLOPs per slide over the six aggregators (aggregator share at most 0.003 %)
+UNI2-h   N = 538: encoding 99.837 TFLOPs; encode + aggregate 99.837 to 99.838 TFLOPs per slide over the six aggregators (aggregator share at most 0.001 %)

@@ -1,0 +1,4521 @@
+{
+ "meta": {
+  "script": "r2_wp1_site.py",
+  "run": "2026-12-05T13:25:47",
+  "status": "post hoc (second review), CPU only",
+  "prespecification": "papers/NCA 2026/revision_R2/01_decision_and_plan.md, section 4, WP1, P1-P3",
+  "inputs": {
+   "predictions_20x.csv": {
+    "drive_path": "G:\\My Drive\\CLAM_TR_Results\\TCGA_PRAD\\predictions_20x.csv",
+    "cache": "<SCRATCH_DIR>/r2_wp1_site/cache/predictions_20x.csv",
+    "sha256": "7a602c17d02b62d861b26b3ad1fc6973baf2623cf74bb5984e1c3fe1479d0636"
+   },
+   "per_fold_probs.csv": {
+    "drive_path": "G:\\My Drive\\CLAM_TR_Results\\revision_R1\\tcga_uni_all6\\per_fold_probs.csv",
+    "cache": "<SCRATCH_DIR>/r2_wp1_site/cache/per_fold_probs.csv",
+    "sha256": "16ee144a2cbc5a1071be3e2fb7a2c4a2d7906ab5db26dd0536911eb5c7f3abe1"
+   }
+  },
+  "manuscript": "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/upload_EM/manuscript_R1.tex",
+  "rule": "R2 = round(E[ISUP]) at T = 1, five-fold softmax-average ensemble, seed-42 checkpoints",
+  "qwk": "sklearn cohen_kappa_score(weights='quadratic', labels=0..5); NaN if reference and prediction both constant",
+  "B": 2000,
+  "n_perm": 10000,
+  "seed": 20261205,
+  "r1_seed_replays": 42,
+  "versions": {
+   "numpy": "2.2.6",
+   "scipy": "1.15.3",
+   "sklearn": "1.8.0",
+   "python": "3.13.3"
+  }
+ },
+ "gate": {
+  "rows": [
+   {
+    "name": "RetNet cancer-only QWK, 3 dp (text)",
+    "got": "0.517",
+    "want": "0.517",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L687"
+   },
+   {
+    "name": "RetNet cancer-only QWK, 4 dp (Table 12)",
+    "got": "0.5172",
+    "want": "0.5172",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L708"
+   },
+   {
+    "name": "RetNet cancer-only QWK, 4 dp (Table 15)",
+    "got": "0.5172",
+    "want": "0.5172",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L886"
+   },
+   {
+    "name": "ABMIL cancer-only QWK, 3 dp (text)",
+    "got": "0.719",
+    "want": "0.719",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L687"
+   },
+   {
+    "name": "ABMIL cancer-only QWK, 4 dp (Table 12)",
+    "got": "0.7193",
+    "want": "0.7193",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L700"
+   },
+   {
+    "name": "RetNet overall mean signed error",
+    "got": "+0.84",
+    "want": "+0.84",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L870"
+   },
+   {
+    "name": "number of cancer slides",
+    "got": 426,
+    "want": 426,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L114"
+   },
+   {
+    "name": "number of patients",
+    "got": 380,
+    "want": 380,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L114"
+   },
+   {
+    "name": "number of sites",
+    "got": 27,
+    "want": 27,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L114"
+   },
+   {
+    "name": "sites with >= 8 slides",
+    "got": 15,
+    "want": 15,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L941"
+   },
+   {
+    "name": "slides at sites with >= 8 slides",
+    "got": 389,
+    "want": 389,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L941"
+   },
+   {
+    "name": "sites with < 8 slides",
+    "got": 12,
+    "want": 12,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L941"
+   },
+   {
+    "name": "slides at sites with < 8 slides",
+    "got": 37,
+    "want": 37,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L941"
+   },
+   {
+    "name": "YL n (text)",
+    "got": 42,
+    "want": 42,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L943"
+   },
+   {
+    "name": "YL mean signed error (text)",
+    "got": "+0.26",
+    "want": "+0.26",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L943"
+   },
+   {
+    "name": "M7 n (text)",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L943"
+   },
+   {
+    "name": "M7 mean signed error (text)",
+    "got": "+1.75",
+    "want": "+1.75",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L943"
+   },
+   {
+    "name": "Table 17 site rows (n >= 4) = sites with n >= 4, same order",
+    "got": [
+     "HC",
+     "EJ",
+     "G9",
+     "YL",
+     "KK",
+     "V1",
+     "J4",
+     "CH",
+     "VP",
+     "X4",
+     "Y6",
+     "2A",
+     "M7",
+     "WW",
+     "XK",
+     "FC",
+     "XJ",
+     "QU",
+     "HI"
+    ],
+    "want": [
+     "HC",
+     "EJ",
+     "G9",
+     "YL",
+     "KK",
+     "V1",
+     "J4",
+     "CH",
+     "VP",
+     "X4",
+     "Y6",
+     "2A",
+     "M7",
+     "WW",
+     "XK",
+     "FC",
+     "XJ",
+     "QU",
+     "HI"
+    ],
+    "status": "PASS",
+    "kind": "required",
+    "source": "Table 17"
+   },
+   {
+    "name": "Table 17 HC: slides",
+    "got": 61,
+    "want": 61,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L957"
+   },
+   {
+    "name": "Table 17 HC: patients",
+    "got": 61,
+    "want": 61,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L957"
+   },
+   {
+    "name": "Table 17 HC: mean signed error",
+    "got": "+0.98",
+    "want": "+0.98",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L957"
+   },
+   {
+    "name": "Table 17 EJ: slides",
+    "got": 60,
+    "want": 60,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L958"
+   },
+   {
+    "name": "Table 17 EJ: patients",
+    "got": 60,
+    "want": 60,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L958"
+   },
+   {
+    "name": "Table 17 EJ: mean signed error",
+    "got": "+1.28",
+    "want": "+1.28",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L958"
+   },
+   {
+    "name": "Table 17 G9: slides",
+    "got": 43,
+    "want": 43,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L959"
+   },
+   {
+    "name": "Table 17 G9: patients",
+    "got": 43,
+    "want": 43,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L959"
+   },
+   {
+    "name": "Table 17 G9: mean signed error",
+    "got": "+1.02",
+    "want": "+1.02",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L959"
+   },
+   {
+    "name": "Table 17 YL: slides",
+    "got": 42,
+    "want": 42,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L960"
+   },
+   {
+    "name": "Table 17 YL: patients",
+    "got": 25,
+    "want": 25,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L960"
+   },
+   {
+    "name": "Table 17 YL: mean signed error",
+    "got": "+0.26",
+    "want": "+0.26",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L960"
+   },
+   {
+    "name": "Table 17 KK: slides",
+    "got": 40,
+    "want": 40,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L961"
+   },
+   {
+    "name": "Table 17 KK: patients",
+    "got": 40,
+    "want": 40,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L961"
+   },
+   {
+    "name": "Table 17 KK: mean signed error",
+    "got": "+0.55",
+    "want": "+0.55",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L961"
+   },
+   {
+    "name": "Table 17 V1: slides",
+    "got": 31,
+    "want": 31,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L962"
+   },
+   {
+    "name": "Table 17 V1: patients",
+    "got": 31,
+    "want": 31,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L962"
+   },
+   {
+    "name": "Table 17 V1: mean signed error",
+    "got": "+1.06",
+    "want": "+1.06",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L962"
+   },
+   {
+    "name": "Table 17 J4: slides",
+    "got": 22,
+    "want": 22,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L963"
+   },
+   {
+    "name": "Table 17 J4: patients",
+    "got": 22,
+    "want": 22,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L963"
+   },
+   {
+    "name": "Table 17 J4: mean signed error",
+    "got": "+1.05",
+    "want": "+1.05",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L963"
+   },
+   {
+    "name": "Table 17 CH: slides",
+    "got": 19,
+    "want": 19,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L964"
+   },
+   {
+    "name": "Table 17 CH: patients",
+    "got": 19,
+    "want": 19,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L964"
+   },
+   {
+    "name": "Table 17 CH: mean signed error",
+    "got": "+0.37",
+    "want": "+0.37",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L964"
+   },
+   {
+    "name": "Table 17 VP: slides",
+    "got": 13,
+    "want": 13,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L965"
+   },
+   {
+    "name": "Table 17 VP: patients",
+    "got": 13,
+    "want": 13,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L965"
+   },
+   {
+    "name": "Table 17 VP: mean signed error",
+    "got": "+0.62",
+    "want": "+0.62",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L965"
+   },
+   {
+    "name": "Table 17 X4: slides",
+    "got": 13,
+    "want": 13,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L966"
+   },
+   {
+    "name": "Table 17 X4: patients",
+    "got": 2,
+    "want": 2,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L966"
+   },
+   {
+    "name": "Table 17 X4: mean signed error",
+    "got": "+0.31",
+    "want": "+0.31",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L966"
+   },
+   {
+    "name": "Table 17 Y6: slides",
+    "got": 11,
+    "want": 11,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L967"
+   },
+   {
+    "name": "Table 17 Y6: patients",
+    "got": 2,
+    "want": 2,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L967"
+   },
+   {
+    "name": "Table 17 Y6: mean signed error",
+    "got": "+0.82",
+    "want": "+0.82",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L967"
+   },
+   {
+    "name": "Table 17 2A: slides",
+    "got": 10,
+    "want": 10,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L968"
+   },
+   {
+    "name": "Table 17 2A: patients",
+    "got": 10,
+    "want": 10,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L968"
+   },
+   {
+    "name": "Table 17 2A: mean signed error",
+    "got": "+0.90",
+    "want": "+0.90",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L968"
+   },
+   {
+    "name": "Table 17 M7: slides",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L969"
+   },
+   {
+    "name": "Table 17 M7: patients",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L969"
+   },
+   {
+    "name": "Table 17 M7: mean signed error",
+    "got": "+1.75",
+    "want": "+1.75",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L969"
+   },
+   {
+    "name": "Table 17 WW: slides",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L970"
+   },
+   {
+    "name": "Table 17 WW: patients",
+    "got": 1,
+    "want": 1,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L970"
+   },
+   {
+    "name": "Table 17 WW: mean signed error",
+    "got": "+0.50",
+    "want": "+0.50",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L970"
+   },
+   {
+    "name": "Table 17 XK: slides",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L971"
+   },
+   {
+    "name": "Table 17 XK: patients",
+    "got": 8,
+    "want": 8,
+    "status": "PASS",
+    "kind": "required",
+    "source": "L971"
+   },
+   {
+    "name": "Table 17 XK: mean signed error",
+    "got": "+1.12",
+    "want": "+1.12",
+    "status": "PASS",
+    "kind": "required",
+    "source": "L971"
+   },
+   {
+    "name": "Table 17 FC: slides",
+    "got": 7,
+    "want": 7,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L972"
+   },
+   {
+    "name": "Table 17 FC: patients",
+    "got": 7,
+    "want": 7,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L972"
+   },
+   {
+    "name": "Table 17 FC: mean signed error",
+    "got": "+0.43",
+    "want": "+0.43",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L972"
+   },
+   {
+    "name": "Table 17 XJ: slides",
+    "got": 7,
+    "want": 7,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L973"
+   },
+   {
+    "name": "Table 17 XJ: patients",
+    "got": 7,
+    "want": 7,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L973"
+   },
+   {
+    "name": "Table 17 XJ: mean signed error",
+    "got": "+0.57",
+    "want": "+0.57",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L973"
+   },
+   {
+    "name": "Table 17 QU: slides",
+    "got": 5,
+    "want": 5,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L974"
+   },
+   {
+    "name": "Table 17 QU: patients",
+    "got": 5,
+    "want": 5,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L974"
+   },
+   {
+    "name": "Table 17 QU: mean signed error",
+    "got": "+1.40",
+    "want": "+1.40",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L974"
+   },
+   {
+    "name": "Table 17 HI: slides",
+    "got": 4,
+    "want": 4,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L975"
+   },
+   {
+    "name": "Table 17 HI: patients",
+    "got": 4,
+    "want": 4,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L975"
+   },
+   {
+    "name": "Table 17 HI: mean signed error",
+    "got": "+0.00",
+    "want": "+0.00",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L975"
+   },
+   {
+    "name": "Table 17 pooled n <= 3 sites: slides / patients / mean signed error",
+    "got": [
+     14,
+     12,
+     "+0.57"
+    ],
+    "want": [
+     14,
+     12,
+     "+0.57"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L977"
+   },
+   {
+    "name": "Table 17 all cancer slides: slides / patients / mean signed error",
+    "got": [
+     426,
+     380,
+     "+0.84"
+    ],
+    "want": [
+     426,
+     380,
+     "+0.84"
+    ],
+    "status": "PASS",
+    "kind": "required",
+    "source": "L978"
+   },
+   {
+    "name": "patients with more than one slide",
+    "got": 13,
+    "want": 13,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L114"
+   },
+   {
+    "name": "site size range",
+    "got": [
+     1,
+     61
+    ],
+    "want": [
+     1,
+     61
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L941"
+   },
+   {
+    "name": "RetNet MAE",
+    "got": "1.02",
+    "want": "1.02",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L870"
+   },
+   {
+    "name": "RetNet over / exact / under / >=2 off (%)",
+    "got": [
+     "54.9",
+     "36.6",
+     "8.5",
+     "29.3"
+    ],
+    "want": [
+     "54.9",
+     "36.6",
+     "8.5",
+     "29.3"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L870"
+   },
+   {
+    "name": "RetNet predicted / true ISUP 5 share (%)",
+    "got": [
+     "53.8",
+     "26.8"
+    ],
+    "want": [
+     "53.8",
+     "26.8"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L870"
+   },
+   {
+    "name": "RetNet exact accuracy by true grade 1..5 (%)",
+    "got": [
+     "16.7",
+     "20.8",
+     "9.0",
+     "24.6",
+     "88.6"
+    ],
+    "want": [
+     "16.7",
+     "20.8",
+     "9.0",
+     "24.6",
+     "88.6"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L870"
+   },
+   {
+    "name": "ABMIL overall mean signed error",
+    "got": "+0.14",
+    "want": "+0.14",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L947"
+   },
+   {
+    "name": "ABMIL sites (of 15) with positive mean signed error",
+    "got": [
+     7,
+     15
+    ],
+    "want": [
+     7,
+     15
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L947"
+   },
+   {
+    "name": "YL vs other cancer slides: YL / others mean signed error",
+    "got": [
+     "+0.26",
+     "+0.90"
+    ],
+    "want": [
+     "+0.26",
+     "+0.90"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L945"
+   },
+   {
+    "name": "YL vs other cancer slides: Mann-Whitney p (scipy default, two-sided)",
+    "got": "0.0002",
+    "want": "0.0002",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L945"
+   },
+   {
+    "name": "RetNet decode: per_fold_probs ensemble vs predictions_20x.csv disagreements",
+    "got": 0,
+    "want": 0,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "cross-source check"
+   },
+   {
+    "name": "decode disagreements with vs without the 1e-10 floor (RetNet, ABMIL)",
+    "got": [
+     0,
+     0
+    ],
+    "want": [
+     0,
+     0
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "R2 definition check"
+   },
+   {
+    "name": "max |site mean signed error - site_bias_results.json| (19 sites)",
+    "got": 0.0,
+    "want": 0.0,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "site_bias_results.json"
+   },
+   {
+    "name": "ABMIL cancer-only QWK vs r1_01_results.json",
+    "got": 0.7193063350403938,
+    "want": 0.7193063350403938,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r1_01_results.json"
+   },
+   {
+    "name": "max |ABMIL site mean signed error - r1_01_results.json| (15 sites)",
+    "got": 0.0,
+    "want": 0.0,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r1_01_results.json"
+   },
+   {
+    "name": "max |RetNet mean signed error by grade - r2_6b_results.json|",
+    "got": 0.0,
+    "want": 0.0,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r2_6b_results.json"
+   },
+   {
+    "name": "RetNet grade counts vs r2_6b_results.json",
+    "got": [
+     42,
+     120,
+     89,
+     61,
+     114
+    ],
+    "want": [
+     42,
+     120,
+     89,
+     61,
+     114
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r2_6b_results.json"
+   },
+   {
+    "name": "R1 replay: RetNet slide CI (Table 12)",
+    "got": [
+     "0.455",
+     "0.572"
+    ],
+    "want": [
+     "0.455",
+     "0.572"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L709"
+   },
+   {
+    "name": "R1 replay: RetNet slide CI (Table 15)",
+    "got": [
+     "0.455",
+     "0.572"
+    ],
+    "want": [
+     "0.455",
+     "0.572"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L887"
+   },
+   {
+    "name": "R1 replay: RetNet patient-cluster CI (Table 15)",
+    "got": [
+     "0.455",
+     "0.576"
+    ],
+    "want": [
+     "0.455",
+     "0.576"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L888"
+   },
+   {
+    "name": "R1 replay: ABMIL slide CI (Table 12)",
+    "got": [
+     "0.670",
+     "0.764"
+    ],
+    "want": [
+     "0.670",
+     "0.764"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L701"
+   },
+   {
+    "name": "R1 replay: ABMIL patient-cluster CI lower vs r1_01_results.json",
+    "got": 0.6614903525366584,
+    "want": 0.6614903525366584,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r1_01_results.json"
+   },
+   {
+    "name": "R1 replay: ABMIL patient-cluster CI upper vs r1_01_results.json",
+    "got": 0.7659042911582474,
+    "want": 0.7659042911582474,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "r1_01_results.json"
+   },
+   {
+    "name": "R1 replay: Table 17 slide-level CIs of the mean signed error (21 rows) that differ from print",
+    "got": [],
+    "want": [],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "Table 17"
+   },
+   {
+    "name": "R1 replay: unstratified permutation p, slide level, 15 sites",
+    "got": "0.0002",
+    "want": "0.0002",
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L943"
+   },
+   {
+    "name": "R1 replay: unstratified permutation p, patient level",
+    "got": [
+     12,
+     "0.0012"
+    ],
+    "want": [
+     12,
+     "0.0012"
+    ],
+    "status": "PASS",
+    "kind": "extended",
+    "source": "L943"
+   },
+   {
+    "name": "R1 replay: between-site variance (slide level) vs site_bias_results.json",
+    "got": 0.1312515048309055,
+    "want": 0.1312515048309055,
+    "status": "PASS",
+    "kind": "extended",
+    "source": "site_bias_results.json"
+   }
+  ],
+  "required_pass": true,
+  "extended_pass": true,
+  "n_required": 64,
+  "n_extended": 40
+ },
+ "structure": {
+  "n_slides": 426,
+  "n_patients": 380,
+  "n_sites": 27,
+  "site_counts": {
+   "HC": 61,
+   "EJ": 60,
+   "G9": 43,
+   "YL": 42,
+   "KK": 40,
+   "V1": 31,
+   "J4": 22,
+   "CH": 19,
+   "VP": 13,
+   "X4": 13,
+   "Y6": 11,
+   "2A": 10,
+   "M7": 8,
+   "WW": 8,
+   "XK": 8,
+   "FC": 7,
+   "XJ": 7,
+   "QU": 5,
+   "HI": 4,
+   "H9": 3,
+   "XQ": 3,
+   "MG": 2,
+   "TP": 2,
+   "4L": 1,
+   "SU": 1,
+   "TK": 1,
+   "XA": 1
+  },
+  "site_patient_counts": {
+   "HC": 61,
+   "EJ": 60,
+   "G9": 43,
+   "YL": 25,
+   "KK": 40,
+   "V1": 31,
+   "J4": 22,
+   "CH": 19,
+   "VP": 13,
+   "X4": 2,
+   "Y6": 2,
+   "2A": 10,
+   "M7": 8,
+   "WW": 1,
+   "XK": 8,
+   "FC": 7,
+   "XJ": 7,
+   "QU": 5,
+   "HI": 4,
+   "H9": 3,
+   "XQ": 2,
+   "MG": 1,
+   "TP": 2,
+   "4L": 1,
+   "SU": 1,
+   "TK": 1,
+   "XA": 1
+  },
+  "analysed_sites": [
+   "HC",
+   "EJ",
+   "G9",
+   "YL",
+   "KK",
+   "V1",
+   "J4",
+   "CH",
+   "VP",
+   "X4",
+   "Y6",
+   "2A",
+   "M7",
+   "WW",
+   "XK"
+  ],
+  "n_analysed_slides": 389,
+  "smaller_sites": [
+   "FC",
+   "XJ",
+   "QU",
+   "HI",
+   "H9",
+   "XQ",
+   "MG",
+   "TP",
+   "4L",
+   "SU",
+   "TK",
+   "XA"
+  ],
+  "n_smaller_slides": 37,
+  "patients_with_more_than_one_slide": 13,
+  "patient_labels_consistent_across_slides": true,
+  "grade_counts": {
+   "1": 42,
+   "2": 120,
+   "3": 89,
+   "4": 61,
+   "5": 114
+  },
+  "n_benign_slides_in_per_fold_file": 118,
+  "n_cancer_slides_in_per_fold_file": 426
+ },
+ "decode_checks": {
+  "RetNet": {
+   "decode_disagreements_without_floor": 0,
+   "min_distance_to_half_integer": 0.0006964069295278819,
+   "row_sum_min": 0.9999998771176869,
+   "row_sum_max": 1.0000001049670573
+  },
+  "ABMIL": {
+   "decode_disagreements_without_floor": 0,
+   "min_distance_to_half_integer": 0.00036480097400759526,
+   "row_sum_min": 0.9999999307590507,
+   "row_sum_max": 1.0000000678970395
+  },
+  "RetNet_csv_vs_per_fold_ensemble": {
+   "max_abs_prob_diff": 1.0818243026955443e-06,
+   "decode_disagreements": 0
+  }
+ },
+ "r1_replays": {
+  "table12_15_cis": {
+   "RetNet": {
+    "slide_ci": [
+     0.4548132132442343,
+     0.5724471377661989
+    ],
+    "patient_ci": [
+     0.455266888070978,
+     0.576483024405191
+    ]
+   },
+   "ABMIL": {
+    "slide_ci": [
+     0.6697340577615206,
+     0.7644650388663781
+    ],
+    "patient_ci": [
+     0.6614903525366584,
+     0.7659042911582474
+    ]
+   }
+  },
+  "table17_slide_cis": {
+   "HC": [
+    0.655327868852459,
+    1.3114754098360655
+   ],
+   "EJ": [
+    1.0333333333333334,
+    1.5333333333333334
+   ],
+   "G9": [
+    0.7209302325581395,
+    1.372093023255814
+   ],
+   "YL": [
+    0.047619047619047616,
+    0.5
+   ],
+   "KK": [
+    0.25,
+    0.85
+   ],
+   "V1": [
+    0.7419354838709677,
+    1.4516129032258065
+   ],
+   "J4": [
+    0.6363636363636364,
+    1.4545454545454546
+   ],
+   "CH": [
+    -0.2631578947368421,
+    1.0526315789473684
+   ],
+   "VP": [
+    0.0,
+    1.3076923076923077
+   ],
+   "X4": [
+    -0.07692307692307693,
+    0.7692307692307693
+   ],
+   "Y6": [
+    0.18181818181818182,
+    1.3636363636363635
+   ],
+   "2A": [
+    0.3,
+    1.5
+   ],
+   "M7": [
+    1.125,
+    2.375
+   ],
+   "WW": [
+    0.125,
+    0.875
+   ],
+   "XK": [
+    0.625,
+    1.625
+   ],
+   "FC": [
+    -0.2857142857142857,
+    1.1428571428571428
+   ],
+   "XJ": [
+    0.0,
+    1.4285714285714286
+   ],
+   "QU": [
+    0.6,
+    2.4
+   ],
+   "HI": [
+    -0.75,
+    0.75
+   ],
+   "POOLED": [
+    -0.14285714285714285,
+    1.2857142857142858
+   ],
+   "ALL": [
+    0.7276995305164319,
+    0.9436619718309859
+   ]
+  },
+  "het_slide_15": {
+   "n_sites": 15,
+   "n_units": 389,
+   "stat": 0.1312515048309055,
+   "p": 0.00019998000199980003
+  },
+  "het_slide_19": {
+   "n_sites": 19,
+   "n_units": 412,
+   "stat": 0.13898753881609505,
+   "p": 0.00029997000299970003
+  },
+  "het_patient": {
+   "n_sites": 12,
+   "n_units": 340,
+   "stat": 0.12059903707792777,
+   "p": 0.0011998800119988001,
+   "sites": [
+    "HC",
+    "EJ",
+    "G9",
+    "KK",
+    "V1",
+    "YL",
+    "J4",
+    "CH",
+    "VP",
+    "2A",
+    "M7",
+    "XK"
+   ]
+  }
+ },
+ "P1": {
+  "full": {
+   "RetNet": {
+    "qwk": 0.5172057338986473,
+    "mse": 0.8356807511737089
+   },
+   "ABMIL": {
+    "qwk": 0.7193063350403938,
+    "mse": 0.1431924882629108
+   },
+   "qwk_diff_RetNet_minus_ABMIL": -0.20210060114174644,
+   "mse_diff_RetNet_minus_ABMIL": 0.692488262910798,
+   "n_slides": 426,
+   "n_patients": 380
+  },
+  "rows": [
+   {
+    "RetNet": {
+     "qwk": 0.5301676041480218,
+     "mse": 0.810958904109589,
+     "delta_qwk": 0.012961870249374452,
+     "delta_mse": -0.02472184706411984
+    },
+    "ABMIL": {
+     "qwk": 0.7472415862610222,
+     "mse": 0.07397260273972603,
+     "delta_qwk": 0.027935251220628454,
+     "delta_mse": -0.06921988552318478
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.21707398211300044,
+    "mse_diff_RetNet_minus_ABMIL": 0.736986301369863,
+    "n_slides": 365,
+    "n_patients": 319,
+    "site": "HC",
+    "removed_slides": 61,
+    "removed_patients": 61,
+    "analysed": true,
+    "site_true5_share": 0.16393442622950818
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5503944287168567,
+     "mse": 0.7622950819672131,
+     "delta_qwk": 0.03318869481820941,
+     "delta_mse": -0.07338566920649581
+    },
+    "ABMIL": {
+     "qwk": 0.7245437173734347,
+     "mse": 0.10655737704918032,
+     "delta_qwk": 0.005237382333040941,
+     "delta_mse": -0.03663511121373049
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.17414928865657797,
+    "mse_diff_RetNet_minus_ABMIL": 0.6557377049180327,
+    "n_slides": 366,
+    "n_patients": 320,
+    "site": "EJ",
+    "removed_slides": 60,
+    "removed_patients": 60,
+    "analysed": true,
+    "site_true5_share": 0.05
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5236030925415569,
+     "mse": 0.814621409921671,
+     "delta_qwk": 0.0063973586429095786,
+     "delta_mse": -0.0210593412520379
+    },
+    "ABMIL": {
+     "qwk": 0.7114574071686,
+     "mse": 0.1618798955613577,
+     "delta_qwk": -0.00784892787179381,
+     "delta_mse": 0.018687407298446895
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.18785431462704305,
+    "mse_diff_RetNet_minus_ABMIL": 0.6527415143603132,
+    "n_slides": 383,
+    "n_patients": 337,
+    "site": "G9",
+    "removed_slides": 43,
+    "removed_patients": 43,
+    "analysed": true,
+    "site_true5_share": 0.09302325581395349
+   },
+   {
+    "RetNet": {
+     "qwk": 0.49344150576018175,
+     "mse": 0.8984375,
+     "delta_qwk": -0.02376422813846557,
+     "delta_mse": 0.06275674882629112
+    },
+    "ABMIL": {
+     "qwk": 0.7092341141239693,
+     "mse": 0.17447916666666666,
+     "delta_qwk": -0.010072220916424457,
+     "delta_mse": 0.031286678403755847
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.21579260836378755,
+    "mse_diff_RetNet_minus_ABMIL": 0.7239583333333334,
+    "n_slides": 384,
+    "n_patients": 355,
+    "site": "YL",
+    "removed_slides": 42,
+    "removed_patients": 25,
+    "analysed": true,
+    "site_true5_share": 0.7380952380952381
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5138446037293065,
+     "mse": 0.8652849740932642,
+     "delta_qwk": -0.003361130169340809,
+     "delta_mse": 0.029604222919555334
+    },
+    "ABMIL": {
+     "qwk": 0.7149959861381363,
+     "mse": 0.17357512953367876,
+     "delta_qwk": -0.004310348902257455,
+     "delta_mse": 0.03038264127076795
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.2011513824088298,
+    "mse_diff_RetNet_minus_ABMIL": 0.6917098445595855,
+    "n_slides": 386,
+    "n_patients": 340,
+    "site": "KK",
+    "removed_slides": 40,
+    "removed_patients": 40,
+    "analysed": true,
+    "site_true5_share": 0.525
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5121583913537494,
+     "mse": 0.8177215189873418,
+     "delta_qwk": -0.005047342544897915,
+     "delta_mse": -0.01795923218636708
+    },
+    "ABMIL": {
+     "qwk": 0.7170888771309476,
+     "mse": 0.10126582278481013,
+     "delta_qwk": -0.0022174579094461633,
+     "delta_mse": -0.041926665478100686
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.2049304857771982,
+    "mse_diff_RetNet_minus_ABMIL": 0.7164556962025317,
+    "n_slides": 395,
+    "n_patients": 349,
+    "site": "V1",
+    "removed_slides": 31,
+    "removed_patients": 31,
+    "analysed": true,
+    "site_true5_share": 0.3548387096774194
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5128067011245203,
+     "mse": 0.8242574257425742,
+     "delta_qwk": -0.00439903277412701,
+     "delta_mse": -0.011423325431134668
+    },
+    "ABMIL": {
+     "qwk": 0.7147204606749763,
+     "mse": 0.1707920792079208,
+     "delta_qwk": -0.004585874365417464,
+     "delta_mse": 0.027599590945009994
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20191375955045598,
+    "mse_diff_RetNet_minus_ABMIL": 0.6534653465346534,
+    "n_slides": 404,
+    "n_patients": 358,
+    "site": "J4",
+    "removed_slides": 22,
+    "removed_patients": 22,
+    "analysed": true,
+    "site_true5_share": 0.045454545454545456
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5222057174929072,
+     "mse": 0.8574938574938575,
+     "delta_qwk": 0.004999983594259905,
+     "delta_mse": 0.021813106320148656
+    },
+    "ABMIL": {
+     "qwk": 0.736232065847161,
+     "mse": 0.14250614250614252,
+     "delta_qwk": 0.016925730806767292,
+     "delta_mse": -0.0006863457567682918
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.21402634835425383,
+    "mse_diff_RetNet_minus_ABMIL": 0.7149877149877151,
+    "n_slides": 407,
+    "n_patients": 361,
+    "site": "CH",
+    "removed_slides": 19,
+    "removed_patients": 19,
+    "analysed": true,
+    "site_true5_share": 0.21052631578947367
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5188832568077466,
+     "mse": 0.8426150121065376,
+     "delta_qwk": 0.0016775229090992827,
+     "delta_mse": 0.006934260932828673
+    },
+    "ABMIL": {
+     "qwk": 0.7155948406214798,
+     "mse": 0.15738498789346247,
+     "delta_qwk": -0.003711494418913941,
+     "delta_mse": 0.014192499630551664
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.19671158381373322,
+    "mse_diff_RetNet_minus_ABMIL": 0.6852300242130751,
+    "n_slides": 413,
+    "n_patients": 367,
+    "site": "VP",
+    "removed_slides": 13,
+    "removed_patients": 13,
+    "analysed": true,
+    "site_true5_share": 0.38461538461538464
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5101738260257218,
+     "mse": 0.8523002421307506,
+     "delta_qwk": -0.0070319078729255136,
+     "delta_mse": 0.016619490957041738
+    },
+    "ABMIL": {
+     "qwk": 0.7136447988253767,
+     "mse": 0.15012106537530268,
+     "delta_qwk": -0.005661536215017082,
+     "delta_mse": 0.006928577112391865
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20347097279965487,
+    "mse_diff_RetNet_minus_ABMIL": 0.7021791767554479,
+    "n_slides": 413,
+    "n_patients": 378,
+    "site": "X4",
+    "removed_slides": 13,
+    "removed_patients": 2,
+    "analysed": true,
+    "site_true5_share": 0.6923076923076923
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5118603032498817,
+     "mse": 0.8361445783132531,
+     "delta_qwk": -0.005345430648765581,
+     "delta_mse": 0.00046382713954418175
+    },
+    "ABMIL": {
+     "qwk": 0.7160681488959137,
+     "mse": 0.15180722891566265,
+     "delta_qwk": -0.0032381861444800153,
+     "delta_mse": 0.008614740652751834
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.204207845646032,
+    "mse_diff_RetNet_minus_ABMIL": 0.6843373493975904,
+    "n_slides": 415,
+    "n_patients": 378,
+    "site": "Y6",
+    "removed_slides": 11,
+    "removed_patients": 2,
+    "analysed": true,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5099131209623524,
+     "mse": 0.8341346153846154,
+     "delta_qwk": -0.007292612936294907,
+     "delta_mse": -0.0015461357890934613
+    },
+    "ABMIL": {
+     "qwk": 0.710992706798171,
+     "mse": 0.14423076923076922,
+     "delta_qwk": -0.008313628242222815,
+     "delta_mse": 0.001038280967858407
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20107958583581853,
+    "mse_diff_RetNet_minus_ABMIL": 0.6899038461538463,
+    "n_slides": 416,
+    "n_patients": 370,
+    "site": "2A",
+    "removed_slides": 10,
+    "removed_patients": 10,
+    "analysed": true,
+    "site_true5_share": 0.2
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5256003205819796,
+     "mse": 0.8181818181818182,
+     "delta_qwk": 0.008394586683332261,
+     "delta_mse": -0.017498932991890648
+    },
+    "ABMIL": {
+     "qwk": 0.7235847327383218,
+     "mse": 0.12679425837320574,
+     "delta_qwk": 0.004278397697928038,
+     "delta_mse": -0.016398229889705074
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.19798441215634222,
+    "mse_diff_RetNet_minus_ABMIL": 0.6913875598086126,
+    "n_slides": 418,
+    "n_patients": 372,
+    "site": "M7",
+    "removed_slides": 8,
+    "removed_patients": 8,
+    "analysed": true,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5167096676278646,
+     "mse": 0.8421052631578947,
+     "delta_qwk": -0.0004960662707826913,
+     "delta_mse": 0.00642451198418581
+    },
+    "ABMIL": {
+     "qwk": 0.7214898128514797,
+     "mse": 0.15550239234449761,
+     "delta_qwk": 0.0021834778110859654,
+     "delta_mse": 0.012309904081586803
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.2047801452236151,
+    "mse_diff_RetNet_minus_ABMIL": 0.6866028708133971,
+    "n_slides": 418,
+    "n_patients": 379,
+    "site": "WW",
+    "removed_slides": 8,
+    "removed_patients": 1,
+    "analysed": true,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5196203499117578,
+     "mse": 0.8301435406698564,
+     "delta_qwk": 0.0024146160131104377,
+     "delta_mse": -0.005537210503852474
+    },
+    "ABMIL": {
+     "qwk": 0.7204773073468502,
+     "mse": 0.13157894736842105,
+     "delta_qwk": 0.0011709723064564637,
+     "delta_mse": -0.011613540894489766
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20085695743509246,
+    "mse_diff_RetNet_minus_ABMIL": 0.6985645933014354,
+    "n_slides": 418,
+    "n_patients": 372,
+    "site": "XK",
+    "removed_slides": 8,
+    "removed_patients": 8,
+    "analysed": true,
+    "site_true5_share": 0.25
+   },
+   {
+    "RetNet": {
+     "qwk": 0.514178276500345,
+     "mse": 0.8424821002386634,
+     "delta_qwk": -0.0030274573983023467,
+     "delta_mse": 0.006801349064954554
+    },
+    "ABMIL": {
+     "qwk": 0.7174335069611002,
+     "mse": 0.14797136038186157,
+     "delta_qwk": -0.0018728280792935648,
+     "delta_mse": 0.0047788721189507555
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20325523046075522,
+    "mse_diff_RetNet_minus_ABMIL": 0.6945107398568019,
+    "n_slides": 419,
+    "n_patients": 373,
+    "site": "FC",
+    "removed_slides": 7,
+    "removed_patients": 7,
+    "analysed": false,
+    "site_true5_share": 0.2857142857142857
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5126180985402784,
+     "mse": 0.8400954653937948,
+     "delta_qwk": -0.0045876353583689244,
+     "delta_mse": 0.00441471422008588
+    },
+    "ABMIL": {
+     "qwk": 0.7151927623499752,
+     "mse": 0.14558472553699284,
+     "delta_qwk": -0.0041135726904185654,
+     "delta_mse": 0.0023922372740820264
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.2025746638096968,
+    "mse_diff_RetNet_minus_ABMIL": 0.6945107398568019,
+    "n_slides": 419,
+    "n_patients": 373,
+    "site": "XJ",
+    "removed_slides": 7,
+    "removed_patients": 7,
+    "analysed": false,
+    "site_true5_share": 0.2857142857142857
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5158813477071709,
+     "mse": 0.828978622327791,
+     "delta_qwk": -0.0013243861914764565,
+     "delta_mse": -0.006702128845917921
+    },
+    "ABMIL": {
+     "qwk": 0.7162249841296979,
+     "mse": 0.14014251781472684,
+     "delta_qwk": -0.0030813509106958348,
+     "delta_mse": -0.003049970448183975
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20034363642252706,
+    "mse_diff_RetNet_minus_ABMIL": 0.6888361045130641,
+    "n_slides": 421,
+    "n_patients": 375,
+    "site": "QU",
+    "removed_slides": 5,
+    "removed_patients": 5,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5112966465751612,
+     "mse": 0.8436018957345972,
+     "delta_qwk": -0.005909087323486162,
+     "delta_mse": 0.007921144560888327
+    },
+    "ABMIL": {
+     "qwk": 0.7151092759940165,
+     "mse": 0.14691943127962084,
+     "delta_qwk": -0.004197059046377238,
+     "delta_mse": 0.0037269430167100326
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20381262941885536,
+    "mse_diff_RetNet_minus_ABMIL": 0.6966824644549764,
+    "n_slides": 422,
+    "n_patients": 376,
+    "site": "HI",
+    "removed_slides": 4,
+    "removed_patients": 4,
+    "analysed": false,
+    "site_true5_share": 0.5
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5150339262386798,
+     "mse": 0.8368794326241135,
+     "delta_qwk": -0.002171807659967495,
+     "delta_mse": 0.0011986814504045817
+    },
+    "ABMIL": {
+     "qwk": 0.7170576447668764,
+     "mse": 0.14657210401891252,
+     "delta_qwk": -0.002248690273517373,
+     "delta_mse": 0.003379615756001708
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20202371852819656,
+    "mse_diff_RetNet_minus_ABMIL": 0.6903073286052009,
+    "n_slides": 423,
+    "n_patients": 377,
+    "site": "H9",
+    "removed_slides": 3,
+    "removed_patients": 3,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5142824413114808,
+     "mse": 0.8416075650118203,
+     "delta_qwk": -0.002923292587166504,
+     "delta_mse": 0.005926813838111444
+    },
+    "ABMIL": {
+     "qwk": 0.7163340252275268,
+     "mse": 0.14420803782505912,
+     "delta_qwk": -0.0029723098128670022,
+     "delta_mse": 0.0010155495621483046
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20205158391604594,
+    "mse_diff_RetNet_minus_ABMIL": 0.6973995271867612,
+    "n_slides": 423,
+    "n_patients": 378,
+    "site": "XQ",
+    "removed_slides": 3,
+    "removed_patients": 2,
+    "analysed": false,
+    "site_true5_share": 1.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5152654032168276,
+     "mse": 0.839622641509434,
+     "delta_qwk": -0.0019403306818197574,
+     "delta_mse": 0.003941890335725118
+    },
+    "ABMIL": {
+     "qwk": 0.7230671074125612,
+     "mse": 0.15330188679245282,
+     "delta_qwk": 0.0037607723721674313,
+     "delta_mse": 0.010109398529542013
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20780170419573363,
+    "mse_diff_RetNet_minus_ABMIL": 0.6863207547169812,
+    "n_slides": 424,
+    "n_patients": 379,
+    "site": "MG",
+    "removed_slides": 2,
+    "removed_patients": 1,
+    "analysed": false,
+    "site_true5_share": 1.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5198031499270774,
+     "mse": 0.8301886792452831,
+     "delta_qwk": 0.0025974160284301107,
+     "delta_mse": -0.0054920719284258235
+    },
+    "ABMIL": {
+     "qwk": 0.7197451530535283,
+     "mse": 0.14150943396226415,
+     "delta_qwk": 0.00043881801313450097,
+     "delta_mse": -0.0016830543006466636
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.19994200312645083,
+    "mse_diff_RetNet_minus_ABMIL": 0.6886792452830189,
+    "n_slides": 424,
+    "n_patients": 378,
+    "site": "TP",
+    "removed_slides": 2,
+    "removed_patients": 2,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5170735134565472,
+     "mse": 0.8352941176470589,
+     "delta_qwk": -0.0001322204421001505,
+     "delta_mse": -0.0003866335266500265
+    },
+    "ABMIL": {
+     "qwk": 0.7192905045234174,
+     "mse": 0.1411764705882353,
+     "delta_qwk": -1.5830516976400588e-05,
+     "delta_mse": -0.0020160176746755187
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.2022169910668702,
+    "mse_diff_RetNet_minus_ABMIL": 0.6941176470588235,
+    "n_slides": 425,
+    "n_patients": 379,
+    "site": "4L",
+    "removed_slides": 1,
+    "removed_patients": 1,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5179618793046945,
+     "mse": 0.84,
+     "delta_qwk": 0.0007561454060471817,
+     "delta_mse": 0.004319248826291089
+    },
+    "ABMIL": {
+     "qwk": 0.7192905045234174,
+     "mse": 0.1411764705882353,
+     "delta_qwk": -1.5830516976400588e-05,
+     "delta_mse": -0.0020160176746755187
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20132862521872286,
+    "mse_diff_RetNet_minus_ABMIL": 0.6988235294117646,
+    "n_slides": 425,
+    "n_patients": 379,
+    "site": "SU",
+    "removed_slides": 1,
+    "removed_patients": 1,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5205297636541177,
+     "mse": 0.8305882352941176,
+     "delta_qwk": 0.0033240297554704146,
+     "delta_mse": -0.005092515879591253
+    },
+    "ABMIL": {
+     "qwk": 0.7212389683479737,
+     "mse": 0.1388235294117647,
+     "delta_qwk": 0.0019326333075799784,
+     "delta_mse": -0.004368958851146104
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.200709204693856,
+    "mse_diff_RetNet_minus_ABMIL": 0.691764705882353,
+    "n_slides": 425,
+    "n_patients": 379,
+    "site": "TK",
+    "removed_slides": 1,
+    "removed_patients": 1,
+    "analysed": false,
+    "site_true5_share": 0.0
+   },
+   {
+    "RetNet": {
+     "qwk": 0.5172770060842613,
+     "mse": 0.84,
+     "delta_qwk": 7.127218561397974e-05,
+     "delta_mse": 0.004319248826291089
+    },
+    "ABMIL": {
+     "qwk": 0.7208299335586899,
+     "mse": 0.14823529411764705,
+     "delta_qwk": 0.0015235985182960876,
+     "delta_mse": 0.0050428058547362375
+    },
+    "qwk_diff_RetNet_minus_ABMIL": -0.20355292747442855,
+    "mse_diff_RetNet_minus_ABMIL": 0.691764705882353,
+    "n_slides": 425,
+    "n_patients": 379,
+    "site": "XA",
+    "removed_slides": 1,
+    "removed_patients": 1,
+    "analysed": false,
+    "site_true5_share": 0.0
+   }
+  ],
+  "june_four_removed": {
+   "RetNet": {
+    "qwk": 0.5017002354172116,
+    "mse": 0.8833333333333333,
+    "delta_qwk": -0.015505498481435676,
+    "delta_mse": 0.047652582159624424
+   },
+   "ABMIL": {
+    "qwk": 0.7163169047781803,
+    "mse": 0.15833333333333333,
+    "delta_qwk": -0.0029894302622134328,
+    "delta_mse": 0.015140845070422515
+   },
+   "qwk_diff_RetNet_minus_ABMIL": -0.21461666936096868,
+   "mse_diff_RetNet_minus_ABMIL": 0.725,
+   "n_slides": 360,
+   "n_patients": 338,
+   "sites": [
+    "YL",
+    "WW",
+    "XK",
+    "M7"
+   ],
+   "removed_slides": 66,
+   "removed_patients": 42,
+   "identification": "June Section 3.6 (paper_draft_blind.tex L369-374) lists YL, WW, XK and M7 under 'Four sites contribute most of the gap to the strongest published baseline'; the June text does not use the word 'catastrophic' for these sites (its only 'catastrophic' is in gap G3, L69, about benign classification)."
+  },
+  "ranges_all27": {
+   "RetNet": {
+    "qwk": {
+     "min": 0.49344150576018175,
+     "min_site": "YL",
+     "max": 0.5503944287168567,
+     "max_site": "EJ"
+    },
+    "mse": {
+     "min": 0.7622950819672131,
+     "min_site": "EJ",
+     "max": 0.8984375,
+     "max_site": "YL"
+    }
+   },
+   "ABMIL": {
+    "qwk": {
+     "min": 0.7092341141239693,
+     "min_site": "YL",
+     "max": 0.7472415862610222,
+     "max_site": "HC"
+    },
+    "mse": {
+     "min": 0.07397260273972603,
+     "min_site": "HC",
+     "max": 0.17447916666666666,
+     "max_site": "YL"
+    }
+   }
+  },
+  "ranges_analysed15": {
+   "RetNet": {
+    "qwk": {
+     "min": 0.49344150576018175,
+     "min_site": "YL",
+     "max": 0.5503944287168567,
+     "max_site": "EJ"
+    },
+    "mse": {
+     "min": 0.7622950819672131,
+     "min_site": "EJ",
+     "max": 0.8984375,
+     "max_site": "YL"
+    }
+   },
+   "ABMIL": {
+    "qwk": {
+     "min": 0.7092341141239693,
+     "min_site": "YL",
+     "max": 0.7472415862610222,
+     "max_site": "HC"
+    },
+    "mse": {
+     "min": 0.07397260273972603,
+     "min_site": "HC",
+     "max": 0.17447916666666666,
+     "max_site": "YL"
+    }
+   }
+  },
+  "qwk_diff_range_all27": {
+   "min": -0.21707398211300044,
+   "max": -0.17414928865657797
+  },
+  "max_abs_delta_qwk": {
+   "RetNet": [
+    0.03318869481820941,
+    "EJ"
+   ],
+   "ABMIL": [
+    0.027935251220628454,
+    "HC"
+   ]
+  },
+  "max_abs_delta_mse": {
+   "RetNet": [
+    0.07338566920649581,
+    "EJ"
+   ],
+   "ABMIL": [
+    0.06921988552318478,
+    "HC"
+   ]
+  }
+ },
+ "P2": {
+  "point": {
+   "qwk_RetNet": 0.5172057338986473,
+   "qwk_ABMIL": 0.7193063350403938,
+   "qwk_diff": -0.20210060114174644,
+   "mse_RetNet": 0.8356807511737089,
+   "mse_ABMIL": 0.1431924882629108,
+   "mse_diff": 0.692488262910798
+  },
+  "seed": 20261205,
+  "rng_order": "slide, patient-cluster, two-stage (one default_rng(20261205))",
+  "slide": {
+   "qwk_RetNet": {
+    "ci": [
+     0.45411398249180174,
+     0.5740947989051716
+    ],
+    "sd": 0.03120763459687543,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_ABMIL": {
+    "ci": [
+     0.6672383747820702,
+     0.7669413248180067
+    ],
+    "sd": 0.025565785914804535,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_diff": {
+    "ci": [
+     -0.25372857227381257,
+     -0.15247616986934703
+    ],
+    "sd": 0.02567473577527602,
+    "n_undefined": 0,
+    "share_above_0": 0.0,
+    "share_below_0": 1.0
+   },
+   "mse_RetNet": {
+    "ci": [
+     0.7323943661971831,
+     0.9483568075117371
+    ],
+    "sd": 0.054852860813914016,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "mse_ABMIL": {
+    "ci": [
+     0.03990610328638498,
+     0.24413145539906103
+    ],
+    "sd": 0.05260541695846147,
+    "n_undefined": 0,
+    "share_above_0": 0.994,
+    "share_below_0": 0.005
+   },
+   "mse_diff": {
+    "ci": [
+     0.6126173708920187,
+     0.7769953051643192
+    ],
+    "sd": 0.04366662653036763,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "resample_size": {
+    "mean": 426.0,
+    "min": 426,
+    "max": 426
+   }
+  },
+  "patient_cluster": {
+   "qwk_RetNet": {
+    "ci": [
+     0.4548990489516646,
+     0.5762169126161858
+    ],
+    "sd": 0.03109616640046729,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_ABMIL": {
+    "ci": [
+     0.6657786972595685,
+     0.7666941617246331
+    ],
+    "sd": 0.02586744685909354,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_diff": {
+    "ci": [
+     -0.2529274962714805,
+     -0.15292357395644876
+    ],
+    "sd": 0.025363135209553748,
+    "n_undefined": 0,
+    "share_above_0": 0.0,
+    "share_below_0": 1.0
+   },
+   "mse_RetNet": {
+    "ci": [
+     0.7200656516658215,
+     0.9563159560996201
+    ],
+    "sd": 0.06027078130868129,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "mse_ABMIL": {
+    "ci": [
+     0.03819797400899882,
+     0.24828847771236326
+    ],
+    "sd": 0.0537572641505149,
+    "n_undefined": 0,
+    "share_above_0": 0.997,
+    "share_below_0": 0.0025
+   },
+   "mse_diff": {
+    "ci": [
+     0.6051994266587127,
+     0.7871287128712872
+    ],
+    "sd": 0.04561593188308079,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "resample_size": {
+    "mean": 425.7175,
+    "min": 389,
+    "max": 475
+   }
+  },
+  "two_stage_site_patient": {
+   "qwk_RetNet": {
+    "ci": [
+     0.418098504082392,
+     0.6246125284439629
+    ],
+    "sd": 0.05195664142867546,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_ABMIL": {
+    "ci": [
+     0.6215110158816357,
+     0.7994009283450944
+    ],
+    "sd": 0.044793139681087286,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "qwk_diff": {
+    "ci": [
+     -0.2841698763739187,
+     -0.1171544960576342
+    ],
+    "sd": 0.04332520950582679,
+    "n_undefined": 0,
+    "share_above_0": 0.0,
+    "share_below_0": 1.0
+   },
+   "mse_RetNet": {
+    "ci": [
+     0.5839977011494253,
+     1.0458072534038594
+    ],
+    "sd": 0.1175817501285966,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "mse_ABMIL": {
+    "ci": [
+     -0.09505384774697477,
+     0.35059777985268176
+    ],
+    "sd": 0.11289784519426876,
+    "n_undefined": 0,
+    "share_above_0": 0.8845,
+    "share_below_0": 0.108
+   },
+   "mse_diff": {
+    "ci": [
+     0.5134975640876929,
+     0.8792598075299314
+    ],
+    "sd": 0.09338813628820627,
+    "n_undefined": 0,
+    "share_above_0": 1.0,
+    "share_below_0": 0.0
+   },
+   "resample_size": {
+    "mean": 425.556,
+    "min": 129,
+    "max": 787
+   }
+  },
+  "width_ratio_vs_slide": {
+   "qwk_RetNet": {
+    "patient_cluster": 1.0111438419167347,
+    "two_stage_site_patient": 1.7212253636453698
+   },
+   "qwk_ABMIL": {
+    "patient_cluster": 1.0121612693374773,
+    "two_stage_site_patient": 1.7841990873824767
+   },
+   "qwk_diff": {
+    "patient_cluster": 0.9876696250184108,
+    "two_stage_site_patient": 1.649495482083679
+   },
+   "mse_RetNet": {
+    "patient_cluster": 1.0939416270521543,
+    "two_stage_site_patient": 2.1383790136998795
+   },
+   "mse_ABMIL": {
+    "patient_cluster": 1.0287190181337156,
+    "two_stage_site_patient": 2.1821562454879735
+   },
+   "mse_diff": {
+    "patient_cluster": 1.1067743795295493,
+    "two_stage_site_patient": 2.2251298208695975
+   }
+  },
+  "r1_printed_cis_replayed_seed42": {
+   "RetNet": {
+    "slide_ci": [
+     0.4548132132442343,
+     0.5724471377661989
+    ],
+    "patient_ci": [
+     0.455266888070978,
+     0.576483024405191
+    ]
+   },
+   "ABMIL": {
+    "slide_ci": [
+     0.6697340577615206,
+     0.7644650388663781
+    ],
+    "patient_ci": [
+     0.6614903525366584,
+     0.7659042911582474
+    ]
+   }
+  },
+  "n_undefined_total": 0
+ },
+ "P2_per_site_and_P3b": {
+  "per_site": {
+   "RetNet": [
+    {
+     "site": "HC",
+     "n": 61,
+     "n_patients": 61,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 6,
+      "2": 31,
+      "3": 9,
+      "4": 5,
+      "5": 10
+     },
+     "true5_share": 0.16393442622950818,
+     "obs": 0.9836065573770492,
+     "obs_ci_patient": [
+      0.6557377049180327,
+      1.3278688524590163
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.0607877532610448,
+     "expected_ci_patient": [
+      0.8652953608865618,
+      1.253292281203217
+     ],
+     "diff": -0.07718119588399563,
+     "diff_ci_patient": [
+      -0.4166059277021162,
+      0.2512620945386784
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.3656585222213676,
+      0.2137986126151535
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2777777777777777,
+      "2": 1.404494382022472,
+      "3": 1.3125,
+      "4": 0.6071428571428571,
+      "5": -0.1346153846153846
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.66",
+      "+1.31"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.655327868852459,
+      1.3114754098360655
+     ]
+    },
+    {
+     "site": "EJ",
+     "n": 60,
+     "n_patients": 60,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 2,
+      "2": 26,
+      "3": 18,
+      "4": 11,
+      "5": 3
+     },
+     "true5_share": 0.05,
+     "obs": 1.2833333333333334,
+     "obs_ci_patient": [
+      1.0333333333333334,
+      1.5333333333333334
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.1075903614132563,
+     "expected_ci_patient": [
+      0.9401164309204351,
+      1.2826437250050307
+     ],
+     "diff": 0.17574297192007715,
+     "diff_ci_patient": [
+      -0.09665119943193765,
+      0.44496192219261727
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.06677508072201674,
+      0.40011102206491767
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2,
+      "2": 1.3829787234042554,
+      "3": 1.2535211267605635,
+      "4": 0.54,
+      "5": -0.13513513513513514
+     },
+     "obs_ci_slide_r1_printed": [
+      "+1.03",
+      "+1.53"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      1.0333333333333334,
+      1.5333333333333334
+     ]
+    },
+    {
+     "site": "G9",
+     "n": 43,
+     "n_patients": 43,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 4,
+      "2": 18,
+      "3": 13,
+      "4": 4,
+      "5": 4
+     },
+     "true5_share": 0.09302325581395349,
+     "obs": 1.0232558139534884,
+     "obs_ci_patient": [
+      0.6976744186046512,
+      1.372093023255814
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.1558356624056099,
+     "expected_ci_patient": [
+      0.9737321781092267,
+      1.339769867746887
+     ],
+     "diff": -0.13257984845212145,
+     "diff_ci_patient": [
+      -0.4679172927517916,
+      0.2252331780008604
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.46321395337928195,
+      0.1930762326628657
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2894736842105263,
+      "2": 1.3823529411764706,
+      "3": 1.381578947368421,
+      "4": 0.5614035087719298,
+      "5": -0.13636363636363635
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.72",
+      "+1.37"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.7209302325581395,
+      1.372093023255814
+     ]
+    },
+    {
+     "site": "YL",
+     "n": 42,
+     "n_patients": 25,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 6,
+      "5": 31
+     },
+     "true5_share": 0.7380952380952381,
+     "obs": 0.2619047619047619,
+     "obs_ci_patient": [
+      -0.08337765957446808,
+      0.6730867346938776
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.13292638705719595,
+     "expected_ci_patient": [
+      -0.10876439633154408,
+      0.4103980443119466
+     ],
+     "diff": 0.12897837484756597,
+     "diff_ci_patient": [
+      -0.044461037770693705,
+      0.3082876498416583
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.031497916133928196,
+      0.2938226405974899
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2619047619047619,
+      "2": 1.3833333333333333,
+      "3": 1.2619047619047619,
+      "4": 0.5636363636363636,
+      "5": -0.13253012048192772
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.05",
+      "+0.50"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.047619047619047616,
+      0.5
+     ]
+    },
+    {
+     "site": "KK",
+     "n": 40,
+     "n_patients": 40,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 6,
+      "3": 12,
+      "4": 1,
+      "5": 21
+     },
+     "true5_share": 0.525,
+     "obs": 0.55,
+     "obs_ci_patient": [
+      0.25,
+      0.875
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.5478446390903946,
+     "expected_ci_patient": [
+      0.3166672112418905,
+      0.7717899938042513
+     ],
+     "diff": 0.0021553609096054416,
+     "diff_ci_patient": [
+      -0.19233846352362383,
+      0.20454165975275707
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.17603638518032616,
+      0.18140960217626162
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2619047619047619,
+      "2": 1.3859649122807018,
+      "3": 1.2727272727272727,
+      "4": 0.5833333333333334,
+      "5": -0.10752688172043011
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.25",
+      "+0.85"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.25,
+      0.85
+     ]
+    },
+    {
+     "site": "V1",
+     "n": 31,
+     "n_patients": 31,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 7,
+      "2": 6,
+      "3": 2,
+      "4": 5,
+      "5": 11
+     },
+     "true5_share": 0.3548387096774194,
+     "obs": 1.064516129032258,
+     "obs_ci_patient": [
+      0.7096774193548387,
+      1.4193548387096775
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.6513954715454792,
+     "expected_ci_patient": [
+      0.4031803857874631,
+      0.8875036223425978
+     ],
+     "diff": 0.41312065748677884,
+     "diff_ci_patient": [
+      0.19920980171410813,
+      0.6555136150504658
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.21304371515863216,
+      0.6306630507978046
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2,
+      "2": 1.3421052631578947,
+      "3": 1.2873563218390804,
+      "4": 0.5535714285714286,
+      "5": -0.14563106796116504
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.74",
+      "+1.45"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.7419354838709677,
+      1.4516129032258065
+     ]
+    },
+    {
+     "site": "J4",
+     "n": 22,
+     "n_patients": 22,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 4,
+      "2": 9,
+      "3": 6,
+      "4": 2,
+      "5": 1
+     },
+     "true5_share": 0.045454545454545456,
+     "obs": 1.0454545454545454,
+     "obs_ci_patient": [
+      0.6363636363636364,
+      1.4545454545454546
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.2125573427610101,
+     "expected_ci_patient": [
+      1.008058552545038,
+      1.3964786581589281
+     ],
+     "diff": -0.1671027973064647,
+     "diff_ci_patient": [
+      -0.5713897555159934,
+      0.2324629338649487
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.5698404284998235,
+      0.2137004185838101
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2894736842105263,
+      "2": 1.4144144144144144,
+      "3": 1.2891566265060241,
+      "4": 0.5932203389830508,
+      "5": -0.13274336283185842
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.64",
+      "+1.45"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.6363636363636364,
+      1.4545454545454546
+     ]
+    },
+    {
+     "site": "CH",
+     "n": 19,
+     "n_patients": 19,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 6,
+      "3": 7,
+      "4": 1,
+      "5": 4
+     },
+     "true5_share": 0.21052631578947367,
+     "obs": 0.3684210526315789,
+     "obs_ci_patient": [
+      -0.3157894736842105,
+      1.0526315789473684
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.025830461905727,
+     "expected_ci_patient": [
+      0.7245425209090438,
+      1.3179279795871124
+     ],
+     "diff": -0.657409409274148,
+     "diff_ci_patient": [
+      -1.2559801391293512,
+      -0.07786797177715182
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -1.2625536844357363,
+      -0.08465540053600008
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2926829268292683,
+      "2": 1.394736842105263,
+      "3": 1.3780487804878048,
+      "4": 0.5833333333333334,
+      "5": -0.1
+     },
+     "obs_ci_slide_r1_printed": [
+      "-0.26",
+      "+1.05"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      -0.2631578947368421,
+      1.0526315789473684
+     ]
+    },
+    {
+     "site": "VP",
+     "n": 13,
+     "n_patients": 13,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 4,
+      "5": 5
+     },
+     "true5_share": 0.38461538461538464,
+     "obs": 0.6153846153846154,
+     "obs_ci_patient": [
+      0.0,
+      1.3076923076923077
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.5520452597981333,
+     "expected_ci_patient": [
+      0.22269802594758364,
+      0.8984936035087954
+     ],
+     "diff": 0.06333935558648207,
+     "diff_ci_patient": [
+      -0.37541714923859054,
+      0.5046601425321856
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.3689220738813717,
+      0.489131946355588
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2439024390243902,
+      "2": 1.3644067796610169,
+      "3": 1.2954545454545454,
+      "4": 0.6491228070175439,
+      "5": -0.13761467889908258
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.00",
+      "+1.31"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.0,
+      1.3076923076923077
+     ]
+    },
+    {
+     "site": "X4",
+     "n": 13,
+     "n_patients": 2,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 0,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 9
+     },
+     "true5_share": 0.6923076923076923,
+     "obs": 0.3076923076923077,
+     "obs_ci_patient": [
+      -0.1111111111111111,
+      1.25
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.33474801061007964,
+     "expected_ci_patient": [
+      -0.1862879767291532,
+      1.5350251414204896
+     ],
+     "diff": -0.02705570291777193,
+     "diff_ci_patient": [
+      -0.2850251414204903,
+      0.08621769771501261
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.13793103448275867,
+      0.022222222222222227
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2619047619047619,
+      "2": 1.3879310344827587,
+      "3": 1.303370786516854,
+      "4": 0.5901639344262295,
+      "5": -0.13333333333333333
+     },
+     "obs_ci_slide_r1_printed": [
+      "-0.08",
+      "+0.77"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      -0.07692307692307693,
+      0.7692307692307693
+     ]
+    },
+    {
+     "site": "Y6",
+     "n": 11,
+     "n_patients": 2,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 5,
+      "2": 0,
+      "3": 0,
+      "4": 6,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": 0.8181818181818182,
+     "obs_ci_patient": [
+      0.3333333333333333,
+      1.4
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.9023006477551931,
+     "expected_ci_patient": [
+      0.5416666666666666,
+      1.4324911868390127
+     ],
+     "diff": -0.08411882957337491,
+     "diff_ci_patient": [
+      -0.358974358974359,
+      0.3354838709677419
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.28484848484848485,
+      0.1567567567567567
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2432432432432432,
+      "2": 1.3833333333333333,
+      "3": 1.303370786516854,
+      "4": 0.6181818181818182,
+      "5": -0.13157894736842105
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.18",
+      "+1.36"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.18181818181818182,
+      1.3636363636363635
+     ]
+    },
+    {
+     "site": "2A",
+     "n": 10,
+     "n_patients": 10,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 5,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2
+     },
+     "true5_share": 0.2,
+     "obs": 0.9,
+     "obs_ci_patient": [
+      0.3,
+      1.5
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.9115000103235397,
+     "expected_ci_patient": [
+      0.5202551901253042,
+      1.2685341271623298
+     ],
+     "diff": -0.011500010323539644,
+     "diff_ci_patient": [
+      -0.4957234395232842,
+      0.54014149732466
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.4740656899737781,
+      0.4918638892903602
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2162162162162162,
+      "2": 1.3949579831932772,
+      "3": 1.3068181818181819,
+      "4": 0.6,
+      "5": -0.13392857142857142
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.30",
+      "+1.50"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.3,
+      1.5
+     ]
+    },
+    {
+     "site": "M7",
+     "n": 8,
+     "n_patients": 8,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 2,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": 1.75,
+     "obs_ci_patient": [
+      1.125,
+      2.375
+     ],
+     "obs_n_undefined": 0,
+     "expected": 1.1254758837497718,
+     "expected_ci_patient": [
+      0.8895934095908621,
+      1.3549460522116772
+     ],
+     "diff": 0.6245241162502282,
+     "diff_ci_patient": [
+      0.0726248612913741,
+      1.1640697567089988
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.10261700010575195,
+      1.1432301931415059
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2682926829268293,
+      "2": 1.3559322033898304,
+      "3": 1.2790697674418605,
+      "4": 0.5932203389830508,
+      "5": -0.13157894736842105
+     },
+     "obs_ci_slide_r1_printed": [
+      "+1.12",
+      "+2.38"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      1.125,
+      2.375
+     ]
+    },
+    {
+     "site": "WW",
+     "n": 8,
+     "n_patients": 1,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 8,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": 0.5,
+     "obs_ci_patient": [
+      0.5,
+      0.5
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.6037735849056604,
+     "expected_ci_patient": [
+      0.45895402708481825,
+      0.7358490566037735
+     ],
+     "diff": -0.10377358490566035,
+     "diff_ci_patient": [
+      -0.23584905660377353,
+      0.0410459729151814
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.10377358490566035,
+      -0.10377358490566035
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2619047619047619,
+      "2": 1.3833333333333333,
+      "3": 1.303370786516854,
+      "4": 0.6037735849056604,
+      "5": -0.13157894736842105
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.12",
+      "+0.88"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.125,
+      0.875
+     ]
+    },
+    {
+     "site": "XK",
+     "n": 8,
+     "n_patients": 8,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 1,
+      "5": 2
+     },
+     "true5_share": 0.25,
+     "obs": 1.125,
+     "obs_ci_patient": [
+      0.5,
+      1.625
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.8430059523809523,
+     "expected_ci_patient": [
+      0.36950250032445414,
+      1.2669866111142811
+     ],
+     "diff": 0.28199404761904767,
+     "diff_ci_patient": [
+      -0.020015352594290603,
+      0.5921115755216556
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.0033482142857143016,
+      0.5319940476190477
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 1.2619047619047619,
+      "2": 1.3833333333333333,
+      "3": 1.2857142857142858,
+      "4": 0.5833333333333334,
+      "5": -0.13392857142857142
+     },
+     "obs_ci_slide_r1_printed": [
+      "+0.62",
+      "+1.62"
+     ],
+     "obs_ci_slide_r1_replayed": [
+      0.625,
+      1.625
+     ]
+    }
+   ],
+   "ABMIL": [
+    {
+     "site": "HC",
+     "n": 61,
+     "n_patients": 61,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 6,
+      "2": 31,
+      "3": 9,
+      "4": 5,
+      "5": 10
+     },
+     "true5_share": 0.16393442622950818,
+     "obs": 0.5573770491803278,
+     "obs_ci_patient": [
+      0.2459016393442623,
+      0.8688524590163934
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.13135925672534626,
+     "expected_ci_patient": [
+      0.002758962557960661,
+      0.2637919268888939
+     ],
+     "diff": 0.42601779245498156,
+     "diff_ci_patient": [
+      0.11636543550108308,
+      0.7420163787256945
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.13772844230864814,
+      0.706356901282647
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.3611111111111111,
+      "2": 0.1797752808988764,
+      "3": 0.3875,
+      "4": 0.10714285714285714,
+      "5": -0.375
+     }
+    },
+    {
+     "site": "EJ",
+     "n": 60,
+     "n_patients": 60,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 2,
+      "2": 26,
+      "3": 18,
+      "4": 11,
+      "5": 3
+     },
+     "true5_share": 0.05,
+     "obs": 0.36666666666666664,
+     "obs_ci_patient": [
+      0.13333333333333333,
+      0.6
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.29024794347839006,
+     "expected_ci_patient": [
+      0.14505622041205654,
+      0.440120199278015
+     ],
+     "diff": 0.07641872318827658,
+     "diff_ci_patient": [
+      -0.19869452065170248,
+      0.35719719486336154
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.16579820221405106,
+      0.3102465138572795
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.35,
+      "2": 0.425531914893617,
+      "3": 0.43661971830985913,
+      "4": -0.1,
+      "5": -0.36936936936936937
+     }
+    },
+    {
+     "site": "G9",
+     "n": 43,
+     "n_patients": 43,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 4,
+      "2": 18,
+      "3": 13,
+      "4": 4,
+      "5": 4
+     },
+     "true5_share": 0.09302325581395349,
+     "obs": -0.023255813953488372,
+     "obs_ci_patient": [
+      -0.3023255813953488,
+      0.25639534883720616
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.35950686939959026,
+     "expected_ci_patient": [
+      0.22142964740556162,
+      0.5067428748131286
+     ],
+     "diff": -0.3827626833530786,
+     "diff_ci_patient": [
+      -0.7180653322668494,
+      -0.06070278727526588
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.7021845552508307,
+      -0.08633430750735827
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.42105263157894735,
+      "2": 0.45098039215686275,
+      "3": 0.5526315789473685,
+      "4": 0.0,
+      "5": -0.38181818181818183
+     }
+    },
+    {
+     "site": "YL",
+     "n": 42,
+     "n_patients": 25,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 6,
+      "5": 31
+     },
+     "true5_share": 0.7380952380952381,
+     "obs": -0.14285714285714285,
+     "obs_ci_patient": [
+      -0.5217391304347826,
+      0.23809523809523808
+     ],
+     "obs_n_undefined": 0,
+     "expected": -0.20844292444980914,
+     "expected_ci_patient": [
+      -0.404096298405821,
+      -0.03387793061129272
+     ],
+     "diff": 0.06558578159266629,
+     "diff_ci_patient": [
+      -0.27630459547330016,
+      0.3791410551824993
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.25542013778214395,
+      0.3632001118188305
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.38095238095238093,
+      "2": 0.36666666666666664,
+      "3": 0.38095238095238093,
+      "4": 0.09090909090909091,
+      "5": -0.3614457831325301
+     }
+    },
+    {
+     "site": "KK",
+     "n": 40,
+     "n_patients": 40,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 6,
+      "3": 12,
+      "4": 1,
+      "5": 21
+     },
+     "true5_share": 0.525,
+     "obs": -0.15,
+     "obs_ci_patient": [
+      -0.45,
+      0.125
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.016246867167919787,
+     "expected_ci_patient": [
+      -0.14447185952697397,
+      0.1721009409348996
+     ],
+     "diff": -0.16624686716791978,
+     "diff_ci_patient": [
+      -0.45651447795634187,
+      0.11960194606361328
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.4400723684210526,
+      0.09282127192982452
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.38095238095238093,
+      "2": 0.41228070175438597,
+      "3": 0.42857142857142855,
+      "4": 0.03333333333333333,
+      "5": -0.3333333333333333
+     }
+    },
+    {
+     "site": "V1",
+     "n": 31,
+     "n_patients": 31,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 7,
+      "2": 6,
+      "3": 2,
+      "4": 5,
+      "5": 11
+     },
+     "true5_share": 0.3548387096774194,
+     "obs": 0.6774193548387096,
+     "obs_ci_patient": [
+      0.3548387096774194,
+      0.967741935483871
+     ],
+     "obs_n_undefined": 0,
+     "expected": -0.002257527654465602,
+     "expected_ci_patient": [
+      -0.15326552056022438,
+      0.1399290482653046
+     ],
+     "diff": 0.6796768824931753,
+     "diff_ci_patient": [
+      0.4131047251455062,
+      0.9445183161921639
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.4199664827533157,
+      0.9222518267303407
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.22857142857142856,
+      "2": 0.32456140350877194,
+      "3": 0.42528735632183906,
+      "4": -0.017857142857142856,
+      "5": -0.39805825242718446
+     }
+    },
+    {
+     "site": "J4",
+     "n": 22,
+     "n_patients": 22,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 4,
+      "2": 9,
+      "3": 6,
+      "4": 2,
+      "5": 1
+     },
+     "true5_share": 0.045454545454545456,
+     "obs": -0.36363636363636365,
+     "obs_ci_patient": [
+      -0.7727272727272727,
+      -0.045454545454545456
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.373471056114603,
+     "expected_ci_patient": [
+      0.22546253604082825,
+      0.5182829333110814
+     ],
+     "diff": -0.7371074197509666,
+     "diff_ci_patient": [
+      -1.0906660351097082,
+      -0.4123787520836593
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -1.0637729179916295,
+      -0.42583783903496314
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.39473684210526316,
+      "2": 0.42342342342342343,
+      "3": 0.5060240963855421,
+      "4": 0.06779661016949153,
+      "5": -0.34513274336283184
+     }
+    },
+    {
+     "site": "CH",
+     "n": 19,
+     "n_patients": 19,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 6,
+      "3": 7,
+      "4": 1,
+      "5": 4
+     },
+     "true5_share": 0.21052631578947367,
+     "obs": 0.15789473684210525,
+     "obs_ci_patient": [
+      -0.631578947368421,
+      0.8421052631578947
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.23626986710562145,
+     "expected_ci_patient": [
+      0.05655838344612191,
+      0.43384692193280733
+     ],
+     "diff": -0.0783751302635162,
+     "diff_ci_patient": [
+      -0.8132039237135229,
+      0.6125808990545638
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.8020292957273567,
+      0.5902773921909447
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.3902439024390244,
+      "2": 0.32456140350877194,
+      "3": 0.5,
+      "4": 0.03333333333333333,
+      "5": -0.34545454545454546
+     }
+    },
+    {
+     "site": "VP",
+     "n": 13,
+     "n_patients": 13,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 4,
+      "5": 5
+     },
+     "true5_share": 0.38461538461538464,
+     "obs": -0.3076923076923077,
+     "obs_ci_patient": [
+      -0.6923076923076923,
+      0.07692307692307693
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.016460495128463315,
+     "expected_ci_patient": [
+      -0.19417788720946136,
+      0.22025037942194683
+     ],
+     "diff": -0.324152802820771,
+     "diff_ci_patient": [
+      -0.781783551559978,
+      0.08927974017249836
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.7663461116847703,
+      0.08765260655758214
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.3902439024390244,
+      "2": 0.3728813559322034,
+      "3": 0.4431818181818182,
+      "4": 0.14035087719298245,
+      "5": -0.3853211009174312
+     }
+    },
+    {
+     "site": "X4",
+     "n": 13,
+     "n_patients": 2,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 0,
+      "2": 4,
+      "3": 0,
+      "4": 0,
+      "5": 9
+     },
+     "true5_share": 0.6923076923076923,
+     "obs": -0.07692307692307693,
+     "obs_ci_patient": [
+      -0.3333333333333333,
+      0.5
+     ],
+     "obs_n_undefined": 0,
+     "expected": -0.14573702159909058,
+     "expected_ci_patient": [
+      -0.466734693877551,
+      0.49091706539074953
+     ],
+     "diff": 0.06881394467601365,
+     "diff_ci_patient": [
+      -0.07801418439716312,
+      0.277359953189599
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.038095238095238126,
+      0.13793103448275862
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.38095238095238093,
+      "2": 0.3620689655172414,
+      "3": 0.449438202247191,
+      "4": 0.04918032786885246,
+      "5": -0.37142857142857144
+     }
+    },
+    {
+     "site": "Y6",
+     "n": 11,
+     "n_patients": 2,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 5,
+      "2": 0,
+      "3": 0,
+      "4": 6,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": -0.18181818181818182,
+     "obs_ci_patient": [
+      -0.3333333333333333,
+      0.0
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.2461469734197007,
+     "expected_ci_patient": [
+      -0.04168882978723404,
+      0.5625
+     ],
+     "diff": -0.42796515523788253,
+     "diff_ci_patient": [
+      -0.6146354166666665,
+      -0.2499556737588655
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.43243243243243246,
+      -0.4242424242424242
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.43243243243243246,
+      "2": 0.36666666666666664,
+      "3": 0.449438202247191,
+      "4": 0.09090909090909091,
+      "5": -0.3684210526315789
+     }
+    },
+    {
+     "site": "2A",
+     "n": 10,
+     "n_patients": 10,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 5,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2
+     },
+     "true5_share": 0.2,
+     "obs": 0.1,
+     "obs_ci_patient": [
+      -0.3,
+      0.6
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.2024588606941548,
+     "expected_ci_patient": [
+      -0.021710277135546078,
+      0.42821600165409535
+     ],
+     "diff": -0.1024588606941548,
+     "diff_ci_patient": [
+      -0.5437325421223173,
+      0.3966716401137543
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.5449134371193195,
+      0.39698217124687707
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.3783783783783784,
+      "2": 0.37815126050420167,
+      "3": 0.45454545454545453,
+      "4": 0.05,
+      "5": -0.375
+     }
+    },
+    {
+     "site": "M7",
+     "n": 8,
+     "n_patients": 8,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 2,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": 1.0,
+     "obs_ci_patient": [
+      0.375,
+      1.625
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.30097303806108616,
+     "expected_ci_patient": [
+      0.14885775174330226,
+      0.4676189899138267
+     ],
+     "diff": 0.6990269619389138,
+     "diff_ci_patient": [
+      0.15332276495316535,
+      1.2614810008305648
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.15765870903313883,
+      1.2349946402991818
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.3902439024390244,
+      "2": 0.3474576271186441,
+      "3": 0.4069767441860465,
+      "4": 0.05084745762711865,
+      "5": -0.3684210526315789
+     }
+    },
+    {
+     "site": "WW",
+     "n": 8,
+     "n_patients": 1,
+     "few_patients": true,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 8,
+      "5": 0
+     },
+     "true5_share": 0.0,
+     "obs": -0.5,
+     "obs_ci_patient": [
+      -0.5,
+      -0.5
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.1320754716981132,
+     "expected_ci_patient": [
+      -0.07550798258345427,
+      0.375
+     ],
+     "diff": -0.6320754716981132,
+     "diff_ci_patient": [
+      -0.875,
+      -0.4244920174165459
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      -0.6320754716981132,
+      -0.6320754716981132
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.38095238095238093,
+      "2": 0.36666666666666664,
+      "3": 0.449438202247191,
+      "4": 0.1320754716981132,
+      "5": -0.3684210526315789
+     }
+    },
+    {
+     "site": "XK",
+     "n": 8,
+     "n_patients": 8,
+     "few_patients": false,
+     "grade_counts": {
+      "1": 0,
+      "2": 0,
+      "3": 5,
+      "4": 1,
+      "5": 2
+     },
+     "true5_share": 0.25,
+     "obs": 0.75,
+     "obs_ci_patient": [
+      0.25,
+      1.25
+     ],
+     "obs_n_undefined": 0,
+     "expected": 0.17083333333333334,
+     "expected_ci_patient": [
+      -0.11597601154297385,
+      0.4635452372046408
+     ],
+     "diff": 0.5791666666666666,
+     "diff_ci_patient": [
+      0.17559868345310667,
+      0.9932169260681077
+     ],
+     "diff_n_undefined": 0,
+     "diff_ci_patient_fixed_reference": [
+      0.20416666666666666,
+      0.9541666666666666
+     ],
+     "reference_grade_means_other_sites": {
+      "1": 0.38095238095238093,
+      "2": 0.36666666666666664,
+      "3": 0.4166666666666667,
+      "4": 0.03333333333333333,
+      "5": -0.375
+     }
+    }
+   ]
+  },
+  "summary": {
+   "RetNet": {
+    "order_by_diff": [
+     "CH",
+     "J4",
+     "G9",
+     "WW",
+     "Y6",
+     "HC",
+     "X4",
+     "2A",
+     "KK",
+     "VP",
+     "YL",
+     "EJ",
+     "XK",
+     "V1",
+     "M7"
+    ],
+    "order_by_obs": [
+     "YL",
+     "X4",
+     "CH",
+     "WW",
+     "KK",
+     "VP",
+     "Y6",
+     "2A",
+     "HC",
+     "G9",
+     "J4",
+     "V1",
+     "XK",
+     "EJ",
+     "M7"
+    ],
+    "YL_rank_by_obs_1_is_least": 1,
+    "YL_rank_by_diff_1_is_most_negative": 11,
+    "n_obs_ci_above_0": 11,
+    "n_obs_ci_below_0": 0,
+    "n_obs_positive": 15,
+    "n_diff_positive": 7,
+    "n_diff_ci_above_0": 2,
+    "n_diff_ci_below_0": 1,
+    "sites_diff_ci_above_0": [
+     "V1",
+     "M7"
+    ],
+    "sites_diff_ci_below_0": [
+     "CH"
+    ],
+    "n_diff_ci_fixedref_above_0": 2,
+    "n_diff_ci_fixedref_below_0": 2,
+    "sites_obs_ci_not_above_0": [
+     "YL",
+     "CH",
+     "VP",
+     "X4"
+    ],
+    "sites_obs_ci_degenerate": [
+     "WW"
+    ],
+    "diff_range": [
+     -0.657409409274148,
+     0.6245241162502282
+    ],
+    "order_by_abs_diff": [
+     "KK",
+     "2A",
+     "X4",
+     "VP",
+     "HC",
+     "Y6",
+     "WW",
+     "YL",
+     "G9",
+     "J4",
+     "EJ",
+     "XK",
+     "V1",
+     "M7",
+     "CH"
+    ],
+    "YL_rank_by_abs_diff_1_is_closest_to_0": 8,
+    "least_by_obs": "YL",
+    "least_by_diff": "CH",
+    "closest_to_0_by_diff": "KK",
+    "n_obs_ci_above_0_sites_ge8_patients": [
+     9,
+     12
+    ],
+    "n_obs_ci_slide_r1_replayed_above_0": 12,
+    "sites_obs_ci_slide_r1_replayed_not_above_0": [
+     "CH",
+     "VP",
+     "X4"
+    ]
+   },
+   "ABMIL": {
+    "order_by_diff": [
+     "J4",
+     "WW",
+     "Y6",
+     "G9",
+     "VP",
+     "KK",
+     "2A",
+     "CH",
+     "YL",
+     "X4",
+     "EJ",
+     "HC",
+     "XK",
+     "V1",
+     "M7"
+    ],
+    "order_by_obs": [
+     "WW",
+     "J4",
+     "VP",
+     "Y6",
+     "KK",
+     "YL",
+     "X4",
+     "G9",
+     "2A",
+     "CH",
+     "EJ",
+     "HC",
+     "V1",
+     "XK",
+     "M7"
+    ],
+    "YL_rank_by_obs_1_is_least": 6,
+    "YL_rank_by_diff_1_is_most_negative": 9,
+    "n_obs_ci_above_0": 5,
+    "n_obs_ci_below_0": 2,
+    "n_obs_positive": 7,
+    "n_diff_positive": 7,
+    "n_diff_ci_above_0": 4,
+    "n_diff_ci_below_0": 4,
+    "sites_diff_ci_above_0": [
+     "HC",
+     "V1",
+     "M7",
+     "XK"
+    ],
+    "sites_diff_ci_below_0": [
+     "G9",
+     "J4",
+     "Y6",
+     "WW"
+    ],
+    "n_diff_ci_fixedref_above_0": 5,
+    "n_diff_ci_fixedref_below_0": 4,
+    "sites_obs_ci_not_above_0": [
+     "G9",
+     "YL",
+     "KK",
+     "J4",
+     "CH",
+     "VP",
+     "X4",
+     "Y6",
+     "2A",
+     "WW"
+    ],
+    "sites_obs_ci_degenerate": [
+     "WW"
+    ],
+    "diff_range": [
+     -0.7371074197509666,
+     0.6990269619389138
+    ],
+    "order_by_abs_diff": [
+     "YL",
+     "X4",
+     "EJ",
+     "CH",
+     "2A",
+     "KK",
+     "VP",
+     "G9",
+     "HC",
+     "Y6",
+     "XK",
+     "WW",
+     "V1",
+     "M7",
+     "J4"
+    ],
+    "YL_rank_by_abs_diff_1_is_closest_to_0": 1,
+    "least_by_obs": "WW",
+    "least_by_diff": "J4",
+    "closest_to_0_by_diff": "YL",
+    "n_obs_ci_above_0_sites_ge8_patients": [
+     5,
+     12
+    ]
+   }
+  },
+  "method": "stratified patient-cluster bootstrap: patients drawn with replacement within every one of the 27 sites (site sizes in patients fixed), B = 2,000, default_rng(20261205); per replicate the site's observed mean, its grade mix and the grade-specific means of all other sites are recomputed (primary); 'fixed_reference' keeps the other-site grade means at their observed values (sensitivity)."
+ },
+ "P2_yl_test": {
+  "RetNet": {
+   "slide": {
+    "n_yl": 42,
+    "n_other": 384,
+    "mean_yl": 0.2619047619047619,
+    "mean_other": 0.8984375,
+    "U": 5353.5,
+    "p": 0.00019782293436838752
+   },
+   "patient": {
+    "n_yl": 25,
+    "n_other": 355,
+    "mean_yl": 0.19666666666666668,
+    "mean_other": 0.9334428794992174,
+    "U": 2623.5,
+    "p": 0.0004073054931623753
+   }
+  },
+  "ABMIL": {
+   "slide": {
+    "n_yl": 42,
+    "n_other": 384,
+    "mean_yl": -0.14285714285714285,
+    "mean_other": 0.17447916666666666,
+    "U": 6671.5,
+    "p": 0.051190210147162844
+   },
+   "patient": {
+    "n_yl": 25,
+    "n_other": 355,
+    "mean_yl": -0.24,
+    "mean_other": 0.21220657276995303,
+    "U": 3288.5,
+    "p": 0.02253579178254356
+   }
+  },
+  "test": "scipy.stats.mannwhitneyu(YL, all other cancer units), defaults (two-sided, continuity correction, method 'auto'), as ia02/R1"
+ },
+ "P3a": {
+  "RetNet": {
+   "1": {
+    "n": 42,
+    "n_patients": 38,
+    "mse": 1.2619047619047619,
+    "over": 35,
+    "exact": 7,
+    "under": 0
+   },
+   "2": {
+    "n": 120,
+    "n_patients": 117,
+    "mse": 1.3833333333333333,
+    "over": 86,
+    "exact": 25,
+    "under": 9
+   },
+   "3": {
+    "n": 89,
+    "n_patients": 86,
+    "mse": 1.303370786516854,
+    "over": 72,
+    "exact": 8,
+    "under": 9
+   },
+   "4": {
+    "n": 61,
+    "n_patients": 46,
+    "mse": 0.5901639344262295,
+    "over": 41,
+    "exact": 15,
+    "under": 5
+   },
+   "5": {
+    "n": 114,
+    "n_patients": 93,
+    "mse": -0.13157894736842105,
+    "over": 0,
+    "exact": 101,
+    "under": 13
+   }
+  },
+  "ABMIL": {
+   "1": {
+    "n": 42,
+    "n_patients": 38,
+    "mse": 0.38095238095238093,
+    "over": 16,
+    "exact": 23,
+    "under": 3
+   },
+   "2": {
+    "n": 120,
+    "n_patients": 117,
+    "mse": 0.36666666666666664,
+    "over": 49,
+    "exact": 38,
+    "under": 33
+   },
+   "3": {
+    "n": 89,
+    "n_patients": 86,
+    "mse": 0.449438202247191,
+    "over": 46,
+    "exact": 26,
+    "under": 17
+   },
+   "4": {
+    "n": 61,
+    "n_patients": 46,
+    "mse": 0.04918032786885246,
+    "over": 24,
+    "exact": 21,
+    "under": 16
+   },
+   "5": {
+    "n": 114,
+    "n_patients": 93,
+    "mse": -0.3684210526315789,
+    "over": 0,
+    "exact": 87,
+    "under": 27
+   }
+  }
+ },
+ "P3c": {
+  "RetNet": {
+   "slide_stratified": {
+    "stat": 0.1312515048309055,
+    "p": 0.7465253474652535,
+    "n_perm": 10000,
+    "null_mean": 0.14950535961068687,
+    "null_p95": 0.19495421258073053,
+    "share_of_obs_expected_under_null": 1.1390753942463232,
+    "n_units": 389,
+    "n_sites": 15,
+    "strata": {
+     "1": 36,
+     "2": 111,
+     "3": 82,
+     "4": 57,
+     "5": 103
+    }
+   },
+   "slide_unstratified_seed20261205": {
+    "stat": 0.1312515048309055,
+    "p": 9.999000099990002e-05,
+    "n_perm": 10000,
+    "null_mean": 0.04568202419081959,
+    "null_p95": 0.07695343058163037,
+    "share_of_obs_expected_under_null": 0.3480495271248345,
+    "n_units": 389,
+    "n_sites": 15,
+    "strata": null
+   },
+   "patient_stratified": {
+    "stat": 0.12059903707792777,
+    "p": 0.6732326767323268,
+    "n_perm": 10000,
+    "null_mean": 0.1341001715081672,
+    "null_p95": 0.18100067129512137,
+    "share_of_obs_expected_under_null": 1.1119505989215765,
+    "n_units": 340,
+    "n_sites": 12,
+    "strata": {
+     "1": 31,
+     "2": 107,
+     "3": 79,
+     "4": 40,
+     "5": 83
+    }
+   },
+   "patient_unstratified_seed20261205": {
+    "stat": 0.12059903707792777,
+    "p": 0.0008999100089991,
+    "n_perm": 10000,
+    "null_mean": 0.04235206522260055,
+    "null_p95": 0.07537101738759308,
+    "share_of_obs_expected_under_null": 0.3511807908983039,
+    "n_units": 340,
+    "n_sites": 12,
+    "strata": null
+   },
+   "check_abs_diff_vectorised_stat_vs_r1_loop": 0.0,
+   "verification_label_permutation": {
+    "slide": {
+     "stat": 0.1312515048309055,
+     "p": 0.7502249775022498,
+     "null_mean": 0.1497560324523808,
+     "composition_preserved_in_all_permutations": true
+    },
+    "patient": {
+     "stat": 0.12059903707792777,
+     "p": 0.6757324267573243,
+     "null_mean": 0.13381885330558602,
+     "composition_preserved_in_all_permutations": true
+    }
+   },
+   "r1_unstratified_replay_seed42": {
+    "slide": {
+     "n_sites": 15,
+     "n_units": 389,
+     "stat": 0.1312515048309055,
+     "p": 0.00019998000199980003
+    },
+    "patient": {
+     "n_sites": 12,
+     "n_units": 340,
+     "stat": 0.12059903707792777,
+     "p": 0.0011998800119988001,
+     "sites": [
+      "HC",
+      "EJ",
+      "G9",
+      "KK",
+      "V1",
+      "YL",
+      "J4",
+      "CH",
+      "VP",
+      "2A",
+      "M7",
+      "XK"
+     ]
+    }
+   }
+  },
+  "ABMIL": {
+   "slide_stratified": {
+    "stat": 0.13489642781374825,
+    "p": 0.0018998100189981002,
+    "n_perm": 10000,
+    "null_mean": 0.066848236114586,
+    "null_p95": 0.1017514599081382,
+    "share_of_obs_expected_under_null": 0.49555230778151876,
+    "n_units": 389,
+    "n_sites": 15,
+    "strata": {
+     "1": 36,
+     "2": 111,
+     "3": 82,
+     "4": 57,
+     "5": 103
+    }
+   },
+   "slide_unstratified_seed20261205": {
+    "stat": 0.13489642781374825,
+    "p": 9.999000099990002e-05,
+    "n_perm": 10000,
+    "null_mean": 0.04077720137442876,
+    "null_p95": 0.06868834054103448,
+    "share_of_obs_expected_under_null": 0.3022852571806417,
+    "n_units": 389,
+    "n_sites": 15,
+    "strata": null
+   },
+   "patient_stratified": {
+    "stat": 0.13649508308490677,
+    "p": 0.0012998700129987,
+    "n_perm": 10000,
+    "null_mean": 0.061204996182663264,
+    "null_p95": 0.09759811827615492,
+    "share_of_obs_expected_under_null": 0.44840440255705544,
+    "n_units": 340,
+    "n_sites": 12,
+    "strata": {
+     "1": 31,
+     "2": 107,
+     "3": 79,
+     "4": 40,
+     "5": 83
+    }
+   },
+   "patient_unstratified_seed20261205": {
+    "stat": 0.13649508308490677,
+    "p": 9.999000099990002e-05,
+    "n_perm": 10000,
+    "null_mean": 0.03742951688651843,
+    "null_p95": 0.0658868915606183,
+    "share_of_obs_expected_under_null": 0.2742187926522994,
+    "n_units": 340,
+    "n_sites": 12,
+    "strata": null
+   },
+   "check_abs_diff_vectorised_stat_vs_r1_loop": 2.7755575615628914e-17,
+   "verification_label_permutation": {
+    "slide": {
+     "stat": 0.13489642781374822,
+     "p": 0.0025997400259974,
+     "null_mean": 0.06691132311856796,
+     "composition_preserved_in_all_permutations": true
+    },
+    "patient": {
+     "stat": 0.1364950830849068,
+     "p": 0.000999900009999,
+     "null_mean": 0.0611422108626969,
+     "composition_preserved_in_all_permutations": true
+    }
+   }
+  },
+  "analysed_sets": {
+   "slide": {
+    "sites": [
+     "HC",
+     "EJ",
+     "G9",
+     "YL",
+     "KK",
+     "V1",
+     "J4",
+     "CH",
+     "VP",
+     "X4",
+     "Y6",
+     "2A",
+     "M7",
+     "WW",
+     "XK"
+    ],
+    "n_units": 389
+   },
+   "patient": {
+    "sites": [
+     "HC",
+     "EJ",
+     "G9",
+     "KK",
+     "V1",
+     "YL",
+     "J4",
+     "CH",
+     "VP",
+     "2A",
+     "M7",
+     "XK"
+    ],
+    "n_units": 340
+   },
+   "stratum_slide": "true ISUP grade of the slide",
+   "stratum_patient": "reference grade of the patient"
+  }
+ },
+ "P3d": {
+  "per_grade": {
+   "1": {
+    "yl_n": 0,
+    "yl_over": 0,
+    "yl_exact": 0,
+    "yl_under": 0,
+    "yl_mse": null,
+    "yl_patients": 0,
+    "other_n": 42,
+    "other_over": 35,
+    "other_exact": 7,
+    "other_under": 0,
+    "other_mse": 1.2619047619047619
+   },
+   "2": {
+    "yl_n": 0,
+    "yl_over": 0,
+    "yl_exact": 0,
+    "yl_under": 0,
+    "yl_mse": null,
+    "yl_patients": 0,
+    "other_n": 120,
+    "other_over": 86,
+    "other_exact": 25,
+    "other_under": 9,
+    "other_mse": 1.3833333333333333
+   },
+   "3": {
+    "yl_n": 5,
+    "yl_over": 5,
+    "yl_exact": 0,
+    "yl_under": 0,
+    "yl_mse": 2.0,
+    "yl_patients": 2,
+    "other_n": 84,
+    "other_over": 67,
+    "other_exact": 8,
+    "other_under": 9,
+    "other_mse": 1.2619047619047619
+   },
+   "4": {
+    "yl_n": 6,
+    "yl_over": 5,
+    "yl_exact": 1,
+    "yl_under": 0,
+    "yl_mse": 0.8333333333333334,
+    "yl_patients": 3,
+    "other_n": 55,
+    "other_over": 36,
+    "other_exact": 14,
+    "other_under": 5,
+    "other_mse": 0.5636363636363636
+   },
+   "5": {
+    "yl_n": 31,
+    "yl_over": 0,
+    "yl_exact": 27,
+    "yl_under": 4,
+    "yl_mse": -0.12903225806451613,
+    "yl_patients": 20,
+    "other_n": 83,
+    "other_over": 0,
+    "other_exact": 74,
+    "other_under": 9,
+    "other_mse": -0.13253012048192772
+   }
+  },
+  "yl_grades_below5": [
+   3,
+   4
+  ],
+  "yl_below5_n": 11,
+  "yl_below5_over": 10,
+  "yl_below5_over_share": 0.9090909090909091,
+  "yl_below5_patients": 5,
+  "yl_below5_over_patients": 5,
+  "other_same_grades_n": 139,
+  "other_same_grades_over": 103,
+  "other_same_grades_over_share": 0.7410071942446043,
+  "other_same_grades_patients": 127,
+  "yl_expected_over_at_other_sites_grade_rates": 7.915367965367965,
+  "yl_expected_over_share_at_other_sites_grade_rates": 0.7195789059425423,
+  "yl_n": 42,
+  "yl_patients": 25,
+  "other_n": 384,
+  "note": "other = the 26 other sites (384 slides); 'same grades' = the grades YL has below ISUP 5; RetNet, rule R2"
+ },
+ "P3e": {
+  "RetNet": {
+   "raw_vs_share5": {
+    "rho": -0.4946268330855312,
+    "p": 0.060876947660156104
+   },
+   "adjusted_vs_share5": {
+    "rho": 0.26165042619741874,
+    "p": 0.34618826696424565
+   },
+   "n_sites": 15
+  },
+  "ABMIL": {
+   "raw_vs_share5": {
+    "rho": 0.032258271722969425,
+    "p": 0.9091382619615933
+   },
+   "adjusted_vs_share5": {
+    "rho": 0.2580661737837554,
+    "p": 0.35307426496528094
+   },
+   "n_sites": 15
+  }
+ },
+ "extras": {
+  "spearman_site_values_RetNet_vs_ABMIL": {
+   "raw": 0.5857142857142856,
+   "adjusted": 0.7428571428571428,
+   "r1_01_stored_raw": 0.5857142857142856
+  }
+ },
+ "runtime_s": 50.432491302490234,
+ "r1_wording_quotes": {
+  "L41": {
+   "line": 41,
+   "latex": "over-graded cancer slides at all 15 analysed sites (mean signed error $+0.84$ grades)",
+   "text": "over-graded cancer slides at all 15 analysed sites (mean signed error +0.84 grades)"
+  },
+  "L42": {
+   "line": 42,
+   "latex": "External evaluations should report several test-set compositions, decision rules and per-site bias",
+   "text": "External evaluations should report several test-set compositions, decision rules and per-site bias"
+  },
+  "L76": {
+   "line": 76,
+   "latex": "QWK is 0.517 (95\\% CI 0.455--0.572) on cancer slides only",
+   "text": "QWK is 0.517 (95% CI 0.455-0.572) on cancer slides only"
+  },
+  "L78a": {
+   "line": 78,
+   "latex": "The bias is present at every site with at least eight slides and varies between sites (permutation $p = 0.0002$)",
+   "text": "The bias is present at every site with at least eight slides and varies between sites (permutation p = 0.0002)"
+  },
+  "L78b": {
+   "line": 78,
+   "latex": "the site with a negative kappa (YL, $n = 42$) is the least biased of the 15 analysed sites ($+0.26$), and its kappa reflects homogeneous labels",
+   "text": "the site with a negative kappa (YL, n = 42) is the least biased of the 15 analysed sites (+0.26), and its kappa reflects homogeneous labels"
+  },
+  "L339": {
+   "line": 339,
+   "latex": "It conditions on the trained models and therefore reflects test-sampling variability only.",
+   "text": "It conditions on the trained models and therefore reflects test-sampling variability only."
+  },
+  "L395a": {
+   "line": 395,
+   "latex": "Site-level analyses use the mean signed error (predicted minus reference grade) with a percentile bootstrap interval ($B = 2{,}000$ slide resamples within the site)",
+   "text": "Site-level analyses use the mean signed error (predicted minus reference grade) with a percentile bootstrap interval (B = 2,000 slide resamples within the site)"
+  },
+  "L395b": {
+   "line": 395,
+   "latex": "site heterogeneity is tested by permuting the slide-weighted between-site variance of the signed error (10,000 permutations)",
+   "text": "site heterogeneity is tested by permuting the slide-weighted between-site variance of the signed error (10,000 permutations)"
+  },
+  "L691": {
+   "line": 691,
+   "latex": "Brackets give slide-bootstrap 95\\% CIs",
+   "text": "Brackets give slide-bootstrap 95% CIs"
+  },
+  "L943a": {
+   "line": 943,
+   "latex": "Over-grading is present at all 15 sites",
+   "text": "Over-grading is present at all 15 sites"
+  },
+  "L943b": {
+   "line": 943,
+   "latex": "and its 95\\% CI excludes zero at 12 of them",
+   "text": "and its 95% CI excludes zero at 12 of them"
+  },
+  "L943c": {
+   "line": 943,
+   "latex": "Its size differs between sites (permutation test of the between-site variance, $p = 0.0002$",
+   "text": "Its size differs between sites (permutation test of the between-site variance, p = 0.0002"
+  },
+  "L943d": {
+   "line": 943,
+   "latex": "with patients as the unit, over the 12 sites with at least eight patients, the permutation $p$ is 0.0012",
+   "text": "with patients as the unit, over the 12 sites with at least eight patients, the permutation p is 0.0012"
+  },
+  "L943e": {
+   "line": 943,
+   "latex": "The failure is therefore spread across sites rather than concentrated in a few of them.",
+   "text": "The failure is therefore spread across sites rather than concentrated in a few of them."
+  },
+  "L945a": {
+   "line": 945,
+   "latex": "although YL has the smallest bias of the 15 analysed sites ($+0.26$ against $+0.90$ for the other cancer slides; Mann--Whitney $p = 0.0002$)",
+   "text": "although YL has the smallest bias of the 15 analysed sites (+0.26 against +0.90 for the other cancer slides; Mann-Whitney p = 0.0002)"
+  },
+  "L945b": {
+   "line": 945,
+   "latex": "(that site YL accounts for much of the gap and that the model grades well at site HI) are not supported by these data and have been removed",
+   "text": "(that site YL accounts for much of the gap and that the model grades well at site HI) are not supported by these data and have been removed"
+  },
+  "L947a": {
+   "line": 947,
+   "latex": "the site means correlate with those of RetNet",
+   "text": "the site means correlate with those of RetNet"
+  },
+  "L947b": {
+   "line": 947,
+   "latex": "and the bias differs between sites",
+   "text": "and the bias differs between sites"
+  },
+  "L947c": {
+   "line": 947,
+   "latex": "For ABMIL and SpatialAdd, whose overall bias is small",
+   "text": "For ABMIL and SpatialAdd, whose overall bias is small"
+  },
+  "L951": {
+   "line": 951,
+   "latex": "the signed error is heterogeneous (permutation test of the slide-weighted between-site variance, $p = 0.0002$",
+   "text": "the signed error is heterogeneous (permutation test of the slide-weighted between-site variance, p = 0.0002"
+  },
+  "L986": {
+   "line": 986,
+   "latex": "Bars are percentile bootstrap 95\\% CIs over the slides of each row (2,000 resamples)",
+   "text": "Bars are percentile bootstrap 95% CIs over the slides of each row (2,000 resamples)"
+  },
+  "L1127": {
+   "line": 1127,
+   "latex": "a systematic over-grading (mean signed error $+0.84$ ISUP grades) that was present at every site with at least eight slides",
+   "text": "a systematic over-grading (mean signed error +0.84 ISUP grades) that was present at every site with at least eight slides"
+  },
+  "L1169a": {
+   "line": 1169,
+   "latex": "It differs between the 15 sites with at least eight cancer slides (389 slides; permutation $p = 0.0002$), but it is positive at all 15 of them",
+   "text": "It differs between the 15 sites with at least eight cancer slides (389 slides; permutation p = 0.0002), but it is positive at all 15 of them"
+  },
+  "L1169b": {
+   "line": 1169,
+   "latex": "with patients as the unit, the between-site difference remains (12 sites with at least eight patients, permutation $p = 0.0012$)",
+   "text": "with patients as the unit, the between-site difference remains (12 sites with at least eight patients, permutation p = 0.0012)"
+  },
+  "L1169c": {
+   "line": 1169,
+   "latex": "Over-grading is therefore pervasive, and its size depends on the site.",
+   "text": "Over-grading is therefore pervasive, and its size depends on the site."
+  },
+  "L1169d": {
+   "line": 1169,
+   "latex": "is the least biased of these sites",
+   "text": "is the least biased of these sites"
+  },
+  "L1169e": {
+   "line": 1169,
+   "latex": "reflects label homogeneity rather than poor grading",
+   "text": "reflects label homogeneity rather than poor grading"
+  },
+  "L1206": {
+   "line": 1206,
+   "latex": "its distribution over sites (pervasive, with a site-dependent size)",
+   "text": "its distribution over sites (pervasive, with a site-dependent size)"
+  },
+  "L1228": {
+   "line": 1228,
+   "latex": "They are replaced by the bias analysis in Section",
+   "text": "They are replaced by the bias analysis in Section"
+  },
+  "L1250": {
+   "line": 1250,
+   "latex": "Site-level conclusions are restricted to the 15 sites with at least eight cancer slides",
+   "text": "Site-level conclusions are restricted to the 15 sites with at least eight cancer slides"
+  },
+  "L1261": {
+   "line": 1261,
+   "latex": "because the transfer failure is a systematic over-grading whose size depends on the site, methods that correct ordinal bias at a new site, such as light-weight per-site adaptation",
+   "text": "because the transfer failure is a systematic over-grading whose size depends on the site, methods that correct ordinal bias at a new site, such as light-weight per-site adaptation"
+  },
+  "L1268": {
+   "line": 1268,
+   "latex": "that was present at every site with at least eight slides",
+   "text": "that was present at every site with at least eight slides"
+  },
+  "L1270": {
+   "line": 1270,
+   "latex": "and per-site signed error",
+   "text": "and per-site signed error"
+  }
+ }
+}

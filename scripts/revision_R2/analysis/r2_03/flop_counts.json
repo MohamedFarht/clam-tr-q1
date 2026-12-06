@@ -1,0 +1,920 @@
+{
+ "notebook": "R2_03_flop_counts",
+ "utc": "2026-12-05T17:55:18Z",
+ "versions": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cpu",
+  "timm": "1.0.31",
+  "fvcore": "0.1.5.post20221221",
+  "numpy": "2.4.6",
+  "device": "cpu"
+ },
+ "convention": "fvcore.nn.FlopCountAnalysis: one fused multiply-add counts as one FLOP (the counts are multiply-accumulate operations); only operators with an fvcore handler are counted (linear, matmul / bmm / einsum, convolution, normalisation layers, interpolation); operators without a handler are listed as unsupported and shape / indexing operators are skipped, both with their call counts",
+ "seed": 0,
+ "encoders": {
+  "UNI": {
+   "params": 303350784,
+   "params_expected": 303350784,
+   "input_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "output_shape": [
+    1,
+    1024
+   ],
+   "flops_per_patch": 61603111936,
+   "flops_per_patch_timm_default_fused_attention": 59695571968,
+   "attention_modules_switched_to_unfused": 24,
+   "max_abs_output_diff_fused_vs_unfused": 1.1920928955078125e-07,
+   "unfused": {
+    "flops": 61603111936,
+    "by_operator": {
+     "conv": 154140672,
+     "layer_norm": 49423360,
+     "linear": 59492007936,
+     "matmul": 1907539968
+    },
+    "unsupported": {
+     "aten::add": 49,
+     "aten::gelu": 24,
+     "aten::mul": 72,
+     "aten::softmax": 24
+    },
+    "skipped": {
+     "aten::Int": 99,
+     "aten::cat": 1,
+     "aten::dropout": 98,
+     "aten::expand": 1,
+     "aten::permute": 25,
+     "aten::reshape": 48,
+     "aten::select": 1,
+     "aten::size": 51,
+     "aten::slice": 1,
+     "aten::transpose": 48,
+     "aten::unbind": 24,
+     "aten::view": 1
+    },
+    "counted_operator_calls": {
+     "aten::_convolution": 1,
+     "aten::layer_norm": 49,
+     "aten::linear": 96,
+     "aten::matmul": 48
+    },
+    "skipped_list_available": true
+   },
+   "timm_default": {
+    "flops": 59695571968,
+    "by_operator": {
+     "conv": 154140672,
+     "layer_norm": 49423360,
+     "linear": 59492007936
+    },
+    "unsupported": {
+     "aten::add": 49,
+     "aten::gelu": 24,
+     "aten::mul": 48,
+     "aten::scaled_dot_product_attention": 24
+    },
+    "skipped": {
+     "aten::Int": 99,
+     "aten::cat": 1,
+     "aten::dropout": 74,
+     "aten::expand": 1,
+     "aten::permute": 25,
+     "aten::reshape": 48,
+     "aten::select": 1,
+     "aten::size": 51,
+     "aten::slice": 1,
+     "aten::transpose": 24,
+     "aten::unbind": 24,
+     "aten::view": 1
+    },
+    "counted_operator_calls": {
+     "aten::_convolution": 1,
+     "aten::layer_norm": 49,
+     "aten::linear": 96
+    },
+    "skipped_list_available": true
+   },
+   "constructor": "timm.create_model(\"vit_large_patch16_224\", img_size=224, patch_size=16, init_values=1e-5, num_classes=0, dynamic_img_size=True); UNIv1Encoder, CLAM-master/final-code/09-nca-revision/tools/make_nb06_benchmark.py L250 (class from CLAM-master/final-code/01-data-preparation/UNI_Feature_Extraction.ipynb cell 6, call at line 157 of the cell, embedded at L30); weights not loaded"
+  },
+  "UNI2-h": {
+   "params": 681394176,
+   "params_expected": 681394176,
+   "input_shape": [
+    1,
+    3,
+    224,
+    224
+   ],
+   "output_shape": [
+    1,
+    1536
+   ],
+   "flops_per_patch": 185569955328,
+   "flops_per_patch_timm_default_fused_attention": 180392406528,
+   "attention_modules_switched_to_unfused": 24,
+   "max_abs_output_diff_fused_vs_unfused": 3.14321368932724e-09,
+   "unfused": {
+    "flops": 185569955328,
+    "by_operator": {
+     "conv": 231211008,
+     "layer_norm": 99724800,
+     "linear": 180061470720,
+     "matmul": 5177548800
+    },
+    "unsupported": {
+     "aten::add": 49,
+     "aten::mul": 96,
+     "aten::silu": 24,
+     "aten::softmax": 24
+    },
+    "skipped": {
+     "aten::Int": 100,
+     "aten::cat": 1,
+     "aten::chunk": 24,
+     "aten::dropout": 98,
+     "aten::expand": 2,
+     "aten::permute": 25,
+     "aten::reshape": 48,
+     "aten::select": 1,
+     "aten::size": 52,
+     "aten::slice": 1,
+     "aten::transpose": 48,
+     "aten::unbind": 24,
+     "aten::view": 1
+    },
+    "counted_operator_calls": {
+     "aten::_convolution": 1,
+     "aten::layer_norm": 49,
+     "aten::linear": 96,
+     "aten::matmul": 48
+    },
+    "skipped_list_available": true
+   },
+   "timm_default": {
+    "flops": 180392406528,
+    "by_operator": {
+     "conv": 231211008,
+     "layer_norm": 99724800,
+     "linear": 180061470720
+    },
+    "unsupported": {
+     "aten::add": 49,
+     "aten::mul": 72,
+     "aten::scaled_dot_product_attention": 24,
+     "aten::silu": 24
+    },
+    "skipped": {
+     "aten::Int": 100,
+     "aten::cat": 1,
+     "aten::chunk": 24,
+     "aten::dropout": 74,
+     "aten::expand": 2,
+     "aten::permute": 25,
+     "aten::reshape": 48,
+     "aten::select": 1,
+     "aten::size": 52,
+     "aten::slice": 1,
+     "aten::transpose": 24,
+     "aten::unbind": 24,
+     "aten::view": 1
+    },
+    "counted_operator_calls": {
+     "aten::_convolution": 1,
+     "aten::layer_norm": 49,
+     "aten::linear": 96
+    },
+    "skipped_list_available": true
+   },
+   "constructor": "VisionTransformer(**UNI2H_KWARGS), UNI2H_KWARGS = dict(img_size=224, patch_size=14, depth=24, num_heads=24, init_values=1e-5, embed_dim=1536, mlp_ratio=2.66667 * 2, num_classes=0, no_embed_class=True, mlp_layer=timm.layers.SwiGLUPacked, act_layer=torch.nn.SiLU, reg_tokens=8, dynamic_img_size=True); CLAM-master/final-code/09-nca-revision/tools/make_nb06_benchmark.py L253-L255, used there at L256 with timm.create_model('hf-hub:MahmoodLab/UNI2-h', pretrained=True, ...); weights not loaded"
+  }
+ },
+ "aggregators": {
+  "UNI|ABMIL": {
+   "flops": {
+    "457": 359519488,
+    "538": 423241216,
+    "543": 427174656,
+    "26161": 20580547840,
+    "30054": 23643124224,
+    "43959": 34582020864
+   },
+   "detail_at_median_bag": {
+    "flops": 359519488,
+    "by_operator": {
+     "linear": 359519488
+    },
+    "unsupported": {
+     "aten::div": 1,
+     "aten::mul": 2,
+     "aten::sigmoid": 1,
+     "aten::softmax": 1,
+     "aten::sum": 1,
+     "aten::tanh": 1
+    },
+    "skipped": {
+     "aten::dropout": 3,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::linear": 5
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 3072.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 790791,
+   "input_dim": 1024
+  },
+  "UNI|DualBranch": {
+   "flops": {
+    "457": 359519488,
+    "538": 423241216,
+    "543": 427174656,
+    "26161": 20580547840,
+    "30054": 23643124224,
+    "43959": 34582020864
+   },
+   "detail_at_median_bag": {
+    "flops": 359519488,
+    "by_operator": {
+     "linear": 359519488
+    },
+    "unsupported": {
+     "aten::add": 1,
+     "aten::div": 1,
+     "aten::mean": 1,
+     "aten::mul": 2,
+     "aten::sigmoid": 1,
+     "aten::softmax": 1,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::dropout": 3,
+     "aten::index": 2,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::linear": 5
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 3072.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 790791,
+   "input_dim": 1024
+  },
+  "UNI|SpatialMult": {
+   "flops": {
+    "457": 510514432,
+    "538": 574236160,
+    "543": 578169600,
+    "26161": 20731542784,
+    "30054": 23794119168,
+    "43959": 34733015808
+   },
+   "detail_at_median_bag": {
+    "flops": 510514432,
+    "by_operator": {
+     "linear": 493737216,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 9,
+     "aten::div": 9,
+     "aten::linalg_vector_norm": 8,
+     "aten::mean": 1,
+     "aten::mul": 18,
+     "aten::pow": 8,
+     "aten::sigmoid": 1,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 3,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::linear": 30,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 150998016.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 1839879,
+   "input_dim": 1024
+  },
+  "UNI|SpatialAdd": {
+   "flops": {
+    "457": 510514432,
+    "538": 574236160,
+    "543": 578169600,
+    "26161": 20731542784,
+    "30054": 23794119168,
+    "43959": 34733015808
+   },
+   "detail_at_median_bag": {
+    "flops": 510514432,
+    "by_operator": {
+     "linear": 493737216,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 25,
+     "aten::div": 9,
+     "aten::linalg_vector_norm": 8,
+     "aten::log": 8,
+     "aten::mean": 1,
+     "aten::mul": 10,
+     "aten::pow": 8,
+     "aten::sigmoid": 1,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 3,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::linear": 30,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 150998016.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 1839879,
+   "input_dim": 1024
+  },
+  "UNI|RetNet": {
+   "flops": {
+    "457": 813159680,
+    "538": 876881408,
+    "543": 880814848,
+    "26161": 21034188032,
+    "30054": 24096764416,
+    "43959": 35035661056
+   },
+   "detail_at_median_bag": {
+    "flops": 813159680,
+    "by_operator": {
+     "group_norm": 327680,
+     "layer_norm": 327680,
+     "linear": 795727104,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 3,
+     "aten::div": 1,
+     "aten::gelu": 1,
+     "aten::mean": 1,
+     "aten::mul": 11,
+     "aten::sigmoid": 2,
+     "aten::softmax": 9,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 6,
+     "aten::index": 2,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::group_norm": 1,
+     "aten::layer_norm": 1,
+     "aten::linear": 33,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 453643264.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 4204295,
+   "input_dim": 1024
+  },
+  "UNI|SpatialMultRetNet": {
+   "flops": {
+    "457": 813159680,
+    "538": 876881408,
+    "543": 880814848,
+    "26161": 21034188032,
+    "30054": 24096764416,
+    "43959": 35035661056
+   },
+   "detail_at_median_bag": {
+    "flops": 813159680,
+    "by_operator": {
+     "group_norm": 327680,
+     "layer_norm": 327680,
+     "linear": 795727104,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 11,
+     "aten::div": 9,
+     "aten::gelu": 1,
+     "aten::linalg_vector_norm": 8,
+     "aten::mean": 1,
+     "aten::mul": 19,
+     "aten::pow": 8,
+     "aten::sigmoid": 2,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 6,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::group_norm": 1,
+     "aten::layer_norm": 1,
+     "aten::linear": 33,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 453643264.0,
+    "b_per_patch": 786688.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 4204295,
+   "input_dim": 1024
+  },
+  "UNI2-h|ABMIL": {
+   "flops": {
+    "457": 479319296,
+    "538": 564274688,
+    "543": 569518848,
+    "26161": 27438497024,
+    "30054": 31521600000,
+    "43959": 46105608960
+   },
+   "detail_at_median_bag": {
+    "flops": 564274688,
+    "by_operator": {
+     "linear": 564274688
+    },
+    "unsupported": {
+     "aten::div": 1,
+     "aten::mul": 2,
+     "aten::sigmoid": 1,
+     "aten::softmax": 1,
+     "aten::sum": 1,
+     "aten::tanh": 1
+    },
+    "skipped": {
+     "aten::dropout": 3,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::linear": 5
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 3072.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 1052935,
+   "input_dim": 1536
+  },
+  "UNI2-h|DualBranch": {
+   "flops": {
+    "457": 479319296,
+    "538": 564274688,
+    "543": 569518848,
+    "26161": 27438497024,
+    "30054": 31521600000,
+    "43959": 46105608960
+   },
+   "detail_at_median_bag": {
+    "flops": 564274688,
+    "by_operator": {
+     "linear": 564274688
+    },
+    "unsupported": {
+     "aten::add": 1,
+     "aten::div": 1,
+     "aten::mean": 1,
+     "aten::mul": 2,
+     "aten::sigmoid": 1,
+     "aten::softmax": 1,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::dropout": 3,
+     "aten::index": 2,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::linear": 5
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 3072.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 1052935,
+   "input_dim": 1536
+  },
+  "UNI2-h|SpatialMult": {
+   "flops": {
+    "457": 630314240,
+    "538": 715269632,
+    "543": 720513792,
+    "26161": 27589491968,
+    "30054": 31672594944,
+    "43959": 46256603904
+   },
+   "detail_at_median_bag": {
+    "flops": 715269632,
+    "by_operator": {
+     "linear": 698492416,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 9,
+     "aten::div": 9,
+     "aten::linalg_vector_norm": 8,
+     "aten::mean": 1,
+     "aten::mul": 18,
+     "aten::pow": 8,
+     "aten::sigmoid": 1,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 3,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::linear": 30,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 150998016.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 2102023,
+   "input_dim": 1536
+  },
+  "UNI2-h|SpatialAdd": {
+   "flops": {
+    "457": 630314240,
+    "538": 715269632,
+    "543": 720513792,
+    "26161": 27589491968,
+    "30054": 31672594944,
+    "43959": 46256603904
+   },
+   "detail_at_median_bag": {
+    "flops": 715269632,
+    "by_operator": {
+     "linear": 698492416,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 25,
+     "aten::div": 9,
+     "aten::linalg_vector_norm": 8,
+     "aten::log": 8,
+     "aten::mean": 1,
+     "aten::mul": 10,
+     "aten::pow": 8,
+     "aten::sigmoid": 1,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 3,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::linear": 30,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 150998016.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 2102023,
+   "input_dim": 1536
+  },
+  "UNI2-h|RetNet": {
+   "flops": {
+    "457": 932959488,
+    "538": 1017914880,
+    "543": 1023159040,
+    "26161": 27892137216,
+    "30054": 31975240192,
+    "43959": 46559249152
+   },
+   "detail_at_median_bag": {
+    "flops": 1017914880,
+    "by_operator": {
+     "group_norm": 327680,
+     "layer_norm": 327680,
+     "linear": 1000482304,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 3,
+     "aten::div": 1,
+     "aten::gelu": 1,
+     "aten::mean": 1,
+     "aten::mul": 11,
+     "aten::sigmoid": 2,
+     "aten::softmax": 9,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 6,
+     "aten::index": 2,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 1
+    },
+    "counted_operator_calls": {
+     "aten::group_norm": 1,
+     "aten::layer_norm": 1,
+     "aten::linear": 33,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 453643264.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 4466439,
+   "input_dim": 1536
+  },
+  "UNI2-h|SpatialMultRetNet": {
+   "flops": {
+    "457": 932959488,
+    "538": 1017914880,
+    "543": 1023159040,
+    "26161": 27892137216,
+    "30054": 31975240192,
+    "43959": 46559249152
+   },
+   "detail_at_median_bag": {
+    "flops": 1017914880,
+    "by_operator": {
+     "group_norm": 327680,
+     "layer_norm": 327680,
+     "linear": 1000482304,
+     "matmul": 16777216
+    },
+    "unsupported": {
+     "aten::add": 11,
+     "aten::div": 9,
+     "aten::gelu": 1,
+     "aten::linalg_vector_norm": 8,
+     "aten::mean": 1,
+     "aten::mul": 19,
+     "aten::pow": 8,
+     "aten::sigmoid": 2,
+     "aten::softmax": 9,
+     "aten::sub": 8,
+     "aten::sum": 1,
+     "aten::tanh": 1,
+     "aten::topk": 1
+    },
+    "skipped": {
+     "aten::cat": 1,
+     "aten::dropout": 6,
+     "aten::index": 3,
+     "aten::max": 8,
+     "aten::relu": 1,
+     "aten::squeeze": 1,
+     "aten::to": 8,
+     "aten::transpose": 8,
+     "aten::unsqueeze": 17
+    },
+    "counted_operator_calls": {
+     "aten::group_norm": 1,
+     "aten::layer_norm": 1,
+     "aten::linear": 33,
+     "aten::matmul": 16
+    },
+    "skipped_list_available": true
+   },
+   "affine": {
+    "a_constant": 453643264.0,
+    "b_per_patch": 1048832.0,
+    "max_abs_deviation_at_other_sizes": 0.0
+   },
+   "params": 4466439,
+   "input_dim": 1536
+  }
+ },
+ "bag_sizes": [
+  {
+   "label": "PANDA median bag, UNI v1 features (Table tab:confounds)",
+   "n": 457
+  },
+  {
+   "label": "PANDA median bag, UNI2-h provider features (Table tab:confounds)",
+   "n": 538
+  },
+  {
+   "label": "cost benchmark, PANDA 50-slide median, UNI2-h (Table tab:cost)",
+   "n": 543
+  },
+  {
+   "label": "cost benchmark, 20 largest TCGA-PRAD bags, smallest (Section 2.9)",
+   "n": 26161
+  },
+  {
+   "label": "cost benchmark, 20 largest TCGA-PRAD bags, median (Table tab:cost)",
+   "n": 30054
+  },
+  {
+   "label": "cost benchmark, 20 largest TCGA-PRAD bags, largest (Section 2.9)",
+   "n": 43959
+  }
+ ],
+ "bags_from_manuscript": {
+  "panda_cohort_median_uni_v1": 457,
+  "panda_cohort_median_uni2h": 538,
+  "panda_benchmark_median_uni_v1": 450.5,
+  "panda_benchmark_median_uni2h": 543,
+  "tcga_benchmark_median": 30054,
+  "tcga_benchmark_min": 26161,
+  "tcga_benchmark_max": 43959
+ },
+ "median_bag": {
+  "UNI": 457,
+  "UNI2-h": 538
+ },
+ "derived_per_panda_slide": {
+  "UNI": {
+   "median_bag": 457,
+   "encoder_flops_all_patches": 28152622154752,
+   "total_per_slide": {
+    "ABMIL": 28152981674240,
+    "DualBranch": 28152981674240,
+    "SpatialMult": 28153132669184,
+    "SpatialAdd": 28153132669184,
+    "RetNet": 28153435314432,
+    "SpatialMultRetNet": 28153435314432
+   },
+   "aggregator_share_max": 2.888314235610027e-05
+  },
+  "UNI2-h": {
+   "median_bag": 538,
+   "encoder_flops_all_patches": 99836635966464,
+   "total_per_slide": {
+    "ABMIL": 99837200241152,
+    "DualBranch": 99837200241152,
+    "SpatialMult": 99837351236096,
+    "SpatialAdd": 99837351236096,
+    "RetNet": 99837653881344,
+    "SpatialMultRetNet": 99837653881344
+   },
+   "aggregator_share_max": 1.0195701125046279e-05
+  }
+ },
+ "derived_formula": "FLOPs per PANDA slide (encode all patches + aggregate) = N x F_encoder + F_aggregator(N); F_encoder = FLOPs of one 224 x 224 patch (primary count, attention products included); N = median PANDA bag of the encoder features (UNI v1: 457 patches, our tiling; UNI2-h: 538 patches, provider tiling)",
+ "expected_params": {
+  "encoders": {
+   "UNI": 303350784,
+   "UNI2-h": 681394176
+  },
+  "aggregators": {
+   "UNI": {
+    "ABMIL": 790791,
+    "DualBranch": 790791,
+    "SpatialMult": 1839879,
+    "SpatialAdd": 1839879,
+    "RetNet": 4204295,
+    "SpatialMultRetNet": 4204295
+   },
+   "UNI2-h": {
+    "ABMIL": 1052935,
+    "DualBranch": 1052935,
+    "SpatialMult": 2102023,
+    "SpatialAdd": 2102023,
+    "RetNet": 4466439,
+    "SpatialMultRetNet": 4466439
+   }
+  },
+  "ablation_crosscheck": {
+   "RetNet_UNI_in_K_rows": [
+    4204295,
+    4204295,
+    4204295,
+    4204295
+   ],
+   "SpatialMultRetNet_UNI_in_gamma_rows": [
+    4204295,
+    4204295
+   ]
+  }
+ },
+ "table": "FLOP counts (fvcore; one multiply-add = one FLOP)\n\nEncoders, one 224 x 224 patch (batch 1, fp32, eval)\nencoder     parameters  GFLOPs/patch  timm default*\nUNI        303,350,784        61.603         59.696\nUNI2-h     681,394,176       185.570        180.392\n* timm default path: attention products inside scaled_dot_product_attention are not counted by fvcore\n\nAggregators, one slide (MFLOPs)\nconfiguration       params 1024-d  params 1536-d  1024-d N=457  1536-d N=538  1024-d N=30054  1536-d N=30054\nABMIL                     790,791      1,052,935        359.52        564.27        23643.12        31521.60\nDualBranch                790,791      1,052,935        359.52        564.27        23643.12        31521.60\nSpatialMult             1,839,879      2,102,023        510.51        715.27        23794.12        31672.59\nSpatialAdd              1,839,879      2,102,023        510.51        715.27        23794.12        31672.59\nRetNet                  4,204,295      4,466,439        813.16       1017.91        24096.76        31975.24\nSpatialMultRetNet       4,204,295      4,466,439        813.16       1017.91        24096.76        31975.24\n\nDerived: FLOPs per PANDA slide (encode all patches + aggregate) = N x F_encoder + F_aggregator(N); F_encoder = FLOPs of one 224 x 224 patch (primary count, attention products included); N = median PANDA bag of the encoder features (UNI v1: 457 patches, our tiling; UNI2-h: 538 patches, provider tiling)\nUNI      N = 457: encoding 28.153 TFLOPs; encode + aggregate 28.153 to 28.153 TFLOPs per slide over the six aggregators (aggregator share at most 0.003 %)\nUNI2-h   N = 538: encoding 99.837 TFLOPs; encode + aggregate 99.837 to 99.838 TFLOPs per slide over the six aggregators (aggregator share at most 0.001 %)",
+ "wall_s": 113.0
+}

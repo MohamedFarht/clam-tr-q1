@@ -1,0 +1,6732 @@
+{
+ "meta": {
+  "script": "r2_02_analysis.py",
+  "run": "2026-12-06T00:20:44",
+  "outputs": "G:\\My Drive\\CLAM_TR_Results\\revision_R2\\removed_slides",
+  "reference": "<PROJECT_ROOT>/papers/NCA 2026/revision_R1/analysis/multiseed_tables_final_2026-11-02.json",
+  "decoding": "argmax (paper PANDA rule)",
+  "qwk": "sklearn cohen_kappa_score, weights quadratic, labels 0-5",
+  "arms": {
+   "primary": "each removed slide scored by the fold model whose held-out fold equals its fold label (mirrors cross-validation)",
+   "secondary": "each removed slide scored by the five-fold softmax-average ensemble"
+  },
+  "runtime_s": 10.46
+ },
+ "statement": "QWK on the removed slides alone is low by construction: these slides were removed because their labels and the predictions of the first-place team's models disagreed. The informative value is the QWK on all development slides (stored out-of-fold predictions of the cohort plus the new predictions of the removed slides), compared with the QWK on the cohort.",
+ "n_removed_total": 1488,
+ "removed_by_provider": {
+  "karolinska": 335,
+  "radboud": 1153
+ },
+ "checks": [
+  {
+   "encoder": "UNI2-h",
+   "name": "cohort: every model set covers the same slides, each once",
+   "status": "PASS",
+   "detail": "18 model sets"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "cohort: one label per slide across model sets",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "cohort: stored probabilities finite and normalised (1e-4)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "cohort: stored argmax = argmax of the stored probabilities",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|ABMIL present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|ABMIL = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.936217298125 vs 0.936217298125"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|ABMIL = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|DualBranch present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|DualBranch = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.936710774415 vs 0.936710774415"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|DualBranch = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|RetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|RetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.946616037147 vs 0.946616037147"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|RetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|SpatialAdd present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|SpatialAdd = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.937972771901 vs 0.937972771901"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|SpatialAdd = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|SpatialMult present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|SpatialMult = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.937652806767 vs 0.937652806767"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|SpatialMult = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 42|UNI2-h|SpatialMultRetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 42|UNI2-h|SpatialMultRetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.943815725907 vs 0.943815725907"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 42|UNI2-h|SpatialMultRetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|ABMIL present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|ABMIL = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.934645002498 vs 0.934645002498"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|ABMIL = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|DualBranch present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|DualBranch = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.938875119164 vs 0.938875119164"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|DualBranch = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|RetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|RetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.939245978891 vs 0.939245978891"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|RetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|SpatialAdd present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|SpatialAdd = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.943120615408 vs 0.943120615408"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|SpatialAdd = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|SpatialMult present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|SpatialMult = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.933178219362 vs 0.933178219362"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|SpatialMult = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 43|UNI2-h|SpatialMultRetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 43|UNI2-h|SpatialMultRetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.945397322051 vs 0.945397322051"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 43|UNI2-h|SpatialMultRetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|ABMIL present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|ABMIL = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.937547822109 vs 0.937547822109"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|ABMIL = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|DualBranch present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|DualBranch = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.940565222806 vs 0.940565222806"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|DualBranch = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|RetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|RetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.947020377796 vs 0.947020377796"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|RetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|SpatialAdd present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|SpatialAdd = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.936475309046 vs 0.936475309046"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|SpatialAdd = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|SpatialMult present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|SpatialMult = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.935272124784 vs 0.935272124784"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|SpatialMult = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: 44|UNI2-h|SpatialMultRetNet present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: pooled out-of-fold QWK 44|UNI2-h|SpatialMultRetNet = paper value (1e-09)",
+   "status": "PASS",
+   "detail": "0.942136750406 vs 0.942136750406"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "reference: five fold QWKs 44|UNI2-h|SpatialMultRetNet = paper values (1e-09)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: predictions table present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: both arms present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: same model sets as the cohort table",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: every model set and arm covers the same slides, each once",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: scored slides are removed slides and never cohort slides",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: label, provider and fold label equal removed_slides.csv",
+   "status": "PASS",
+   "detail": "0 rows with slides not in removed_slides.csv"
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: primary arm = the model of the slide's own fold (never another fold model)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: secondary arm = five-fold ensemble",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: probabilities finite and normalised (1e-4)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: pred_argmax = argmax and expected_grade = sum i p_i",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "encoder": "UNI2-h",
+   "name": "removed: the slides not scored are exactly those without provider features",
+   "status": "PASS",
+   "detail": "['3790f55cad63053e956fb73027179707']"
+  }
+ ],
+ "n_checks": 69,
+ "n_failed": 0,
+ "encoders": {
+  "UNI2-h": {
+   "counts": {
+    "n_cohort": 9128,
+    "n_removed_scored": 1487,
+    "n_removed_total": 1488,
+    "not_scored": [
+     "3790f55cad63053e956fb73027179707"
+    ],
+    "model_sets": 18
+   },
+   "per_seed": {
+    "primary": {
+     "ABMIL": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9362172981245229,
+       "qwk_removed": 0.3387831416786744,
+       "qwk_all": 0.8635096392650634,
+       "qwk_all_minus_cohort": -0.07270765885945951,
+       "removed_mean_signed_error_argmax": -0.410221923335575,
+       "removed_mean_signed_error_expected_grade": -0.39346443259384256,
+       "removed_confusion": [
+        [
+         100,
+         17,
+         3,
+         3,
+         6,
+         4
+        ],
+        [
+         27,
+         100,
+         63,
+         18,
+         18,
+         2
+        ],
+        [
+         20,
+         43,
+         46,
+         55,
+         35,
+         11
+        ],
+        [
+         43,
+         46,
+         57,
+         69,
+         126,
+         76
+        ],
+        [
+         35,
+         38,
+         62,
+         34,
+         69,
+         27
+        ],
+        [
+         53,
+         8,
+         28,
+         39,
+         51,
+         55
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9217318759544495,
+         "qwk_removed": 0.3594944866666142,
+         "qwk_all": 0.8886174096605376,
+         "qwk_all_minus_cohort": -0.033114466293911904,
+         "removed_mean_signed_error_argmax": -0.5029940119760479,
+         "removed_mean_signed_error_expected_grade": -0.4953985554158836
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9315710295968036,
+         "qwk_removed": 0.33311993638017856,
+         "qwk_all": 0.8181936817978148,
+         "qwk_all_minus_cohort": -0.11337734779898878,
+         "removed_mean_signed_error_argmax": -0.383347788378144,
+         "removed_mean_signed_error_expected_grade": -0.363936247838802
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9346450024983602,
+       "qwk_removed": 0.37021021635976403,
+       "qwk_all": 0.8669981057471358,
+       "qwk_all_minus_cohort": -0.06764689675122448,
+       "removed_mean_signed_error_argmax": -0.3893745796906523,
+       "removed_mean_signed_error_expected_grade": -0.3896810785927947,
+       "removed_confusion": [
+        [
+         106,
+         11,
+         4,
+         4,
+         6,
+         2
+        ],
+        [
+         34,
+         79,
+         70,
+         31,
+         12,
+         2
+        ],
+        [
+         21,
+         40,
+         48,
+         61,
+         26,
+         14
+        ],
+        [
+         44,
+         44,
+         39,
+         124,
+         99,
+         67
+        ],
+        [
+         33,
+         30,
+         45,
+         58,
+         65,
+         34
+        ],
+        [
+         50,
+         10,
+         15,
+         67,
+         28,
+         64
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9192893595364849,
+         "qwk_removed": 0.4167534132910915,
+         "qwk_all": 0.8898104782092593,
+         "qwk_all_minus_cohort": -0.029478881327225648,
+         "removed_mean_signed_error_argmax": -0.46706586826347307,
+         "removed_mean_signed_error_expected_grade": -0.4950004935992077
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9307863559334209,
+         "qwk_removed": 0.3573342728794153,
+         "qwk_all": 0.82298673098179,
+         "qwk_all_minus_cohort": -0.10779962495163087,
+         "removed_mean_signed_error_argmax": -0.3668690372940156,
+         "removed_mean_signed_error_expected_grade": -0.35917224545130133
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.937547822109421,
+       "qwk_removed": 0.3532726899640988,
+       "qwk_all": 0.8668474689629394,
+       "qwk_all_minus_cohort": -0.0707003531464816,
+       "removed_mean_signed_error_argmax": -0.43644922663080027,
+       "removed_mean_signed_error_expected_grade": -0.4442269258052531,
+       "removed_confusion": [
+        [
+         103,
+         13,
+         4,
+         3,
+         5,
+         5
+        ],
+        [
+         29,
+         77,
+         87,
+         20,
+         13,
+         2
+        ],
+        [
+         22,
+         37,
+         69,
+         43,
+         31,
+         8
+        ],
+        [
+         45,
+         45,
+         51,
+         103,
+         110,
+         63
+        ],
+        [
+         39,
+         32,
+         59,
+         35,
+         72,
+         28
+        ],
+        [
+         46,
+         7,
+         33,
+         51,
+         41,
+         56
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9229074821112931,
+         "qwk_removed": 0.4063676527444644,
+         "qwk_all": 0.8910339563540199,
+         "qwk_all_minus_cohort": -0.0318735257572732,
+         "removed_mean_signed_error_argmax": -0.4940119760479042,
+         "removed_mean_signed_error_expected_grade": -0.5280672651086792
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9332440453588501,
+         "qwk_removed": 0.33821707011630353,
+         "qwk_all": 0.8222801758721883,
+         "qwk_all_minus_cohort": -0.11096386948666181,
+         "removed_mean_signed_error_argmax": -0.419774501300954,
+         "removed_mean_signed_error_expected_grade": -0.41994013193938645
+        }
+       }
+      }
+     },
+     "DualBranch": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9367107744149639,
+       "qwk_removed": 0.38574083692042127,
+       "qwk_all": 0.8703630706347727,
+       "qwk_all_minus_cohort": -0.06634770378019117,
+       "removed_mean_signed_error_argmax": -0.39071956960322796,
+       "removed_mean_signed_error_expected_grade": -0.40390102133610994,
+       "removed_confusion": [
+        [
+         101,
+         20,
+         4,
+         2,
+         4,
+         2
+        ],
+        [
+         30,
+         91,
+         65,
+         26,
+         12,
+         4
+        ],
+        [
+         19,
+         30,
+         63,
+         59,
+         24,
+         15
+        ],
+        [
+         45,
+         47,
+         50,
+         112,
+         86,
+         77
+        ],
+        [
+         30,
+         43,
+         50,
+         54,
+         57,
+         31
+        ],
+        [
+         42,
+         14,
+         11,
+         57,
+         40,
+         70
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.919330144531327,
+         "qwk_removed": 0.3661937517367918,
+         "qwk_all": 0.8852741711333396,
+         "qwk_all_minus_cohort": -0.03405597339798738,
+         "removed_mean_signed_error_argmax": -0.6137724550898204,
+         "removed_mean_signed_error_expected_grade": -0.6253522986139047
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.934119738485277,
+         "qwk_removed": 0.3916695278032464,
+         "qwk_all": 0.8320795894302767,
+         "qwk_all_minus_cohort": -0.10204014905500025,
+         "removed_mean_signed_error_argmax": -0.3261058109280139,
+         "removed_mean_signed_error_expected_grade": -0.33975121508217804
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9388751191644016,
+       "qwk_removed": 0.3625490934923479,
+       "qwk_all": 0.8696143857037437,
+       "qwk_all_minus_cohort": -0.06926073346065786,
+       "removed_mean_signed_error_argmax": -0.42434431741761935,
+       "removed_mean_signed_error_expected_grade": -0.42957644264423367,
+       "removed_confusion": [
+        [
+         89,
+         29,
+         1,
+         4,
+         4,
+         6
+        ],
+        [
+         29,
+         108,
+         49,
+         23,
+         16,
+         3
+        ],
+        [
+         20,
+         43,
+         49,
+         58,
+         21,
+         19
+        ],
+        [
+         42,
+         61,
+         41,
+         121,
+         90,
+         62
+        ],
+        [
+         30,
+         39,
+         48,
+         66,
+         57,
+         25
+        ],
+        [
+         40,
+         19,
+         18,
+         53,
+         35,
+         69
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9198780650913626,
+         "qwk_removed": 0.40824884026654973,
+         "qwk_all": 0.8884382825787616,
+         "qwk_all_minus_cohort": -0.031439782512601044,
+         "removed_mean_signed_error_argmax": -0.592814371257485,
+         "removed_mean_signed_error_expected_grade": -0.6176945746033335
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.938234961843978,
+         "qwk_removed": 0.3510108909887647,
+         "qwk_all": 0.8292257245262118,
+         "qwk_all_minus_cohort": -0.10900923731776624,
+         "removed_mean_signed_error_argmax": -0.375542064180399,
+         "removed_mean_signed_error_expected_grade": -0.3750825518598977
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9405652228059317,
+       "qwk_removed": 0.34189849828630914,
+       "qwk_all": 0.8697500727453542,
+       "qwk_all_minus_cohort": -0.07081515006057748,
+       "removed_mean_signed_error_argmax": -0.4613315400134499,
+       "removed_mean_signed_error_expected_grade": -0.4630970582523526,
+       "removed_confusion": [
+        [
+         93,
+         24,
+         4,
+         2,
+         5,
+         5
+        ],
+        [
+         28,
+         78,
+         75,
+         27,
+         18,
+         2
+        ],
+        [
+         21,
+         35,
+         72,
+         57,
+         17,
+         8
+        ],
+        [
+         48,
+         39,
+         51,
+         134,
+         94,
+         51
+        ],
+        [
+         33,
+         27,
+         63,
+         57,
+         65,
+         20
+        ],
+        [
+         44,
+         17,
+         24,
+         61,
+         35,
+         53
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9211157241133417,
+         "qwk_removed": 0.36234656588687264,
+         "qwk_all": 0.8874052568305021,
+         "qwk_all_minus_cohort": -0.03371046728283966,
+         "removed_mean_signed_error_argmax": -0.5808383233532934,
+         "removed_mean_signed_error_expected_grade": -0.5820538126192657
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9410983859553606,
+         "qwk_removed": 0.3362114685851747,
+         "qwk_all": 0.8304024712592296,
+         "qwk_all_minus_cohort": -0.11069591469613094,
+         "removed_mean_signed_error_argmax": -0.42671292281006074,
+         "removed_mean_signed_error_expected_grade": -0.42863777294571853
+        }
+       }
+      }
+     },
+     "SpatialMult": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9376528067674118,
+       "qwk_removed": 0.363221045565168,
+       "qwk_all": 0.8695000832531145,
+       "qwk_all_minus_cohort": -0.06815272351429735,
+       "removed_mean_signed_error_argmax": -0.4176193678547411,
+       "removed_mean_signed_error_expected_grade": -0.40577312295428347,
+       "removed_confusion": [
+        [
+         100,
+         22,
+         3,
+         1,
+         4,
+         3
+        ],
+        [
+         38,
+         63,
+         88,
+         24,
+         13,
+         2
+        ],
+        [
+         23,
+         27,
+         54,
+         76,
+         21,
+         9
+        ],
+        [
+         45,
+         34,
+         64,
+         91,
+         107,
+         76
+        ],
+        [
+         39,
+         33,
+         61,
+         61,
+         43,
+         28
+        ],
+        [
+         39,
+         12,
+         28,
+         50,
+         55,
+         50
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9208969337511466,
+         "qwk_removed": 0.33517894494520717,
+         "qwk_all": 0.8854530245136631,
+         "qwk_all_minus_cohort": -0.03544390923748342,
+         "removed_mean_signed_error_argmax": -0.6976047904191617,
+         "removed_mean_signed_error_expected_grade": -0.6773793082005294
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9343349046145542,
+         "qwk_removed": 0.37186587553064687,
+         "qwk_all": 0.8298213255088409,
+         "qwk_all_minus_cohort": -0.10451357910571324,
+         "removed_mean_signed_error_argmax": -0.33651344319167387,
+         "removed_mean_signed_error_expected_grade": -0.32709448819951664
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9331782193617623,
+       "qwk_removed": 0.3507154805133095,
+       "qwk_all": 0.8642798782156843,
+       "qwk_all_minus_cohort": -0.06889834114607796,
+       "removed_mean_signed_error_argmax": -0.43846671149966376,
+       "removed_mean_signed_error_expected_grade": -0.4271986164045799,
+       "removed_confusion": [
+        [
+         97,
+         23,
+         3,
+         2,
+         3,
+         5
+        ],
+        [
+         24,
+         88,
+         86,
+         11,
+         16,
+         3
+        ],
+        [
+         21,
+         33,
+         60,
+         65,
+         19,
+         12
+        ],
+        [
+         45,
+         34,
+         75,
+         87,
+         112,
+         64
+        ],
+        [
+         33,
+         30,
+         68,
+         50,
+         54,
+         30
+        ],
+        [
+         42,
+         12,
+         35,
+         57,
+         39,
+         49
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9125097638780013,
+         "qwk_removed": 0.36322629845370025,
+         "qwk_all": 0.8814194832942486,
+         "qwk_all_minus_cohort": -0.03109028058375274,
+         "removed_mean_signed_error_argmax": -0.6107784431137725,
+         "removed_mean_signed_error_expected_grade": -0.6264910189654466
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9324826755175964,
+         "qwk_removed": 0.3480322622880335,
+         "qwk_all": 0.8233426481903893,
+         "qwk_all_minus_cohort": -0.10914002732720718,
+         "removed_mean_signed_error_argmax": -0.388551604509974,
+         "removed_mean_signed_error_expected_grade": -0.36946777299145805
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9352721247838223,
+       "qwk_removed": 0.33689868302517967,
+       "qwk_all": 0.8642874997608112,
+       "qwk_all_minus_cohort": -0.07098462502301106,
+       "removed_mean_signed_error_argmax": -0.49831876260928043,
+       "removed_mean_signed_error_expected_grade": -0.4949394453857142,
+       "removed_confusion": [
+        [
+         91,
+         30,
+         3,
+         2,
+         5,
+         2
+        ],
+        [
+         31,
+         98,
+         56,
+         27,
+         16,
+         0
+        ],
+        [
+         19,
+         37,
+         57,
+         72,
+         21,
+         4
+        ],
+        [
+         49,
+         44,
+         51,
+         104,
+         100,
+         69
+        ],
+        [
+         33,
+         44,
+         49,
+         59,
+         57,
+         23
+        ],
+        [
+         41,
+         23,
+         24,
+         70,
+         36,
+         40
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.916902236796203,
+         "qwk_removed": 0.3108504627374572,
+         "qwk_all": 0.879663765222396,
+         "qwk_all_minus_cohort": -0.037238471573807,
+         "removed_mean_signed_error_argmax": -0.6976047904191617,
+         "removed_mean_signed_error_expected_grade": -0.6858317985717826
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.93251488587636,
+         "qwk_removed": 0.3442936280982468,
+         "qwk_all": 0.823844487892094,
+         "qwk_all_minus_cohort": -0.10867039798426603,
+         "removed_mean_signed_error_argmax": -0.4405897658282741,
+         "removed_mean_signed_error_expected_grade": -0.4396419206986831
+        }
+       }
+      }
+     },
+     "SpatialAdd": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9379727719009613,
+       "qwk_removed": 0.3664466820625263,
+       "qwk_all": 0.8708877881944288,
+       "qwk_all_minus_cohort": -0.06708498370653249,
+       "removed_mean_signed_error_argmax": -0.4034969737726967,
+       "removed_mean_signed_error_expected_grade": -0.40430034728269215,
+       "removed_confusion": [
+        [
+         92,
+         26,
+         4,
+         3,
+         8,
+         0
+        ],
+        [
+         22,
+         87,
+         83,
+         22,
+         11,
+         3
+        ],
+        [
+         20,
+         32,
+         56,
+         69,
+         20,
+         13
+        ],
+        [
+         42,
+         51,
+         59,
+         92,
+         98,
+         75
+        ],
+        [
+         27,
+         42,
+         56,
+         57,
+         61,
+         22
+        ],
+        [
+         37,
+         15,
+         25,
+         56,
+         49,
+         52
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9134323584885393,
+         "qwk_removed": 0.3494982940790242,
+         "qwk_all": 0.8802334772966358,
+         "qwk_all_minus_cohort": -0.033198881191903507,
+         "removed_mean_signed_error_argmax": -0.6616766467065869,
+         "removed_mean_signed_error_expected_grade": -0.6716621484667313
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9408755073514944,
+         "qwk_removed": 0.3721436715467019,
+         "qwk_all": 0.8364470970250067,
+         "qwk_all_minus_cohort": -0.10442841032648764,
+         "removed_mean_signed_error_argmax": -0.32870771899392887,
+         "removed_mean_signed_error_expected_grade": -0.32685122187465304
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9431206154076511,
+       "qwk_removed": 0.35718477749453803,
+       "qwk_all": 0.8726789264309696,
+       "qwk_all_minus_cohort": -0.07044168897668157,
+       "removed_mean_signed_error_argmax": -0.36516476126429054,
+       "removed_mean_signed_error_expected_grade": -0.36266513992506577,
+       "removed_confusion": [
+        [
+         100,
+         17,
+         5,
+         4,
+         4,
+         3
+        ],
+        [
+         30,
+         82,
+         67,
+         34,
+         11,
+         4
+        ],
+        [
+         18,
+         34,
+         48,
+         75,
+         21,
+         14
+        ],
+        [
+         47,
+         35,
+         68,
+         84,
+         80,
+         103
+        ],
+        [
+         33,
+         25,
+         69,
+         69,
+         40,
+         29
+        ],
+        [
+         45,
+         6,
+         20,
+         68,
+         33,
+         62
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9310022778655436,
+         "qwk_removed": 0.3358205131237165,
+         "qwk_all": 0.8942150891380456,
+         "qwk_all_minus_cohort": -0.03678718872749798,
+         "removed_mean_signed_error_argmax": -0.6497005988023952,
+         "removed_mean_signed_error_expected_grade": -0.631376668160512
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9381174972999936,
+         "qwk_removed": 0.3642191560759973,
+         "qwk_all": 0.8304912735900939,
+         "qwk_all_minus_cohort": -0.10762622370989972,
+         "removed_mean_signed_error_argmax": -0.28274067649609713,
+         "removed_mean_signed_error_expected_grade": -0.2848250268022218
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9364753090462075,
+       "qwk_removed": 0.39223643617845094,
+       "qwk_all": 0.8727832453513171,
+       "qwk_all_minus_cohort": -0.06369206369489033,
+       "removed_mean_signed_error_argmax": -0.36112979152656355,
+       "removed_mean_signed_error_expected_grade": -0.3539369886179639,
+       "removed_confusion": [
+        [
+         95,
+         27,
+         4,
+         3,
+         2,
+         2
+        ],
+        [
+         34,
+         77,
+         71,
+         30,
+         13,
+         3
+        ],
+        [
+         20,
+         38,
+         32,
+         91,
+         23,
+         6
+        ],
+        [
+         42,
+         49,
+         53,
+         89,
+         93,
+         91
+        ],
+        [
+         27,
+         36,
+         59,
+         54,
+         64,
+         25
+        ],
+        [
+         35,
+         12,
+         18,
+         71,
+         40,
+         58
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.914859631155113,
+         "qwk_removed": 0.4021288183376315,
+         "qwk_all": 0.8859327348320162,
+         "qwk_all_minus_cohort": -0.028926896323096862,
+         "removed_mean_signed_error_argmax": -0.5508982035928144,
+         "removed_mean_signed_error_expected_grade": -0.5148805974982807
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9367793876982967,
+         "qwk_removed": 0.39036109009934084,
+         "qwk_all": 0.8357080126629158,
+         "qwk_all_minus_cohort": -0.10107137503538088,
+         "removed_mean_signed_error_argmax": -0.3061578490893322,
+         "removed_mean_signed_error_expected_grade": -0.3073149891678114
+        }
+       }
+      }
+     },
+     "RetNet": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9466160371472416,
+       "qwk_removed": 0.36274592189231414,
+       "qwk_all": 0.8778085845398056,
+       "qwk_all_minus_cohort": -0.06880745260743604,
+       "removed_mean_signed_error_argmax": -0.46267652992602554,
+       "removed_mean_signed_error_expected_grade": -0.45920034974405005,
+       "removed_confusion": [
+        [
+         98,
+         22,
+         2,
+         5,
+         6,
+         0
+        ],
+        [
+         24,
+         82,
+         84,
+         25,
+         10,
+         3
+        ],
+        [
+         18,
+         32,
+         62,
+         80,
+         11,
+         7
+        ],
+        [
+         42,
+         44,
+         66,
+         124,
+         67,
+         74
+        ],
+        [
+         32,
+         35,
+         56,
+         70,
+         47,
+         25
+        ],
+        [
+         42,
+         10,
+         22,
+         84,
+         21,
+         55
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.933490971980429,
+         "qwk_removed": 0.37500514077498215,
+         "qwk_all": 0.9002781460418099,
+         "qwk_all_minus_cohort": -0.03321282593861907,
+         "removed_mean_signed_error_argmax": -0.6526946107784432,
+         "removed_mean_signed_error_expected_grade": -0.6356147698060094
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9434018543528729,
+         "qwk_removed": 0.36033549140701215,
+         "qwk_all": 0.8364918410528468,
+         "qwk_all_minus_cohort": -0.10691001330002614,
+         "removed_mean_signed_error_argmax": -0.40763226366001737,
+         "removed_mean_signed_error_expected_grade": -0.40809677966539054
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9392459788913218,
+       "qwk_removed": 0.36696928113164173,
+       "qwk_all": 0.8720253736804016,
+       "qwk_all_minus_cohort": -0.06722060521092021,
+       "removed_mean_signed_error_argmax": -0.4008069939475454,
+       "removed_mean_signed_error_expected_grade": -0.38851262419601884,
+       "removed_confusion": [
+        [
+         94,
+         24,
+         3,
+         2,
+         6,
+         4
+        ],
+        [
+         26,
+         90,
+         79,
+         17,
+         15,
+         1
+        ],
+        [
+         22,
+         35,
+         43,
+         80,
+         20,
+         10
+        ],
+        [
+         38,
+         47,
+         64,
+         86,
+         111,
+         71
+        ],
+        [
+         33,
+         46,
+         42,
+         57,
+         62,
+         25
+        ],
+        [
+         37,
+         17,
+         17,
+         68,
+         38,
+         57
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9188686687666203,
+         "qwk_removed": 0.37426670400956774,
+         "qwk_all": 0.8848882071711922,
+         "qwk_all_minus_cohort": -0.03398046159542811,
+         "removed_mean_signed_error_argmax": -0.688622754491018,
+         "removed_mean_signed_error_expected_grade": -0.6754151035789259
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9390573968156223,
+         "qwk_removed": 0.3669271572733722,
+         "qwk_all": 0.8345528362411391,
+         "qwk_all_minus_cohort": -0.10450456057448321,
+         "removed_mean_signed_error_argmax": -0.31743278404163056,
+         "removed_mean_signed_error_expected_grade": -0.3054029727529218
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9470203777958689,
+       "qwk_removed": 0.35260835368333543,
+       "qwk_all": 0.8769517163895177,
+       "qwk_all_minus_cohort": -0.07006866140635115,
+       "removed_mean_signed_error_argmax": -0.3685272360457297,
+       "removed_mean_signed_error_expected_grade": -0.3692408476743103,
+       "removed_confusion": [
+        [
+         96,
+         17,
+         6,
+         6,
+         3,
+         5
+        ],
+        [
+         28,
+         71,
+         85,
+         28,
+         13,
+         3
+        ],
+        [
+         16,
+         34,
+         58,
+         67,
+         20,
+         15
+        ],
+        [
+         48,
+         35,
+         63,
+         95,
+         96,
+         80
+        ],
+        [
+         33,
+         30,
+         55,
+         80,
+         43,
+         24
+        ],
+        [
+         38,
+         13,
+         19,
+         73,
+         28,
+         63
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9306912679182218,
+         "qwk_removed": 0.3684320861354756,
+         "qwk_all": 0.8983257747981004,
+         "qwk_all_minus_cohort": -0.03236549312012138,
+         "removed_mean_signed_error_argmax": -0.6107784431137725,
+         "removed_mean_signed_error_expected_grade": -0.6316895333446678
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9459534203067013,
+         "qwk_removed": 0.3501874152416634,
+         "qwk_all": 0.8357115058700064,
+         "qwk_all_minus_cohort": -0.11024191443669484,
+         "removed_mean_signed_error_argmax": -0.2983521248915872,
+         "removed_mean_signed_error_expected_grade": -0.29321494913666996
+        }
+       }
+      }
+     },
+     "SpatialMultRetNet": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9438157259065347,
+       "qwk_removed": 0.3489092623161949,
+       "qwk_all": 0.872344321172334,
+       "qwk_all_minus_cohort": -0.07147140473420077,
+       "removed_mean_signed_error_argmax": -0.43644922663080027,
+       "removed_mean_signed_error_expected_grade": -0.42647517912198885,
+       "removed_confusion": [
+        [
+         98,
+         18,
+         4,
+         3,
+         5,
+         5
+        ],
+        [
+         36,
+         70,
+         86,
+         24,
+         10,
+         2
+        ],
+        [
+         19,
+         35,
+         62,
+         65,
+         18,
+         11
+        ],
+        [
+         43,
+         43,
+         71,
+         80,
+         107,
+         73
+        ],
+        [
+         33,
+         35,
+         57,
+         61,
+         50,
+         29
+        ],
+        [
+         45,
+         8,
+         27,
+         67,
+         38,
+         49
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9327632605487042,
+         "qwk_removed": 0.36607034688850304,
+         "qwk_all": 0.8989772401431942,
+         "qwk_all_minus_cohort": -0.03378602040550993,
+         "removed_mean_signed_error_argmax": -0.5988023952095808,
+         "removed_mean_signed_error_expected_grade": -0.5810835256978963
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.938489600704579,
+         "qwk_removed": 0.3449732507675821,
+         "qwk_all": 0.827122706013155,
+         "qwk_all_minus_cohort": -0.11136689469142402,
+         "removed_mean_signed_error_argmax": -0.38941890719861233,
+         "removed_mean_signed_error_expected_grade": -0.38168837274180406
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9453973220514696,
+       "qwk_removed": 0.3624531423629921,
+       "qwk_all": 0.8757573957111835,
+       "qwk_all_minus_cohort": -0.06963992634028615,
+       "removed_mean_signed_error_argmax": -0.42232683254875586,
+       "removed_mean_signed_error_expected_grade": -0.41809335131993436,
+       "removed_confusion": [
+        [
+         104,
+         15,
+         1,
+         7,
+         4,
+         2
+        ],
+        [
+         33,
+         84,
+         67,
+         29,
+         14,
+         1
+        ],
+        [
+         20,
+         33,
+         48,
+         82,
+         19,
+         8
+        ],
+        [
+         46,
+         39,
+         61,
+         94,
+         98,
+         79
+        ],
+        [
+         30,
+         34,
+         54,
+         62,
+         61,
+         24
+        ],
+        [
+         46,
+         12,
+         11,
+         82,
+         37,
+         46
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.931652351786239,
+         "qwk_removed": 0.38499730251686914,
+         "qwk_all": 0.8975902361712066,
+         "qwk_all_minus_cohort": -0.03406211561503236,
+         "removed_mean_signed_error_argmax": -0.6586826347305389,
+         "removed_mean_signed_error_expected_grade": -0.660885873050544
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9418044586265614,
+         "qwk_removed": 0.3579572267210298,
+         "qwk_all": 0.833609682984957,
+         "qwk_all_minus_cohort": -0.1081947756416044,
+         "removed_mean_signed_error_argmax": -0.3538594969644406,
+         "removed_mean_signed_error_expected_grade": -0.34776143262260256
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9421367504060423,
+       "qwk_removed": 0.35589502944441853,
+       "qwk_all": 0.8730963817159931,
+       "qwk_all_minus_cohort": -0.06904036869004915,
+       "removed_mean_signed_error_argmax": -0.49562878278412914,
+       "removed_mean_signed_error_expected_grade": -0.483589626035641,
+       "removed_confusion": [
+        [
+         93,
+         28,
+         2,
+         2,
+         4,
+         4
+        ],
+        [
+         30,
+         91,
+         74,
+         16,
+         16,
+         1
+        ],
+        [
+         19,
+         41,
+         55,
+         68,
+         17,
+         10
+        ],
+        [
+         41,
+         40,
+         70,
+         127,
+         80,
+         59
+        ],
+        [
+         32,
+         39,
+         63,
+         54,
+         51,
+         26
+        ],
+        [
+         36,
+         18,
+         27,
+         73,
+         39,
+         41
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9210060258220438,
+         "qwk_removed": 0.32844154283654414,
+         "qwk_all": 0.8847590206134323,
+         "qwk_all_minus_cohort": -0.03624700520861157,
+         "removed_mean_signed_error_argmax": -0.7485029940119761,
+         "removed_mean_signed_error_expected_grade": -0.7158280366972044
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9432804782192223,
+         "qwk_removed": 0.364306849377789,
+         "qwk_all": 0.8373022351620667,
+         "qwk_all_minus_cohort": -0.10597824305715564,
+         "removed_mean_signed_error_argmax": -0.42237640936686904,
+         "removed_mean_signed_error_expected_grade": -0.41631501271303717
+        }
+       }
+      }
+     }
+    },
+    "secondary": {
+     "ABMIL": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9362172981245229,
+       "qwk_removed": 0.3920721986837903,
+       "qwk_all": 0.8701097009141094,
+       "qwk_all_minus_cohort": -0.06610759721041348,
+       "removed_mean_signed_error_argmax": -0.36583725622057833,
+       "removed_mean_signed_error_expected_grade": -0.3842534007646612,
+       "removed_confusion": [
+        [
+         106,
+         15,
+         1,
+         3,
+         4,
+         4
+        ],
+        [
+         36,
+         79,
+         78,
+         19,
+         15,
+         1
+        ],
+        [
+         19,
+         41,
+         57,
+         43,
+         39,
+         11
+        ],
+        [
+         46,
+         47,
+         50,
+         68,
+         133,
+         73
+        ],
+        [
+         34,
+         35,
+         53,
+         40,
+         75,
+         28
+        ],
+        [
+         43,
+         10,
+         22,
+         33,
+         61,
+         65
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9217318759544495,
+         "qwk_removed": 0.4194262036029077,
+         "qwk_all": 0.8927611348637432,
+         "qwk_all_minus_cohort": -0.028970741090706298,
+         "removed_mean_signed_error_argmax": -0.4281437125748503,
+         "removed_mean_signed_error_expected_grade": -0.4734368046214776
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9315710295968036,
+         "qwk_removed": 0.3844806792830632,
+         "qwk_all": 0.827740738582019,
+         "qwk_all_minus_cohort": -0.10383029101478458,
+         "removed_mean_signed_error_argmax": -0.34778837814397223,
+         "removed_mean_signed_error_expected_grade": -0.3584188327783849
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9346450024983602,
+       "qwk_removed": 0.37161546090713216,
+       "qwk_all": 0.8667544979502004,
+       "qwk_all_minus_cohort": -0.06789050454815981,
+       "removed_mean_signed_error_argmax": -0.4176193678547411,
+       "removed_mean_signed_error_expected_grade": -0.3921797851517344,
+       "removed_confusion": [
+        [
+         108,
+         11,
+         3,
+         3,
+         6,
+         2
+        ],
+        [
+         34,
+         82,
+         71,
+         26,
+         14,
+         1
+        ],
+        [
+         22,
+         38,
+         47,
+         64,
+         26,
+         13
+        ],
+        [
+         46,
+         44,
+         45,
+         123,
+         90,
+         69
+        ],
+        [
+         37,
+         28,
+         50,
+         56,
+         60,
+         34
+        ],
+        [
+         48,
+         10,
+         17,
+         62,
+         37,
+         60
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9192893595364849,
+         "qwk_removed": 0.41621189887995236,
+         "qwk_all": 0.8892109567421227,
+         "qwk_all_minus_cohort": -0.030078402794362247,
+         "removed_mean_signed_error_argmax": -0.4820359281437126,
+         "removed_mean_signed_error_expected_grade": -0.4833674210991717
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9307863559334209,
+         "qwk_removed": 0.35891354190361857,
+         "qwk_all": 0.8230864710902341,
+         "qwk_all_minus_cohort": -0.10769988484318671,
+         "removed_mean_signed_error_argmax": -0.398959236773634,
+         "removed_mean_signed_error_expected_grade": -0.36576463302125395
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.937547822109421,
+       "qwk_removed": 0.37751522338138055,
+       "qwk_all": 0.8699205180966526,
+       "qwk_all_minus_cohort": -0.0676273040127684,
+       "removed_mean_signed_error_argmax": -0.43308675184936113,
+       "removed_mean_signed_error_expected_grade": -0.4291796557060905,
+       "removed_confusion": [
+        [
+         107,
+         13,
+         2,
+         3,
+         5,
+         3
+        ],
+        [
+         33,
+         71,
+         93,
+         14,
+         16,
+         1
+        ],
+        [
+         20,
+         38,
+         70,
+         43,
+         27,
+         12
+        ],
+        [
+         48,
+         39,
+         61,
+         100,
+         108,
+         61
+        ],
+        [
+         34,
+         31,
+         63,
+         39,
+         67,
+         31
+        ],
+        [
+         44,
+         8,
+         27,
+         51,
+         49,
+         55
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9229074821112931,
+         "qwk_removed": 0.39910719439687525,
+         "qwk_all": 0.8912531155949204,
+         "qwk_all_minus_cohort": -0.03165436651637277,
+         "removed_mean_signed_error_argmax": -0.5179640718562875,
+         "removed_mean_signed_error_expected_grade": -0.5328439956531352
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9332440453588501,
+         "qwk_removed": 0.37126876829007427,
+         "qwk_all": 0.8279702999283112,
+         "qwk_all_minus_cohort": -0.10527374543053891,
+         "removed_mean_signed_error_argmax": -0.4084995663486557,
+         "removed_mean_signed_error_expected_grade": -0.39915026321492564
+        }
+       }
+      }
+     },
+     "DualBranch": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9367107744149639,
+       "qwk_removed": 0.3715953825578818,
+       "qwk_all": 0.8683846420326841,
+       "qwk_all_minus_cohort": -0.0683261323822798,
+       "removed_mean_signed_error_argmax": -0.4418291862811029,
+       "removed_mean_signed_error_expected_grade": -0.40478559408615694,
+       "removed_confusion": [
+        [
+         105,
+         14,
+         5,
+         2,
+         5,
+         2
+        ],
+        [
+         29,
+         84,
+         76,
+         23,
+         14,
+         2
+        ],
+        [
+         20,
+         39,
+         63,
+         53,
+         21,
+         14
+        ],
+        [
+         48,
+         46,
+         53,
+         113,
+         91,
+         66
+        ],
+        [
+         33,
+         33,
+         61,
+         44,
+         66,
+         28
+        ],
+        [
+         49,
+         10,
+         14,
+         60,
+         36,
+         65
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.919330144531327,
+         "qwk_removed": 0.37382640066326567,
+         "qwk_all": 0.884847385178934,
+         "qwk_all_minus_cohort": -0.03448275935239298,
+         "removed_mean_signed_error_argmax": -0.6646706586826348,
+         "removed_mean_signed_error_expected_grade": -0.6259280248160065
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.934119738485277,
+         "qwk_removed": 0.3720042688460299,
+         "qwk_all": 0.828742264916394,
+         "qwk_all_minus_cohort": -0.10537747356888294,
+         "removed_mean_signed_error_argmax": -0.37727666955767564,
+         "removed_mean_signed_error_expected_grade": -0.3407252542216558
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9388751191644016,
+       "qwk_removed": 0.38078299815360483,
+       "qwk_all": 0.8709152276052848,
+       "qwk_all_minus_cohort": -0.06795989155911675,
+       "removed_mean_signed_error_argmax": -0.488231338264963,
+       "removed_mean_signed_error_expected_grade": -0.4516779245628962,
+       "removed_confusion": [
+        [
+         100,
+         24,
+         0,
+         2,
+         5,
+         2
+        ],
+        [
+         28,
+         114,
+         48,
+         25,
+         12,
+         1
+        ],
+        [
+         19,
+         46,
+         54,
+         61,
+         14,
+         16
+        ],
+        [
+         44,
+         63,
+         35,
+         131,
+         79,
+         65
+        ],
+        [
+         32,
+         42,
+         52,
+         53,
+         55,
+         31
+        ],
+        [
+         43,
+         16,
+         14,
+         68,
+         28,
+         65
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9198780650913626,
+         "qwk_removed": 0.3790423947260797,
+         "qwk_all": 0.8857268463816494,
+         "qwk_all_minus_cohort": -0.03415121870971316,
+         "removed_mean_signed_error_argmax": -0.6736526946107785,
+         "removed_mean_signed_error_expected_grade": -0.6630782437913757
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.938234961843978,
+         "qwk_removed": 0.3817335558978978,
+         "qwk_all": 0.8338376357346371,
+         "qwk_all_minus_cohort": -0.10439732610934094,
+         "removed_mean_signed_error_argmax": -0.43451864700780574,
+         "removed_mean_signed_error_expected_grade": -0.390439670770778
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9405652228059317,
+       "qwk_removed": 0.3607017935433878,
+       "qwk_all": 0.8713515119754993,
+       "qwk_all_minus_cohort": -0.06921371083043237,
+       "removed_mean_signed_error_argmax": -0.515803631472764,
+       "removed_mean_signed_error_expected_grade": -0.4845686096903415,
+       "removed_confusion": [
+        [
+         102,
+         18,
+         4,
+         1,
+         6,
+         2
+        ],
+        [
+         32,
+         81,
+         76,
+         26,
+         12,
+         1
+        ],
+        [
+         19,
+         36,
+         80,
+         52,
+         13,
+         10
+        ],
+        [
+         47,
+         44,
+         56,
+         126,
+         93,
+         51
+        ],
+        [
+         36,
+         28,
+         66,
+         46,
+         71,
+         18
+        ],
+        [
+         44,
+         12,
+         25,
+         71,
+         37,
+         45
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9211157241133417,
+         "qwk_removed": 0.36319986555859207,
+         "qwk_all": 0.8879002469851832,
+         "qwk_all_minus_cohort": -0.03321547712815853,
+         "removed_mean_signed_error_argmax": -0.6616766467065869,
+         "removed_mean_signed_error_expected_grade": -0.6026996798970268
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9410983859553606,
+         "qwk_removed": 0.3600822053799241,
+         "qwk_all": 0.8333841892529124,
+         "qwk_all_minus_cohort": -0.1077141967024482,
+         "removed_mean_signed_error_argmax": -0.4735472679965308,
+         "removed_mean_signed_error_expected_grade": -0.45034850782647956
+        }
+       }
+      }
+     },
+     "SpatialMult": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9376528067674118,
+       "qwk_removed": 0.3744647902262266,
+       "qwk_all": 0.8701037694201001,
+       "qwk_all_minus_cohort": -0.06754903734731166,
+       "removed_mean_signed_error_argmax": -0.44720914593140554,
+       "removed_mean_signed_error_expected_grade": -0.41364830483957254,
+       "removed_confusion": [
+        [
+         107,
+         16,
+         2,
+         1,
+         5,
+         2
+        ],
+        [
+         36,
+         66,
+         95,
+         18,
+         12,
+         1
+        ],
+        [
+         21,
+         34,
+         60,
+         74,
+         15,
+         6
+        ],
+        [
+         48,
+         32,
+         66,
+         92,
+         99,
+         80
+        ],
+        [
+         35,
+         32,
+         65,
+         50,
+         55,
+         28
+        ],
+        [
+         47,
+         7,
+         26,
+         58,
+         39,
+         57
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9208969337511466,
+         "qwk_removed": 0.34477685139774406,
+         "qwk_all": 0.8850418136693097,
+         "qwk_all_minus_cohort": -0.03585512008183689,
+         "removed_mean_signed_error_argmax": -0.7604790419161677,
+         "removed_mean_signed_error_expected_grade": -0.6791372738632425
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9343349046145542,
+         "qwk_removed": 0.3839736927808379,
+         "qwk_all": 0.8313278075253957,
+         "qwk_all_minus_cohort": -0.10300709708915845,
+         "removed_mean_signed_error_argmax": -0.3564614050303556,
+         "removed_mean_signed_error_expected_grade": -0.3367416997624643
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9331782193617623,
+       "qwk_removed": 0.3643893397870178,
+       "qwk_all": 0.8649412035729314,
+       "qwk_all_minus_cohort": -0.0682370157888309,
+       "removed_mean_signed_error_argmax": -0.48688634835238737,
+       "removed_mean_signed_error_expected_grade": -0.4485979307902694,
+       "removed_confusion": [
+        [
+         102,
+         18,
+         4,
+         2,
+         3,
+         4
+        ],
+        [
+         34,
+         80,
+         91,
+         11,
+         9,
+         3
+        ],
+        [
+         19,
+         37,
+         68,
+         60,
+         18,
+         8
+        ],
+        [
+         45,
+         34,
+         79,
+         94,
+         92,
+         73
+        ],
+        [
+         30,
+         35,
+         79,
+         40,
+         51,
+         30
+        ],
+        [
+         47,
+         6,
+         34,
+         60,
+         33,
+         54
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9125097638780013,
+         "qwk_removed": 0.34703138985286497,
+         "qwk_all": 0.878474518110796,
+         "qwk_all_minus_cohort": -0.03403524576720529,
+         "removed_mean_signed_error_argmax": -0.7425149700598802,
+         "removed_mean_signed_error_expected_grade": -0.6422027714150195
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9324826755175964,
+         "qwk_removed": 0.37015057721217415,
+         "qwk_all": 0.8266836147899488,
+         "qwk_all_minus_cohort": -0.10579906072764766,
+         "removed_mean_signed_error_argmax": -0.41283607979184733,
+         "removed_mean_signed_error_expected_grade": -0.3925146551886507
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9352721247838223,
+       "qwk_removed": 0.36636144756587674,
+       "qwk_all": 0.8677872980940513,
+       "qwk_all_minus_cohort": -0.06748482668977096,
+       "removed_mean_signed_error_argmax": -0.48957632817753866,
+       "removed_mean_signed_error_expected_grade": -0.4576569403796875,
+       "removed_confusion": [
+        [
+         103,
+         18,
+         3,
+         1,
+         7,
+         1
+        ],
+        [
+         31,
+         100,
+         59,
+         21,
+         16,
+         1
+        ],
+        [
+         20,
+         35,
+         59,
+         72,
+         20,
+         4
+        ],
+        [
+         44,
+         43,
+         54,
+         114,
+         101,
+         61
+        ],
+        [
+         36,
+         36,
+         53,
+         59,
+         59,
+         22
+        ],
+        [
+         42,
+         16,
+         21,
+         73,
+         32,
+         50
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.916902236796203,
+         "qwk_removed": 0.3294960869497028,
+         "qwk_all": 0.8811192752332285,
+         "qwk_all_minus_cohort": -0.03578296156297445,
+         "removed_mean_signed_error_argmax": -0.7065868263473054,
+         "removed_mean_signed_error_expected_grade": -0.6889704215410051
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.93251488587636,
+         "qwk_removed": 0.376616176138878,
+         "qwk_all": 0.8294797129931457,
+         "qwk_all_minus_cohort": -0.10303517288321429,
+         "removed_mean_signed_error_argmax": -0.42671292281006074,
+         "removed_mean_signed_error_expected_grade": -0.39065025980043333
+        }
+       }
+      }
+     },
+     "SpatialAdd": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9379727719009613,
+       "qwk_removed": 0.38923877327491785,
+       "qwk_all": 0.8729558954757388,
+       "qwk_all_minus_cohort": -0.06501687642522247,
+       "removed_mean_signed_error_argmax": -0.41425689307330194,
+       "removed_mean_signed_error_expected_grade": -0.40607502241938837,
+       "removed_confusion": [
+        [
+         103,
+         19,
+         2,
+         3,
+         6,
+         0
+        ],
+        [
+         26,
+         84,
+         82,
+         20,
+         13,
+         3
+        ],
+        [
+         19,
+         40,
+         53,
+         74,
+         18,
+         6
+        ],
+        [
+         43,
+         41,
+         61,
+         92,
+         111,
+         69
+        ],
+        [
+         29,
+         38,
+         51,
+         59,
+         61,
+         27
+        ],
+        [
+         42,
+         10,
+         19,
+         69,
+         37,
+         57
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9134323584885393,
+         "qwk_removed": 0.3596888461113653,
+         "qwk_all": 0.8802294425328367,
+         "qwk_all_minus_cohort": -0.03320291595570257,
+         "removed_mean_signed_error_argmax": -0.6526946107784432,
+         "removed_mean_signed_error_expected_grade": -0.626619283879762
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9408755073514944,
+         "qwk_removed": 0.3978461943285645,
+         "qwk_all": 0.8405131927374457,
+         "qwk_all_minus_cohort": -0.10036231461404865,
+         "removed_mean_signed_error_argmax": -0.34518647007805725,
+         "removed_mean_signed_error_expected_grade": -0.3421879596893235
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9431206154076511,
+       "qwk_removed": 0.3950419586923416,
+       "qwk_all": 0.8766929683757951,
+       "qwk_all_minus_cohort": -0.066427647031856,
+       "removed_mean_signed_error_argmax": -0.4034969737726967,
+       "removed_mean_signed_error_expected_grade": -0.3750423326069299,
+       "removed_confusion": [
+        [
+         109,
+         15,
+         2,
+         1,
+         4,
+         2
+        ],
+        [
+         37,
+         79,
+         72,
+         28,
+         10,
+         2
+        ],
+        [
+         19,
+         38,
+         48,
+         82,
+         15,
+         8
+        ],
+        [
+         46,
+         34,
+         59,
+         102,
+         78,
+         98
+        ],
+        [
+         33,
+         31,
+         52,
+         75,
+         46,
+         28
+        ],
+        [
+         46,
+         5,
+         17,
+         66,
+         37,
+         63
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9310022778655436,
+         "qwk_removed": 0.3792557246631565,
+         "qwk_all": 0.8971089367160008,
+         "qwk_all_minus_cohort": -0.03389334114954279,
+         "removed_mean_signed_error_argmax": -0.6736526946107785,
+         "removed_mean_signed_error_expected_grade": -0.6308334970967678
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9381174972999936,
+         "qwk_removed": 0.4003702022616058,
+         "qwk_all": 0.8363823361816695,
+         "qwk_all_minus_cohort": -0.10173516111832415,
+         "removed_mean_signed_error_argmax": -0.32523850823937556,
+         "removed_mean_signed_error_expected_grade": -0.3009449787998129
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9364753090462075,
+       "qwk_removed": 0.3826796148762611,
+       "qwk_all": 0.8702784299157436,
+       "qwk_all_minus_cohort": -0.0661968791304639,
+       "removed_mean_signed_error_argmax": -0.3792871553463349,
+       "removed_mean_signed_error_expected_grade": -0.33902861288982433,
+       "removed_confusion": [
+        [
+         107,
+         14,
+         2,
+         2,
+         6,
+         2
+        ],
+        [
+         34,
+         80,
+         66,
+         32,
+         14,
+         2
+        ],
+        [
+         21,
+         34,
+         44,
+         86,
+         19,
+         6
+        ],
+        [
+         47,
+         33,
+         60,
+         102,
+         85,
+         90
+        ],
+        [
+         34,
+         29,
+         51,
+         62,
+         59,
+         30
+        ],
+        [
+         45,
+         9,
+         15,
+         69,
+         31,
+         65
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.914859631155113,
+         "qwk_removed": 0.3613630086092535,
+         "qwk_all": 0.8821619795846664,
+         "qwk_all_minus_cohort": -0.032697651570446684,
+         "removed_mean_signed_error_argmax": -0.5718562874251497,
+         "removed_mean_signed_error_expected_grade": -0.5128694510291502
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9367793876982967,
+         "qwk_removed": 0.3885535387970409,
+         "qwk_all": 0.8337127456950932,
+         "qwk_all_minus_cohort": -0.10306664200320348,
+         "removed_mean_signed_error_argmax": -0.32350390286209885,
+         "removed_mean_signed_error_expected_grade": -0.2886705557011558
+        }
+       }
+      }
+     },
+     "RetNet": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9466160371472416,
+       "qwk_removed": 0.359690072768842,
+       "qwk_all": 0.876654799557685,
+       "qwk_all_minus_cohort": -0.06996123758955664,
+       "removed_mean_signed_error_argmax": -0.5191661062542031,
+       "removed_mean_signed_error_expected_grade": -0.4642956389788899,
+       "removed_confusion": [
+        [
+         105,
+         17,
+         3,
+         1,
+         5,
+         2
+        ],
+        [
+         27,
+         88,
+         81,
+         23,
+         8,
+         1
+        ],
+        [
+         17,
+         35,
+         66,
+         76,
+         10,
+         6
+        ],
+        [
+         45,
+         36,
+         69,
+         129,
+         66,
+         72
+        ],
+        [
+         34,
+         31,
+         66,
+         68,
+         40,
+         26
+        ],
+        [
+         47,
+         10,
+         15,
+         99,
+         14,
+         49
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.933490971980429,
+         "qwk_removed": 0.3676840799560769,
+         "qwk_all": 0.8991639051144494,
+         "qwk_all_minus_cohort": -0.03432706686597953,
+         "removed_mean_signed_error_argmax": -0.7035928143712575,
+         "removed_mean_signed_error_expected_grade": -0.6474696552913792
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9434018543528729,
+         "qwk_removed": 0.3582425102264529,
+         "qwk_all": 0.8353391386278647,
+         "qwk_all_minus_cohort": -0.10806271572500825,
+         "removed_mean_signed_error_argmax": -0.4657415437987858,
+         "removed_mean_signed_error_expected_grade": -0.41123395515549754
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9392459788913218,
+       "qwk_removed": 0.3773130151997858,
+       "qwk_all": 0.8726466218699417,
+       "qwk_all_minus_cohort": -0.06659935702138009,
+       "removed_mean_signed_error_argmax": -0.429724277067922,
+       "removed_mean_signed_error_expected_grade": -0.4038928574719604,
+       "removed_confusion": [
+        [
+         102,
+         20,
+         2,
+         3,
+         4,
+         2
+        ],
+        [
+         26,
+         100,
+         69,
+         17,
+         15,
+         1
+        ],
+        [
+         23,
+         37,
+         37,
+         83,
+         22,
+         8
+        ],
+        [
+         43,
+         42,
+         59,
+         95,
+         108,
+         70
+        ],
+        [
+         29,
+         41,
+         47,
+         60,
+         63,
+         25
+        ],
+        [
+         46,
+         10,
+         18,
+         68,
+         40,
+         52
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9188686687666203,
+         "qwk_removed": 0.3872562419388993,
+         "qwk_all": 0.8864026357222874,
+         "qwk_all_minus_cohort": -0.03246603304433293,
+         "removed_mean_signed_error_argmax": -0.6856287425149701,
+         "removed_mean_signed_error_expected_grade": -0.6691671884228153
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9390573968156223,
+         "qwk_removed": 0.3761874163457396,
+         "qwk_all": 0.8349873157409007,
+         "qwk_all_minus_cohort": -0.1040700810747216,
+         "removed_mean_signed_error_argmax": -0.35559410234171723,
+         "removed_mean_signed_error_expected_grade": -0.3270484285581829
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9470203777958689,
+       "qwk_removed": 0.37827331126995023,
+       "qwk_all": 0.8796513860725025,
+       "qwk_all_minus_cohort": -0.06736899172336641,
+       "removed_mean_signed_error_argmax": -0.43644922663080027,
+       "removed_mean_signed_error_expected_grade": -0.40376895955676206,
+       "removed_confusion": [
+        [
+         100,
+         18,
+         4,
+         3,
+         3,
+         5
+        ],
+        [
+         30,
+         81,
+         84,
+         20,
+         10,
+         3
+        ],
+        [
+         19,
+         35,
+         65,
+         70,
+         14,
+         7
+        ],
+        [
+         47,
+         36,
+         68,
+         102,
+         90,
+         74
+        ],
+        [
+         28,
+         33,
+         60,
+         67,
+         53,
+         24
+        ],
+        [
+         43,
+         7,
+         20,
+         79,
+         25,
+         60
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9306912679182218,
+         "qwk_removed": 0.3591536883932577,
+         "qwk_all": 0.8956246665863252,
+         "qwk_all_minus_cohort": -0.03506660133189654,
+         "removed_mean_signed_error_argmax": -0.7125748502994012,
+         "removed_mean_signed_error_expected_grade": -0.6534798208378049
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9459534203067013,
+         "qwk_removed": 0.3846968771680144,
+         "qwk_all": 0.8427356261407846,
+         "qwk_all_minus_cohort": -0.1032177941659167,
+         "removed_mean_signed_error_argmax": -0.3564614050303556,
+         "removed_mean_signed_error_expected_grade": -0.3314329424987669
+        }
+       }
+      }
+     },
+     "SpatialMultRetNet": {
+      "42": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9438157259065347,
+       "qwk_removed": 0.36721478510687966,
+       "qwk_all": 0.8738997421911863,
+       "qwk_all_minus_cohort": -0.06991598371534846,
+       "removed_mean_signed_error_argmax": -0.488231338264963,
+       "removed_mean_signed_error_expected_grade": -0.44690681371786123,
+       "removed_confusion": [
+        [
+         109,
+         13,
+         2,
+         2,
+         3,
+         4
+        ],
+        [
+         35,
+         81,
+         83,
+         16,
+         12,
+         1
+        ],
+        [
+         20,
+         35,
+         61,
+         71,
+         18,
+         5
+        ],
+        [
+         44,
+         45,
+         69,
+         84,
+         104,
+         71
+        ],
+        [
+         33,
+         30,
+         62,
+         61,
+         50,
+         29
+        ],
+        [
+         48,
+         7,
+         26,
+         74,
+         31,
+         48
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9327632605487042,
+         "qwk_removed": 0.363225158809829,
+         "qwk_all": 0.8979199644931498,
+         "qwk_all_minus_cohort": -0.03484329605555436,
+         "removed_mean_signed_error_argmax": -0.6497005988023952,
+         "removed_mean_signed_error_expected_grade": -0.601380140396904
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.938489600704579,
+         "qwk_removed": 0.36840288556135625,
+         "qwk_all": 0.8310299025791548,
+         "qwk_all_minus_cohort": -0.10745969812542422,
+         "removed_mean_signed_error_argmax": -0.4414570685169124,
+         "removed_mean_signed_error_expected_grade": -0.402159119779613
+        }
+       }
+      },
+      "43": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9453973220514696,
+       "qwk_removed": 0.37265641594607557,
+       "qwk_all": 0.8769414300596643,
+       "qwk_all_minus_cohort": -0.06845589199180535,
+       "removed_mean_signed_error_argmax": -0.4781439139206456,
+       "removed_mean_signed_error_expected_grade": -0.4454658390510799,
+       "removed_confusion": [
+        [
+         111,
+         11,
+         3,
+         3,
+         4,
+         1
+        ],
+        [
+         33,
+         87,
+         70,
+         23,
+         14,
+         1
+        ],
+        [
+         21,
+         35,
+         40,
+         88,
+         21,
+         5
+        ],
+        [
+         45,
+         37,
+         69,
+         104,
+         99,
+         63
+        ],
+        [
+         34,
+         37,
+         45,
+         73,
+         58,
+         18
+        ],
+        [
+         49,
+         6,
+         14,
+         81,
+         37,
+         47
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.931652351786239,
+         "qwk_removed": 0.37961860784674006,
+         "qwk_all": 0.897920844375856,
+         "qwk_all_minus_cohort": -0.033731507410383,
+         "removed_mean_signed_error_argmax": -0.6706586826347305,
+         "removed_mean_signed_error_expected_grade": -0.6817322178197702
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9418044586265614,
+         "qwk_removed": 0.3715456581190004,
+         "qwk_all": 0.8359563931781695,
+         "qwk_all_minus_cohort": -0.10584806544839187,
+         "removed_mean_signed_error_argmax": -0.42237640936686904,
+         "removed_mean_signed_error_expected_grade": -0.3770244075604099
+        }
+       }
+      },
+      "44": {
+       "n_cohort": 9128,
+       "n_removed": 1487,
+       "n_all": 10615,
+       "qwk_cohort": 0.9421367504060423,
+       "qwk_removed": 0.36805988443893234,
+       "qwk_all": 0.8739631606363946,
+       "qwk_all_minus_cohort": -0.06817358976964771,
+       "removed_mean_signed_error_argmax": -0.5366509751176867,
+       "removed_mean_signed_error_expected_grade": -0.491055795359628,
+       "removed_confusion": [
+        [
+         101,
+         19,
+         1,
+         4,
+         5,
+         3
+        ],
+        [
+         32,
+         96,
+         71,
+         16,
+         11,
+         2
+        ],
+        [
+         21,
+         38,
+         56,
+         78,
+         14,
+         3
+        ],
+        [
+         45,
+         42,
+         65,
+         131,
+         79,
+         55
+        ],
+        [
+         35,
+         35,
+         61,
+         56,
+         55,
+         23
+        ],
+        [
+         41,
+         12,
+         18,
+         90,
+         31,
+         42
+        ]
+       ],
+       "by_provider": {
+        "karolinska": {
+         "n_cohort": 5121,
+         "n_removed": 334,
+         "n_all": 5455,
+         "qwk_cohort": 0.9210060258220438,
+         "qwk_removed": 0.36303010118311296,
+         "qwk_all": 0.8868649303810077,
+         "qwk_all_minus_cohort": -0.03414109544103616,
+         "removed_mean_signed_error_argmax": -0.7245508982035929,
+         "removed_mean_signed_error_expected_grade": -0.685218326234768
+        },
+        "radboud": {
+         "n_cohort": 4007,
+         "n_removed": 1153,
+         "n_all": 5160,
+         "qwk_cohort": 0.9432804782192223,
+         "qwk_removed": 0.3699072210073324,
+         "qwk_all": 0.8378419551944993,
+         "qwk_all_minus_cohort": -0.10543852302472301,
+         "removed_mean_signed_error_argmax": -0.4822202948829141,
+         "removed_mean_signed_error_expected_grade": -0.4348109685493099
+        }
+       }
+      }
+     }
+    }
+   },
+   "seed_mean": {
+    "primary": {
+     "ABMIL": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9361367075774347,
+       "sd": 0.001453086904076874,
+       "min": 0.9346450024983602,
+       "max": 0.937547822109421,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.3540886826675124,
+       "sd": 0.01572941953225593,
+       "min": 0.3387831416786744,
+       "max": 0.37021021635976403,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8657850713250462,
+       "sd": 0.001972020830236427,
+       "min": 0.8635096392650634,
+       "max": 0.8669981057471358,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.07035163625238854,
+       "sd": 0.0025483388477999347,
+       "min": -0.07270765885945951,
+       "max": -0.06764689675122448,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.4120152432190092,
+       "sd": 0.023588505533164574,
+       "min": -0.43644922663080027,
+       "max": -0.3893745796906523,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.40912414566396343,
+       "sd": 0.03045869862797981,
+       "min": -0.4442269258052531,
+       "max": -0.3896810785927947,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9213095725340757,
+         "sd": 0.001845659198153505,
+         "min": 0.9192893595364849,
+         "max": 0.9229074821112931,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.39420518423405665,
+         "sd": 0.030505579813319608,
+         "min": 0.3594944866666142,
+         "max": 0.4167534132910915,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8898206147412724,
+         "sd": 0.0012083052356114546,
+         "min": 0.8886174096605376,
+         "max": 0.8910339563540199,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.031488957792803585,
+         "sd": 0.0018480500269124223,
+         "min": -0.033114466293911904,
+         "max": -0.029478881327225648,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.48802395209580834,
+         "sd": 0.018697598797599975,
+         "min": -0.5029940119760479,
+         "max": -0.46706586826347307,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.5061554380412568,
+         "sd": 0.018977242617855224,
+         "min": -0.5280672651086792,
+         "max": -0.4950004935992077,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9318671436296916,
+         "sd": 0.0012553174771035114,
+         "min": 0.9307863559334209,
+         "max": 0.9332440453588501,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3428904264586325,
+         "sd": 0.012765724329287277,
+         "min": 0.33311993638017856,
+         "max": 0.3573342728794153,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8211535295505977,
+         "sd": 0.00258753339504371,
+         "min": 0.8181936817978148,
+         "max": 0.82298673098179,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.11071361407909382,
+         "sd": 0.002797269895317108,
+         "min": -0.11337734779898878,
+         "max": -0.10779962495163087,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.38999710899103784,
+         "sd": 0.027072257550990377,
+         "min": -0.419774501300954,
+         "max": -0.3668690372940156,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3810162084098299,
+         "sd": 0.03379316198416628,
+         "min": -0.41994013193938645,
+         "max": -0.35917224545130133,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        309,
+        41,
+        11,
+        10,
+        17,
+        11
+       ],
+       [
+        90,
+        256,
+        220,
+        69,
+        43,
+        6
+       ],
+       [
+        63,
+        120,
+        163,
+        159,
+        92,
+        33
+       ],
+       [
+        132,
+        135,
+        147,
+        296,
+        335,
+        206
+       ],
+       [
+        107,
+        100,
+        166,
+        127,
+        206,
+        89
+       ],
+       [
+        149,
+        25,
+        76,
+        157,
+        120,
+        175
+       ]
+      ]
+     },
+     "DualBranch": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.938717038795099,
+       "sd": 0.001932080524209002,
+       "min": 0.9367107744149639,
+       "max": 0.9405652228059317,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.3633961428996928,
+       "sd": 0.021933439852218867,
+       "min": 0.34189849828630914,
+       "max": 0.38574083692042127,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8699091763612902,
+       "sd": 0.00039889566548208824,
+       "min": 0.8696143857037437,
+       "max": 0.8703630706347727,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06880786243380883,
+       "sd": 0.002267892896997969,
+       "min": -0.07081515006057748,
+       "max": -0.06634770378019117,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.42546514234476573,
+       "sd": 0.03531932583857596,
+       "min": -0.4613315400134499,
+       "max": -0.39071956960322796,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4321915074108988,
+       "sd": 0.02968453502158456,
+       "min": -0.4630970582523526,
+       "max": -0.40390102133610994,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9201079779120104,
+         "sd": 0.0009147232038986873,
+         "min": 0.919330144531327,
+         "max": 0.9211157241133417,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.378929719296738,
+         "sd": 0.02546386362225482,
+         "min": 0.36234656588687264,
+         "max": 0.40824884026654973,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8870392368475345,
+         "sd": 0.0016134987699751363,
+         "min": 0.8852741711333396,
+         "max": 0.8884382825787616,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03306874106447603,
+         "sd": 0.0014212575740153875,
+         "min": -0.03405597339798738,
+         "max": -0.031439782512601044,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.5958083832335329,
+         "sd": 0.016669953182125805,
+         "min": -0.6137724550898204,
+         "max": -0.5808383233532934,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6083668952788347,
+         "sd": 0.023107226651904837,
+         "min": -0.6253522986139047,
+         "max": -0.5820538126192657,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9378176954282053,
+         "sd": 0.0035079856861488126,
+         "min": 0.934119738485277,
+         "max": 0.9410983859553606,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3596306291257286,
+         "sd": 0.028716267118501986,
+         "min": 0.3362114685851747,
+         "max": 0.3916695278032464,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8305692617385727,
+         "sd": 0.0014342247106583367,
+         "min": 0.8292257245262118,
+         "max": 0.8320795894302767,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10724843368963248,
+         "sd": 0.004588669934870168,
+         "min": -0.11069591469613094,
+         "max": -0.10204014905500025,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.3761202659728245,
+         "sd": 0.05030604812839353,
+         "min": -0.42671292281006074,
+         "max": -0.3261058109280139,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.38115717996259807,
+         "sd": 0.04475355708931661,
+         "min": -0.42863777294571853,
+         "max": -0.33975121508217804,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        283,
+        73,
+        9,
+        8,
+        13,
+        13
+       ],
+       [
+        87,
+        277,
+        189,
+        76,
+        46,
+        9
+       ],
+       [
+        60,
+        108,
+        184,
+        174,
+        62,
+        42
+       ],
+       [
+        135,
+        147,
+        142,
+        367,
+        270,
+        190
+       ],
+       [
+        93,
+        109,
+        161,
+        177,
+        179,
+        76
+       ],
+       [
+        126,
+        50,
+        53,
+        171,
+        110,
+        192
+       ]
+      ]
+     },
+     "SpatialMult": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9353677169709987,
+       "sd": 0.00223882480609499,
+       "min": 0.9331782193617623,
+       "max": 0.9376528067674118,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.35027840303455243,
+       "sd": 0.013166623331874903,
+       "min": 0.33689868302517967,
+       "max": 0.363221045565168,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8660224870765366,
+       "sd": 0.0030116890439583766,
+       "min": 0.8642798782156843,
+       "max": 0.8695000832531145,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06934522989446212,
+       "sd": 0.0014678892001230947,
+       "min": -0.07098462502301106,
+       "max": -0.06815272351429735,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.45146828065456174,
+       "sd": 0.04189127210773671,
+       "min": -0.49831876260928043,
+       "max": -0.4176193678547411,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4426370615815259,
+       "sd": 0.04654478978465411,
+       "min": -0.4949394453857142,
+       "max": -0.40577312295428347,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9167696448084502,
+         "sd": 0.004195156742800081,
+         "min": 0.9125097638780013,
+         "max": 0.9208969337511466,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3364185687121215,
+         "sd": 0.026209913049385428,
+         "min": 0.3108504627374572,
+         "max": 0.36322629845370025,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8821787576767693,
+         "sd": 0.002968375646097526,
+         "min": 0.879663765222396,
+         "max": 0.8854530245136631,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03459088713168105,
+         "sd": 0.0031616132191156334,
+         "min": -0.037238471573807,
+         "max": -0.03109028058375274,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6686626746506986,
+         "sd": 0.05012921498951838,
+         "min": -0.6976047904191617,
+         "max": -0.6107784431137725,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6632340419125862,
+         "sd": 0.032099820090454596,
+         "min": -0.6858317985717826,
+         "max": -0.6264910189654466,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9331108220028369,
+         "sd": 0.0010602089685691099,
+         "min": 0.9324826755175964,
+         "max": 0.9343349046145542,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3547305886389758,
+         "sd": 0.014956867621469676,
+         "min": 0.3442936280982468,
+         "max": 0.37186587553064687,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8256694871971081,
+         "sd": 0.0036043420754183907,
+         "min": 0.8233426481903893,
+         "max": 0.8298213255088409,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10744133480572882,
+         "sd": 0.0025463607382238893,
+         "min": -0.10914002732720718,
+         "max": -0.10451357910571324,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.38855160450997395,
+         "sd": 0.05203816131830011,
+         "min": -0.4405897658282741,
+         "max": -0.33651344319167387,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3787347272965526,
+         "sd": 0.05684310399783019,
+         "min": -0.4396419206986831,
+         "max": -0.32709448819951664,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        288,
+        75,
+        9,
+        5,
+        12,
+        10
+       ],
+       [
+        93,
+        249,
+        230,
+        62,
+        45,
+        5
+       ],
+       [
+        63,
+        97,
+        171,
+        213,
+        61,
+        25
+       ],
+       [
+        139,
+        112,
+        190,
+        282,
+        319,
+        209
+       ],
+       [
+        105,
+        107,
+        178,
+        170,
+        154,
+        81
+       ],
+       [
+        122,
+        47,
+        87,
+        177,
+        130,
+        139
+       ]
+      ]
+     },
+     "SpatialAdd": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9391895654516066,
+       "sd": 0.003485751578645557,
+       "min": 0.9364753090462075,
+       "max": 0.9431206154076511,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.37195596524517177,
+       "sd": 0.018163668269744332,
+       "min": 0.35718477749453803,
+       "max": 0.39223643617845094,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8721166533255719,
+       "sd": 0.0010655058621096356,
+       "min": 0.8708877881944288,
+       "max": 0.8727832453513171,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06707291212603479,
+       "sd": 0.0033748288332063076,
+       "min": -0.07044168897668157,
+       "max": -0.06369206369489033,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.37659717552118366,
+       "sd": 0.02338310511192161,
+       "min": -0.4034969737726967,
+       "max": -0.36112979152656355,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.3736341586085739,
+       "sd": 0.026913871928010986,
+       "min": -0.40430034728269215,
+       "max": -0.3539369886179639,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9197647558363986,
+         "sd": 0.009758109593196075,
+         "min": 0.9134323584885393,
+         "max": 0.9310022778655436,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.36248254184679074,
+         "sd": 0.035009153840909774,
+         "min": 0.3358205131237165,
+         "max": 0.4021288183376315,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8867937670888991,
+         "sd": 0.007030462277226679,
+         "min": 0.8802334772966358,
+         "max": 0.8942150891380456,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03297098874749945,
+         "sd": 0.0039350985242219555,
+         "min": -0.03678718872749798,
+         "max": -0.028926896323096862,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6207584830339322,
+         "sd": 0.060796384872327476,
+         "min": -0.6616766467065869,
+         "max": -0.5508982035928144,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6059731380418413,
+         "sd": 0.08141939687743868,
+         "min": -0.6716621484667313,
+         "max": -0.5148805974982807,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9385907974499282,
+         "sd": 0.0020886739399135906,
+         "min": 0.9367793876982967,
+         "max": 0.9408755073514944,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.37557463924068,
+         "sd": 0.013404433337819713,
+         "min": 0.3642191560759973,
+         "max": 0.39036109009934084,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8342154610926721,
+         "sd": 0.003246342686677107,
+         "min": 0.8304912735900939,
+         "max": 0.8364470970250067,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10437533635725608,
+         "sd": 0.0032777466224706594,
+         "min": -0.10762622370989972,
+         "max": -0.10107137503538088,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.30586874819311943,
+         "sd": 0.022984884891935186,
+         "min": -0.32870771899392887,
+         "max": -0.28274067649609713,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3063304126148954,
+         "sd": 0.021030390184395637,
+         "min": -0.32685122187465304,
+         "max": -0.2848250268022218,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        287,
+        70,
+        13,
+        10,
+        14,
+        5
+       ],
+       [
+        86,
+        246,
+        221,
+        86,
+        35,
+        10
+       ],
+       [
+        58,
+        104,
+        136,
+        235,
+        64,
+        33
+       ],
+       [
+        131,
+        135,
+        180,
+        265,
+        271,
+        269
+       ],
+       [
+        87,
+        103,
+        184,
+        180,
+        165,
+        76
+       ],
+       [
+        117,
+        33,
+        63,
+        195,
+        122,
+        172
+       ]
+      ]
+     },
+     "RetNet": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9442941312781441,
+       "sd": 0.00437650028338489,
+       "min": 0.9392459788913218,
+       "max": 0.9470203777958689,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.36077451890243045,
+       "sd": 0.007380642357225498,
+       "min": 0.35260835368333543,
+       "max": 0.36696928113164173,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8755952248699083,
+       "sd": 0.0031211270229135873,
+       "min": 0.8720253736804016,
+       "max": 0.8778085845398056,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.0686989064082358,
+       "sd": 0.001427127440386369,
+       "min": -0.07006866140635115,
+       "max": -0.06722060521092021,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.41067025330643353,
+       "sd": 0.04784334121301626,
+       "min": -0.46267652992602554,
+       "max": -0.3685272360457297,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4056512738714597,
+       "sd": 0.0473653669645026,
+       "min": -0.45920034974405005,
+       "max": -0.3692408476743103,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9276836362217571,
+         "sd": 0.007761270780956182,
+         "min": 0.9188686687666203,
+         "max": 0.933490971980429,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3725679769733419,
+         "sd": 0.0036007661658580665,
+         "min": 0.3684320861354756,
+         "max": 0.37500514077498215,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8944973760037008,
+         "sd": 0.008378844347943053,
+         "min": 0.8848882071711922,
+         "max": 0.9002781460418099,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.033186260218056186,
+         "sd": 0.0008078119194406625,
+         "min": -0.03398046159542811,
+         "max": -0.03236549312012138,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6506986027944112,
+         "sd": 0.038960521548788665,
+         "min": -0.688622754491018,
+         "max": -0.6107784431137725,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6475731355765344,
+         "sd": 0.024191594759420176,
+         "min": -0.6754151035789259,
+         "max": -0.6316895333446678,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9428042238250655,
+         "sd": 0.003486639740954584,
+         "min": 0.9390573968156223,
+         "max": 0.9459534203067013,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3591500213073493,
+         "sd": 0.008432600152973913,
+         "min": 0.3501874152416634,
+         "max": 0.3669271572733722,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8355853943879975,
+         "sd": 0.0009756346623492339,
+         "min": 0.8345528362411391,
+         "max": 0.8364918410528468,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10721882943706806,
+         "sd": 0.00288111660470933,
+         "min": -0.11024191443669484,
+         "max": -0.10450456057448321,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.34113905753107837,
+         "sd": 0.05836975016546851,
+         "min": -0.40763226366001737,
+         "max": -0.2983521248915872,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3355715671849941,
+         "sd": 0.06310361965777056,
+         "min": -0.40809677966539054,
+         "max": -0.29321494913666996,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        288,
+        63,
+        11,
+        13,
+        15,
+        9
+       ],
+       [
+        78,
+        243,
+        248,
+        70,
+        38,
+        7
+       ],
+       [
+        56,
+        101,
+        163,
+        227,
+        51,
+        32
+       ],
+       [
+        128,
+        126,
+        193,
+        305,
+        274,
+        225
+       ],
+       [
+        98,
+        111,
+        153,
+        207,
+        152,
+        74
+       ],
+       [
+        117,
+        40,
+        58,
+        225,
+        87,
+        175
+       ]
+      ]
+     },
+     "SpatialMultRetNet": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9437832661213489,
+       "sd": 0.001630528163504687,
+       "min": 0.9421367504060423,
+       "max": 0.9453973220514696,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.35575247804120186,
+       "sd": 0.006773065211366787,
+       "min": 0.3489092623161949,
+       "max": 0.3624531423629921,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8737326995331701,
+       "sd": 0.0017933055303763722,
+       "min": 0.872344321172334,
+       "max": 0.8757573957111835,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.0700505665881787,
+       "sd": 0.0012664727087004397,
+       "min": -0.07147140473420077,
+       "max": -0.06904036869004915,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.45146828065456174,
+       "sd": 0.038890525387345755,
+       "min": -0.49562878278412914,
+       "max": -0.42232683254875586,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4427193854925214,
+       "sd": 0.03564191606613154,
+       "min": -0.483589626035641,
+       "max": -0.41809335131993436,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9284738793856624,
+         "sd": 0.00649115992757593,
+         "min": 0.9210060258220438,
+         "max": 0.9327632605487042,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.35983639741397216,
+         "sd": 0.0287886276642865,
+         "min": 0.32844154283654414,
+         "max": 0.38499730251686914,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8937754989759443,
+         "sd": 0.007839235074343295,
+         "min": 0.8847590206134323,
+         "max": 0.8989772401431942,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.034698380409717955,
+         "sd": 0.001348234481457706,
+         "min": -0.03624700520861157,
+         "max": -0.03378602040550993,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6686626746506986,
+         "sd": 0.07534764905459834,
+         "min": -0.7485029940119761,
+         "max": -0.5988023952095808,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6525991451485482,
+         "sd": 0.06775339995603136,
+         "min": -0.7158280366972044,
+         "max": -0.5810835256978963,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9411915125167876,
+         "sd": 0.002453549274050544,
+         "min": 0.938489600704579,
+         "max": 0.9432804782192223,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.35574577562213366,
+         "sd": 0.009854689024888367,
+         "min": 0.3449732507675821,
+         "max": 0.364306849377789,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8326782080533928,
+         "sd": 0.00515329385776565,
+         "min": 0.827122706013155,
+         "max": 0.8373022351620667,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10851330446339469,
+         "sd": 0.0027084104317125126,
+         "min": -0.11136689469142402,
+         "max": -0.10597824305715564,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.388551604509974,
+         "sd": 0.034266689098245304,
+         "min": -0.42237640936686904,
+         "max": -0.3538594969644406,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3819216060258146,
+         "sd": 0.03427738517050981,
+         "min": -0.41631501271303717,
+         "max": -0.34776143262260256,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        295,
+        61,
+        7,
+        12,
+        13,
+        11
+       ],
+       [
+        99,
+        245,
+        227,
+        69,
+        40,
+        4
+       ],
+       [
+        58,
+        109,
+        165,
+        215,
+        54,
+        29
+       ],
+       [
+        130,
+        122,
+        202,
+        301,
+        285,
+        211
+       ],
+       [
+        95,
+        108,
+        174,
+        177,
+        162,
+        79
+       ],
+       [
+        127,
+        38,
+        65,
+        222,
+        114,
+        136
+       ]
+      ]
+     }
+    },
+    "secondary": {
+     "ABMIL": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9361367075774347,
+       "sd": 0.001453086904076874,
+       "min": 0.9346450024983602,
+       "max": 0.937547822109421,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.3804009609907677,
+       "sd": 0.010529251696032886,
+       "min": 0.37161546090713216,
+       "max": 0.3920721986837903,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8689282389869875,
+       "sd": 0.0018848899452923752,
+       "min": 0.8667544979502004,
+       "max": 0.8701097009141094,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06720846859044723,
+       "sd": 0.0009624224524555937,
+       "min": -0.06789050454815981,
+       "max": -0.06610759721041348,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.40551445864156016,
+       "sd": 0.035221020511562874,
+       "min": -0.43308675184936113,
+       "max": -0.36583725622057833,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.40187094720749533,
+       "sd": 0.02397980530068669,
+       "min": -0.4291796557060905,
+       "max": -0.3842534007646612,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9213095725340757,
+         "sd": 0.001845659198153505,
+         "min": 0.9192893595364849,
+         "max": 0.9229074821112931,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.4115817656265784,
+         "sd": 0.0109221854148658,
+         "min": 0.39910719439687525,
+         "max": 0.4194262036029077,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8910750690669288,
+         "sd": 0.001781773441940818,
+         "min": 0.8892109567421227,
+         "max": 0.8927611348637432,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.030234503467147105,
+         "sd": 0.0013486055469831787,
+         "min": -0.03165436651637277,
+         "max": -0.028970741090706298,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.4760479041916168,
+         "sd": 0.045208589432759,
+         "min": -0.5179640718562875,
+         "max": -0.4281437125748503,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.49654940712459483,
+         "sd": 0.031821803111212986,
+         "min": -0.5328439956531352,
+         "max": -0.4734368046214776,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9318671436296916,
+         "sd": 0.0012553174771035114,
+         "min": 0.9307863559334209,
+         "max": 0.9332440453588501,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3715543298255854,
+         "sd": 0.012785960561794759,
+         "min": 0.35891354190361857,
+         "max": 0.3844806792830632,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8262658365335215,
+         "sd": 0.002755802618005319,
+         "min": 0.8230864710902341,
+         "max": 0.8279702999283112,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10560130709617006,
+         "sd": 0.0019554824424666294,
+         "min": -0.10769988484318671,
+         "max": -0.10383029101478458,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.38508239375542064,
+         "sd": 0.032647927536372454,
+         "min": -0.4084995663486557,
+         "max": -0.34778837814397223,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3744445763381881,
+         "sd": 0.021708717565544558,
+         "min": -0.39915026321492564,
+         "max": -0.3584188327783849,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        321,
+        39,
+        6,
+        9,
+        15,
+        9
+       ],
+       [
+        103,
+        232,
+        242,
+        59,
+        45,
+        3
+       ],
+       [
+        61,
+        117,
+        174,
+        150,
+        92,
+        36
+       ],
+       [
+        140,
+        130,
+        156,
+        291,
+        331,
+        203
+       ],
+       [
+        105,
+        94,
+        166,
+        135,
+        202,
+        93
+       ],
+       [
+        135,
+        28,
+        66,
+        146,
+        147,
+        180
+       ]
+      ]
+     },
+     "DualBranch": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.938717038795099,
+       "sd": 0.001932080524209002,
+       "min": 0.9367107744149639,
+       "max": 0.9405652228059317,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.37102672475162485,
+       "sd": 0.01005267245188129,
+       "min": 0.3607017935433878,
+       "max": 0.38078299815360483,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8702171272044894,
+       "sd": 0.001601901195950675,
+       "min": 0.8683846420326841,
+       "max": 0.8713515119754993,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06849991159060964,
+       "sd": 0.0006447209483306874,
+       "min": -0.06921371083043237,
+       "max": -0.06795989155911675,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.4819547186729433,
+       "sd": 0.0373845101677247,
+       "min": -0.515803631472764,
+       "max": -0.4418291862811029,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.44701070944646487,
+       "sd": 0.04009575498019301,
+       "min": -0.4845686096903415,
+       "max": -0.40478559408615694,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9201079779120104,
+         "sd": 0.0009147232038986873,
+         "min": 0.919330144531327,
+         "max": 0.9211157241133417,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.37202288698264585,
+         "sd": 0.008073780329115432,
+         "min": 0.36319986555859207,
+         "max": 0.3790423947260797,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8861581595152556,
+         "sd": 0.0015714689199693456,
+         "min": 0.884847385178934,
+         "max": 0.8879002469851832,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03394981839675489,
+         "sd": 0.0006572082040798924,
+         "min": -0.03448275935239298,
+         "max": -0.03321547712815853,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6666666666666666,
+         "sd": 0.006232532932533327,
+         "min": -0.6736526946107785,
+         "max": -0.6616766467065869,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6305686495014696,
+         "sd": 0.030455611840668893,
+         "min": -0.6630782437913757,
+         "max": -0.6026996798970268,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9378176954282053,
+         "sd": 0.0035079856861488126,
+         "min": 0.934119738485277,
+         "max": 0.9410983859553606,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3712733433746173,
+         "sd": 0.010844165889851104,
+         "min": 0.3600822053799241,
+         "max": 0.3817335558978978,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8319880299679813,
+         "sd": 0.0028200437063147558,
+         "min": 0.828742264916394,
+         "max": 0.8338376357346371,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10582966546022403,
+         "sd": 0.0017040439439172021,
+         "min": -0.1077141967024482,
+         "max": -0.10439732610934094,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.4284475281873374,
+         "sd": 0.048421595324225006,
+         "min": -0.4735472679965308,
+         "max": -0.37727666955767564,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3938378109396378,
+         "sd": 0.05489057250732853,
+         "min": -0.45034850782647956,
+         "max": -0.3407252542216558,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        307,
+        56,
+        9,
+        5,
+        16,
+        6
+       ],
+       [
+        89,
+        279,
+        200,
+        74,
+        38,
+        4
+       ],
+       [
+        58,
+        121,
+        197,
+        166,
+        48,
+        40
+       ],
+       [
+        139,
+        153,
+        144,
+        370,
+        263,
+        182
+       ],
+       [
+        101,
+        103,
+        179,
+        143,
+        192,
+        77
+       ],
+       [
+        136,
+        38,
+        53,
+        199,
+        101,
+        175
+       ]
+      ]
+     },
+     "SpatialMult": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9353677169709987,
+       "sd": 0.00223882480609499,
+       "min": 0.9331782193617623,
+       "max": 0.9376528067674118,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.36840519252637377,
+       "sd": 0.005339601622397087,
+       "min": 0.3643893397870178,
+       "max": 0.3744647902262266,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8676107570290276,
+       "sd": 0.002585806758502687,
+       "min": 0.8649412035729314,
+       "max": 0.8701037694201001,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06775695994197117,
+       "sd": 0.00041697837379606434,
+       "min": -0.0682370157888309,
+       "max": -0.06748482668977096,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.4745572741537772,
+       "sd": 0.023722333060122707,
+       "min": -0.48957632817753866,
+       "max": -0.44720914593140554,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4399677253365098,
+       "sd": 0.023238983092128702,
+       "min": -0.4576569403796875,
+       "max": -0.41364830483957254,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9167696448084502,
+         "sd": 0.004195156742800081,
+         "min": 0.9125097638780013,
+         "max": 0.9208969337511466,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3404347760667706,
+         "sd": 0.009540017065566404,
+         "min": 0.3294960869497028,
+         "max": 0.34703138985286497,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8815452023377781,
+         "sd": 0.0033043007069591527,
+         "min": 0.878474518110796,
+         "max": 0.8850418136693097,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03522444247067221,
+         "sd": 0.0010305063379783474,
+         "min": -0.03585512008183689,
+         "max": -0.03403524576720529,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.7365269461077845,
+         "sd": 0.02744057302368765,
+         "min": -0.7604790419161677,
+         "max": -0.7065868263473054,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6701034889397558,
+         "sd": 0.024657863393033747,
+         "min": -0.6889704215410051,
+         "max": -0.6422027714150195,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9331108220028369,
+         "sd": 0.0010602089685691099,
+         "min": 0.9324826755175964,
+         "max": 0.9343349046145542,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3769134820439633,
+         "sd": 0.006916351936321468,
+         "min": 0.37015057721217415,
+         "max": 0.3839736927808379,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8291637117694967,
+         "sd": 0.00233816682916451,
+         "min": 0.8266836147899488,
+         "max": 0.8313278075253957,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10394711023334013,
+         "sd": 0.0016038976081961705,
+         "min": -0.10579906072764766,
+         "max": -0.10300709708915845,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.39867013587742123,
+         "sd": 0.03720651035542107,
+         "min": -0.42671292281006074,
+         "max": -0.3564614050303556,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3733022049171828,
+         "sd": 0.03167604608244293,
+         "min": -0.3925146551886507,
+         "max": -0.3367416997624643,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        312,
+        52,
+        9,
+        4,
+        15,
+        7
+       ],
+       [
+        101,
+        246,
+        245,
+        50,
+        37,
+        5
+       ],
+       [
+        60,
+        106,
+        187,
+        206,
+        53,
+        18
+       ],
+       [
+        137,
+        109,
+        199,
+        300,
+        292,
+        214
+       ],
+       [
+        101,
+        103,
+        197,
+        149,
+        165,
+        80
+       ],
+       [
+        136,
+        29,
+        81,
+        191,
+        104,
+        161
+       ]
+      ]
+     },
+     "SpatialAdd": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9391895654516066,
+       "sd": 0.003485751578645557,
+       "min": 0.9364753090462075,
+       "max": 0.9431206154076511,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.3889867822811735,
+       "sd": 0.006185023100396796,
+       "min": 0.3826796148762611,
+       "max": 0.3950419586923416,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.873309097922426,
+       "sd": 0.003221822448573088,
+       "min": 0.8702784299157436,
+       "max": 0.8766929683757951,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.0658804675291808,
+       "sd": 0.0007567401484031295,
+       "min": -0.066427647031856,
+       "max": -0.06501687642522247,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.3990136740641112,
+       "sd": 0.01791076830794726,
+       "min": -0.41425689307330194,
+       "max": -0.3792871553463349,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.37338198930538086,
+       "sd": 0.0335540282620545,
+       "min": -0.40607502241938837,
+       "max": -0.33902861288982433,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9197647558363986,
+         "sd": 0.009758109593196075,
+         "min": 0.9134323584885393,
+         "max": 0.9310022778655436,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3667691931279251,
+         "sd": 0.010846004211348051,
+         "min": 0.3596888461113653,
+         "max": 0.3792557246631565,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8865001196111679,
+         "sd": 0.009238177587436747,
+         "min": 0.8802294425328367,
+         "max": 0.8971089367160008,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03326463622523068,
+         "sd": 0.0006002294862323256,
+         "min": -0.03389334114954279,
+         "max": -0.032697651570446684,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6327345309381238,
+         "sd": 0.05375342518760573,
+         "min": -0.6736526946107785,
+         "max": -0.5718562874251497,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.5901074106685601,
+         "sd": 0.06692321499452879,
+         "min": -0.6308334970967678,
+         "max": -0.5128694510291502,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9385907974499282,
+         "sd": 0.0020886739399135906,
+         "min": 0.9367793876982967,
+         "max": 0.9408755073514944,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.39558997846240374,
+         "sd": 0.006223043177154755,
+         "min": 0.3885535387970409,
+         "max": 0.4003702022616058,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8368694248714027,
+         "sd": 0.003426289762660161,
+         "min": 0.8337127456950932,
+         "max": 0.8405131927374457,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10172137257852543,
+         "sd": 0.0013522164212157663,
+         "min": -0.10306664200320348,
+         "max": -0.10036231461404865,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.33130962705984385,
+         "sd": 0.012048954023807299,
+         "min": -0.34518647007805725,
+         "max": -0.32350390286209885,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.3106011647300974,
+         "sd": 0.028034970616149298,
+         "min": -0.3421879596893235,
+         "max": -0.2886705557011558,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        319,
+        48,
+        6,
+        6,
+        16,
+        4
+       ],
+       [
+        97,
+        243,
+        220,
+        80,
+        37,
+        7
+       ],
+       [
+        59,
+        112,
+        145,
+        242,
+        52,
+        20
+       ],
+       [
+        136,
+        108,
+        180,
+        296,
+        274,
+        257
+       ],
+       [
+        96,
+        98,
+        154,
+        196,
+        166,
+        85
+       ],
+       [
+        133,
+        24,
+        51,
+        204,
+        105,
+        185
+       ]
+      ]
+     },
+     "RetNet": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9442941312781441,
+       "sd": 0.00437650028338489,
+       "min": 0.9392459788913218,
+       "max": 0.9470203777958689,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.37175879974619264,
+       "sd": 0.010462847140045913,
+       "min": 0.359690072768842,
+       "max": 0.37827331126995023,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.876317602500043,
+       "sd": 0.0035145350724002013,
+       "min": 0.8726466218699417,
+       "max": 0.8796513860725025,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06797652877810105,
+       "sd": 0.0017613591891852973,
+       "min": -0.06996123758955664,
+       "max": -0.06659935702138009,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.4617798699843085,
+       "sd": 0.049811558112288996,
+       "min": -0.5191661062542031,
+       "max": -0.429724277067922,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.4239858186692042,
+       "sd": 0.034909383376432124,
+       "min": -0.4642956389788899,
+       "max": -0.40376895955676206,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9276836362217571,
+         "sd": 0.007761270780956182,
+         "min": 0.9188686687666203,
+         "max": 0.933490971980429,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.371364670096078,
+         "sd": 0.01440827667628639,
+         "min": 0.3591536883932577,
+         "max": 0.3872562419388993,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.893730402474354,
+         "sd": 0.006588146668013662,
+         "min": 0.8864026357222874,
+         "max": 0.8991639051144494,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.033953233747403,
+         "sd": 0.0013399821845751793,
+         "min": -0.03506660133189654,
+         "max": -0.03246603304433293,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.7005988023952096,
+         "sd": 0.013720286511843807,
+         "min": -0.7125748502994012,
+         "max": -0.6856287425149701,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6567055548506664,
+         "sd": 0.011202667358211646,
+         "min": -0.6691671884228153,
+         "max": -0.6474696552913792,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9428042238250655,
+         "sd": 0.003486639740954584,
+         "min": 0.9390573968156223,
+         "max": 0.9459534203067013,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3730422679134023,
+         "sd": 0.013504715900964748,
+         "min": 0.3582425102264529,
+         "max": 0.3846968771680144,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8376873601698499,
+         "sd": 0.004375464183480425,
+         "min": 0.8349873157409007,
+         "max": 0.8427356261407846,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10511686365521551,
+         "sd": 0.0025865288625021485,
+         "min": -0.10806271572500825,
+         "max": -0.1032177941659167,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.3925990170569529,
+         "sd": 0.06334477063754543,
+         "min": -0.4657415437987858,
+         "max": -0.35559410234171723,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.35657177540414914,
+         "sd": 0.04738957070917965,
+         "min": -0.41123395515549754,
+         "max": -0.3270484285581829,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        307,
+        55,
+        9,
+        7,
+        12,
+        9
+       ],
+       [
+        83,
+        269,
+        234,
+        60,
+        33,
+        5
+       ],
+       [
+        59,
+        107,
+        168,
+        229,
+        46,
+        21
+       ],
+       [
+        135,
+        114,
+        196,
+        326,
+        264,
+        216
+       ],
+       [
+        91,
+        105,
+        173,
+        195,
+        156,
+        75
+       ],
+       [
+        136,
+        27,
+        53,
+        246,
+        79,
+        161
+       ]
+      ]
+     },
+     "SpatialMultRetNet": {
+      "n_cohort": {
+       "mean": 9128.0,
+       "sd": 0.0,
+       "min": 9128.0,
+       "max": 9128.0,
+       "n_seeds": 3
+      },
+      "n_removed": {
+       "mean": 1487.0,
+       "sd": 0.0,
+       "min": 1487.0,
+       "max": 1487.0,
+       "n_seeds": 3
+      },
+      "n_all": {
+       "mean": 10615.0,
+       "sd": 0.0,
+       "min": 10615.0,
+       "max": 10615.0,
+       "n_seeds": 3
+      },
+      "qwk_cohort": {
+       "mean": 0.9437832661213489,
+       "sd": 0.001630528163504687,
+       "min": 0.9421367504060423,
+       "max": 0.9453973220514696,
+       "n_seeds": 3
+      },
+      "qwk_removed": {
+       "mean": 0.3693103618306292,
+       "sd": 0.0029284137050424957,
+       "min": 0.36721478510687966,
+       "max": 0.37265641594607557,
+       "n_seeds": 3
+      },
+      "qwk_all": {
+       "mean": 0.8749347776290817,
+       "sd": 0.0017381012506958301,
+       "min": 0.8738997421911863,
+       "max": 0.8769414300596643,
+       "n_seeds": 3
+      },
+      "qwk_all_minus_cohort": {
+       "mean": -0.06884848849226717,
+       "sd": 0.0009351915176234274,
+       "min": -0.06991598371534846,
+       "max": -0.06817358976964771,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_argmax": {
+       "mean": -0.5010087424344317,
+       "sd": 0.03127643834360053,
+       "min": -0.5366509751176867,
+       "max": -0.4781439139206456,
+       "n_seeds": 3
+      },
+      "removed_mean_signed_error_expected_grade": {
+       "mean": -0.46114281604285634,
+       "sd": 0.02591541723958505,
+       "min": -0.491055795359628,
+       "max": -0.4454658390510799,
+       "n_seeds": 3
+      },
+      "by_provider": {
+       "karolinska": {
+        "n_cohort": {
+         "mean": 5121.0,
+         "sd": 0.0,
+         "min": 5121.0,
+         "max": 5121.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 334.0,
+         "sd": 0.0,
+         "min": 334.0,
+         "max": 334.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5455.0,
+         "sd": 0.0,
+         "min": 5455.0,
+         "max": 5455.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9284738793856624,
+         "sd": 0.00649115992757593,
+         "min": 0.9210060258220438,
+         "max": 0.9327632605487042,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.3686246226132273,
+         "sd": 0.00952157000475536,
+         "min": 0.36303010118311296,
+         "max": 0.37961860784674006,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8942352464166712,
+         "sd": 0.00638288093596591,
+         "min": 0.8868649303810077,
+         "max": 0.897920844375856,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.03423863296899118,
+         "sd": 0.0005622754439797944,
+         "min": -0.03484329605555436,
+         "max": -0.033731507410383,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.6816367265469062,
+         "sd": 0.03861385653124377,
+         "min": -0.7245508982035929,
+         "max": -0.6497005988023952,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.6561102281504807,
+         "sd": 0.04742968603212482,
+         "min": -0.685218326234768,
+         "max": -0.601380140396904,
+         "n_seeds": 3
+        }
+       },
+       "radboud": {
+        "n_cohort": {
+         "mean": 4007.0,
+         "sd": 0.0,
+         "min": 4007.0,
+         "max": 4007.0,
+         "n_seeds": 3
+        },
+        "n_removed": {
+         "mean": 1153.0,
+         "sd": 0.0,
+         "min": 1153.0,
+         "max": 1153.0,
+         "n_seeds": 3
+        },
+        "n_all": {
+         "mean": 5160.0,
+         "sd": 0.0,
+         "min": 5160.0,
+         "max": 5160.0,
+         "n_seeds": 3
+        },
+        "qwk_cohort": {
+         "mean": 0.9411915125167876,
+         "sd": 0.002453549274050544,
+         "min": 0.938489600704579,
+         "max": 0.9432804782192223,
+         "n_seeds": 3
+        },
+        "qwk_removed": {
+         "mean": 0.36995192156256307,
+         "sd": 0.0015718630481052608,
+         "min": 0.36840288556135625,
+         "max": 0.3715456581190004,
+         "n_seeds": 3
+        },
+        "qwk_all": {
+         "mean": 0.8349427503172745,
+         "sd": 0.0035173312462203764,
+         "min": 0.8310299025791548,
+         "max": 0.8378419551944993,
+         "n_seeds": 3
+        },
+        "qwk_all_minus_cohort": {
+         "mean": -0.10624876219951303,
+         "sd": 0.0010685062525287012,
+         "min": -0.10745969812542422,
+         "max": -0.10543852302472301,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_argmax": {
+         "mean": -0.4486845909222319,
+         "sd": 0.030569600398172095,
+         "min": -0.4822202948829141,
+         "max": -0.42237640936686904,
+         "n_seeds": 3
+        },
+        "removed_mean_signed_error_expected_grade": {
+         "mean": -0.4046648319631109,
+         "sd": 0.028974654491311237,
+         "min": -0.4348109685493099,
+         "max": -0.3770244075604099,
+         "n_seeds": 3
+        }
+       }
+      },
+      "removed_confusion_sum_over_seeds": [
+       [
+        321,
+        43,
+        6,
+        9,
+        12,
+        8
+       ],
+       [
+        100,
+        264,
+        224,
+        55,
+        37,
+        4
+       ],
+       [
+        62,
+        108,
+        157,
+        237,
+        53,
+        13
+       ],
+       [
+        134,
+        124,
+        203,
+        319,
+        282,
+        189
+       ],
+       [
+        102,
+        102,
+        168,
+        190,
+        163,
+        70
+       ],
+       [
+        138,
+        25,
+        58,
+        245,
+        99,
+        137
+       ]
+      ]
+     }
+    }
+   },
+   "ranking": {
+    "primary": {
+     "configurations": [
+      "ABMIL",
+      "DualBranch",
+      "SpatialMult",
+      "SpatialAdd",
+      "RetNet",
+      "SpatialMultRetNet"
+     ],
+     "qwk_cohort_seed_mean": {
+      "ABMIL": 0.9361367075774347,
+      "DualBranch": 0.938717038795099,
+      "SpatialMult": 0.9353677169709987,
+      "SpatialAdd": 0.9391895654516066,
+      "RetNet": 0.9442941312781441,
+      "SpatialMultRetNet": 0.9437832661213489
+     },
+     "qwk_all_seed_mean": {
+      "ABMIL": 0.8657850713250462,
+      "DualBranch": 0.8699091763612902,
+      "SpatialMult": 0.8660224870765366,
+      "SpatialAdd": 0.8721166533255719,
+      "RetNet": 0.8755952248699083,
+      "SpatialMultRetNet": 0.8737326995331701
+     },
+     "rank_cohort": {
+      "ABMIL": 5.0,
+      "DualBranch": 4.0,
+      "SpatialMult": 6.0,
+      "SpatialAdd": 3.0,
+      "RetNet": 1.0,
+      "SpatialMultRetNet": 2.0
+     },
+     "rank_all": {
+      "ABMIL": 6.0,
+      "DualBranch": 4.0,
+      "SpatialMult": 5.0,
+      "SpatialAdd": 3.0,
+      "RetNet": 1.0,
+      "SpatialMultRetNet": 2.0
+     },
+     "kendall_tau_all_vs_cohort": 0.8666666666666666,
+     "p_value": 0.016666666666666666,
+     "best_on_cohort": "RetNet",
+     "best_on_all": "RetNet",
+     "per_seed": {
+      "42": {
+       "rank_cohort": {
+        "ABMIL": 6.0,
+        "DualBranch": 5.0,
+        "SpatialMult": 4.0,
+        "SpatialAdd": 3.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "rank_all": {
+        "ABMIL": 6.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 5.0,
+        "SpatialAdd": 3.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "kendall_tau": 0.8666666666666666,
+       "p_exact": 0.016666666666666666
+      },
+      "43": {
+       "rank_cohort": {
+        "ABMIL": 5.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 2.0,
+        "RetNet": 3.0,
+        "SpatialMultRetNet": 1.0
+       },
+       "rank_all": {
+        "ABMIL": 5.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 2.0,
+        "RetNet": 3.0,
+        "SpatialMultRetNet": 1.0
+       },
+       "kendall_tau": 0.9999999999999999,
+       "p_exact": 0.002777777777777778
+      },
+      "44": {
+       "rank_cohort": {
+        "ABMIL": 4.0,
+        "DualBranch": 3.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 5.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "rank_all": {
+        "ABMIL": 5.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 3.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "kendall_tau": 0.7333333333333333,
+       "p_exact": 0.05555555555555555
+      }
+     },
+     "note": "descriptive; six configurations; ranks 1 = highest QWK (ties averaged)"
+    },
+    "secondary": {
+     "configurations": [
+      "ABMIL",
+      "DualBranch",
+      "SpatialMult",
+      "SpatialAdd",
+      "RetNet",
+      "SpatialMultRetNet"
+     ],
+     "qwk_cohort_seed_mean": {
+      "ABMIL": 0.9361367075774347,
+      "DualBranch": 0.938717038795099,
+      "SpatialMult": 0.9353677169709987,
+      "SpatialAdd": 0.9391895654516066,
+      "RetNet": 0.9442941312781441,
+      "SpatialMultRetNet": 0.9437832661213489
+     },
+     "qwk_all_seed_mean": {
+      "ABMIL": 0.8689282389869875,
+      "DualBranch": 0.8702171272044894,
+      "SpatialMult": 0.8676107570290276,
+      "SpatialAdd": 0.873309097922426,
+      "RetNet": 0.876317602500043,
+      "SpatialMultRetNet": 0.8749347776290817
+     },
+     "rank_cohort": {
+      "ABMIL": 5.0,
+      "DualBranch": 4.0,
+      "SpatialMult": 6.0,
+      "SpatialAdd": 3.0,
+      "RetNet": 1.0,
+      "SpatialMultRetNet": 2.0
+     },
+     "rank_all": {
+      "ABMIL": 5.0,
+      "DualBranch": 4.0,
+      "SpatialMult": 6.0,
+      "SpatialAdd": 3.0,
+      "RetNet": 1.0,
+      "SpatialMultRetNet": 2.0
+     },
+     "kendall_tau_all_vs_cohort": 0.9999999999999999,
+     "p_value": 0.002777777777777778,
+     "best_on_cohort": "RetNet",
+     "best_on_all": "RetNet",
+     "per_seed": {
+      "42": {
+       "rank_cohort": {
+        "ABMIL": 6.0,
+        "DualBranch": 5.0,
+        "SpatialMult": 4.0,
+        "SpatialAdd": 3.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "rank_all": {
+        "ABMIL": 4.0,
+        "DualBranch": 6.0,
+        "SpatialMult": 5.0,
+        "SpatialAdd": 3.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "kendall_tau": 0.7333333333333333,
+       "p_exact": 0.05555555555555555
+      },
+      "43": {
+       "rank_cohort": {
+        "ABMIL": 5.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 2.0,
+        "RetNet": 3.0,
+        "SpatialMultRetNet": 1.0
+       },
+       "rank_all": {
+        "ABMIL": 5.0,
+        "DualBranch": 4.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 2.0,
+        "RetNet": 3.0,
+        "SpatialMultRetNet": 1.0
+       },
+       "kendall_tau": 0.9999999999999999,
+       "p_exact": 0.002777777777777778
+      },
+      "44": {
+       "rank_cohort": {
+        "ABMIL": 4.0,
+        "DualBranch": 3.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 5.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "rank_all": {
+        "ABMIL": 5.0,
+        "DualBranch": 3.0,
+        "SpatialMult": 6.0,
+        "SpatialAdd": 4.0,
+        "RetNet": 1.0,
+        "SpatialMultRetNet": 2.0
+       },
+       "kendall_tau": 0.8666666666666666,
+       "p_exact": 0.016666666666666666
+      }
+     },
+     "note": "descriptive; six configurations; ranks 1 = highest QWK (ties averaged)"
+    }
+   }
+  }
+ }
+}

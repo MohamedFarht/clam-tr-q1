@@ -102,6 +102,46 @@ Google Colab with a GPU runtime and High-RAM. An L4 (24 GB) is the reference GPU
 2. **Float16 coordinates.** The GPU feature packing of the original notebooks (`final-code/04-final-v20/`, cell 19, `PANDADataset.move_to_gpu`) stored the patch coordinates in float16, which overflows above 65,504 px; the level-0 coordinates of 15 PANDA slides exceed this value, and on that path the spatial configurations return NaN for these slides. The revision notebooks keep the coordinates in a separate float32 tensor (cell 19b, from `tools/coords_fp32.py`), and `scripts/revision_R1/analysis/repair_oof_fp32_coords.py` recomputes the affected rows of the R1_01 out-of-fold files. The published predictions were not affected: they are finite for all 15 slides.
 <!-- revision-r1:end -->
 
+<!-- revision-r2:begin -->
+## Second revision (December 2026)
+
+The second revision adds three inference-only checks and post hoc analyses of stored results. No model was retrained. Each check first reproduces the recorded predictions or the published values it builds on and stops if it cannot.
+
+```
+final-code/09-nca-revision/R2_0*.ipynb   Colab notebooks of the three checks (outputs cleared)
+final-code/09-nca-revision/tools/        their generators (make_nb_r2_0*.py, with colab_secret_block.py) and CPU tests (test_nb_r2_0*.py)
+scripts/revision_R2/analysis/            local analysis scripts with their result files
+scripts/revision_R2/supplement_tables/   scripts that print Supplementary Tables S15 (g) and S19-S22 from the result files
+```
+
+### Notebooks (`final-code/09-nca-revision/`)
+
+| Notebook | What it does | Used for |
+|---|---|---|
+| `R2_01_coordinate_permutation_and_no_decay.ipynb` | The nested fold models of the three configurations with spatial decay (SpatialMult, SpatialAdd, SpatialMultRetNet; seeds 42-44, both encoders; 90 fold models) on their held-out PANDA folds, and the 45 UNI v1 fold models on the 426 TCGA-PRAD cancer Diagnostic Slides, with the patch coordinates permuted within each slide (five fixed permutations) or the decay switched off, at inference only | Supplementary S21 |
+| `R2_02_slides_removed_by_label_denoising.ipynb` | The 1,488 PANDA slides removed by the first-place team's label denoising, scored with the provider's UNI2-h features by the nested UNI2-h fold model of each slide's fold and by the five-fold ensemble (seeds 42-44) | Supplementary S22 |
+| `R2_03_flop_counts.ipynb` | Floating-point operations (fvcore) of both encoders per 224 x 224 patch and of the six aggregators per bag, after checking the parameter counts against the published tables; no weights are loaded | Supplementary S15 (g) |
+
+### Analysis scripts (`scripts/revision_R2/`)
+
+The scripts run locally on a CPU. As in the first revision, absolute local paths are replaced by `<PROJECT_ROOT>` (the authors' project folder; its `CLAM-master/final-code/` and its first- and second-revision analysis folders correspond to `final-code/`, `scripts/revision_R1/analysis/` and `scripts/revision_R2/analysis/` here), and notebook outputs are read from a local copy of the Google Drive folders (`G:/My Drive/...`); change the path constants at the top of a script, or pass the arguments it documents.
+
+| Script (in `analysis/`) | Result file(s) | Used for |
+|---|---|---|
+| `r2_01/r2_01_analysis.py` | `r2_01/r2_01_results.json` | Analysis of R2_01: reproduction gates, change of QWK and of grades under each change; Supplementary S21 |
+| `r2_02_analysis.py` | `r2_02/r2_02_results.json` | Analysis of R2_02: reproduction of the published cohort QWKs, QWK on the removed slides and on all slides; Supplementary S22 |
+| (written by `R2_03_flop_counts.ipynb`) | `r2_03/flop_counts.json`, `r2_03/flop_counts_table.txt` | FLOP counts; Supplementary S15 (g) |
+| `wp1_rank/r2_wp1_rank.py` | `wp1_rank/results_rank.json` | Rank association between PANDA and TCGA-PRAD by bag size for the seed-42 checkpoint sets, and three-seed contrasts between the encoder bundles; Supplementary S19 |
+| `wp1_rank/r2_wp1_rank_p4b.py` | `wp1_rank/results_rank_p4b.json` | The same rank association for the nested UNI2-h checkpoint sets of seeds 42-44; Supplementary S19 |
+| `wp1_site/r2_wp1_site.py`, `wp1_site/spotcheck_site.py` | `wp1_site/results_site.json` | Leave-one-site-out, site-then-patient cluster intervals and case-mix adjustment on TCGA-PRAD (the spot check recomputes part of the results through a separate code path); Supplementary S20 |
+| `wp_att/r2_attention_rank1.py` | `wp_att/results_attention.json` | Rank-1 attention weight on PANDA per fold for the six UNI v1 configurations (main text, Section 4.3.1) |
+
+| Script (in `supplement_tables/`) | Reads | Prints |
+|---|---|---|
+| `gen_supp_tables_R2.py` | `results_rank.json`, `results_site.json` | The tables of Supplementary S19 and S20 |
+| `gen_supp_tables_R2b.py` | `r2_01_results.json`, `r2_02_results.json`, `flop_counts.json` | The tables of Supplementary S21, S22 and S15 (g) |
+<!-- revision-r2:end -->
+
 ---
 
 ## Directory layout
